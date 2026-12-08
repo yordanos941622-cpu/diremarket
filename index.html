@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f97316">
 <title>DireGebeya — Local marketplace</title>
+<meta name="description" content="Discover local shops and listings on DireGebeya.">
 <style>
 :root{--bg:#f6f7f9;--surface:#fff;--surface2:#f0f2f5;--text:#17202b;--muted:#687385;--line:#e4e7ec;--accent:#f97316;--accent2:#ea580c;--shadow:0 8px 28px rgba(20,30,45,.08);--green:#15803d;--red:#dc2626}
 [data-theme="dark"]{--bg:#0d1118;--surface:#151c27;--surface2:#202a38;--text:#eef2f7;--muted:#9aa7b8;--line:#2b3747;--accent:#fb923c;--accent2:#f97316;--shadow:0 8px 28px rgba(0,0,0,.24)}
@@ -31,6 +32,17 @@ main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.c
 .admin-theme-row{display:flex;gap:8px;flex-wrap:wrap}.admin-theme-row button.selected{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.business-list{grid-template-columns:1fr}.business-cta{align-items:flex-start;flex-direction:column}.horizontal-products .product{flex-basis:67vw}.admin-control-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* DireGebeya motion and accessibility layer */
+@keyframes dg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dg-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 13%,transparent)}}
+.product,.shop-card,.category,.request,.panel{animation:dg-rise .32s ease both}
+.product,.shop-card,.category,.icon-btn,.soft-btn,.primary{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.primary:active,.icon-btn:active,.soft-btn:active{transform:scale(.97)}
+.product:focus-within,.product:hover{transform:translateY(-3px)}
+.modal-backdrop.open .modal{animation:dg-rise .22s ease both}
+#googleSignInBtn:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -106,18 +118,18 @@ main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.c
       <div class="panel">
         <form id="productForm">
           <div class="form-grid">
-            <div class="field full"><label>Product title *</label><input id="postTitle" required maxlength="100" placeholder="e.g. Samsung Galaxy A15"></div>
-            <div class="field"><label>Price (ETB) *</label><input id="postPrice" type="number" min="0" required placeholder="0"></div>
-            <div class="field"><label>Pricing type *</label><select id="postPricingType" required><option>Fixed</option><option>Negotiable</option><option>Free</option></select></div>
+            <div class="field full"><label>Product title *</label><input required maxlength="100" placeholder="e.g. Samsung Galaxy A15"></div>
+            <div class="field"><label>Price (ETB) *</label><input type="number" min="0" required placeholder="0"></div>
+            <div class="field"><label>Pricing type *</label><select required><option>Fixed</option><option>Negotiable</option><option>Free</option></select></div>
             <div class="field"><label>Category *</label><select required id="postCategory"></select></div>
-            <div class="field"><label>Condition *</label><select id="postCondition" required><option value="">Choose condition</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option><option>Damaged / For parts</option></select></div>
-            <div class="field"><label>City *</label><input id="postCity" required value="Dire Dawa"></div>
-            <div class="field"><label>Neighborhood *</label><input id="postArea" required placeholder="e.g. Sabian, Kezira"></div>
-            <div class="field full"><label>Description *</label><textarea id="postDescription" required maxlength="3000" placeholder="Describe the product honestly, including its important details."></textarea></div>
+            <div class="field"><label>Condition *</label><select required><option value="">Choose condition</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option><option>Damaged / For parts</option></select></div>
+            <div class="field"><label>City *</label><input required value="Dire Dawa"></div>
+            <div class="field"><label>Neighborhood *</label><input required placeholder="e.g. Sabian, Kezira"></div>
+            <div class="field full"><label>Description *</label><textarea required maxlength="3000" placeholder="Describe the product honestly, including its important details."></textarea></div>
             <div class="field full"><label>Product photos (up to 10) *</label><input type="file" accept="image/*" multiple id="photoInput"><div class="hint" id="photoHint">Choose up to 10 real product photos.</div></div>
-            <div class="field full"><label>Availability *</label><select id="postAvailability" required><option>Available</option><option>Reserved</option><option>Sold</option></select></div>
+            <div class="field full"><label>Availability *</label><select required><option>Available</option><option>Reserved</option><option>Sold</option></select></div>
           </div>
-          <button class="primary" type="submit" id="postSubmitBtn">Publish product</button>
+          <button class="primary" type="submit">Continue to sign in</button>
         </form>
       </div>
     </section>
@@ -140,9 +152,10 @@ main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.c
       <h1 class="page-title">Looking For</h1><p class="page-intro">Tell the community what you are searching for. Posts stay visible for 7 days.</p>
       <div class="panel" style="margin-bottom:14px">
         <form id="requestForm">
-          <div class="field"><label>What are you looking for?</label><textarea id="requestText" required maxlength="1200" placeholder="Example: Looking for a second-hand laptop in good condition around Dire Dawa..."></textarea></div>
-          <div class="field"><label>Contact phone (optional)</label><input id="requestPhone" placeholder="Your contact number"></div>
+          <div class="field"><label>What are you looking for?</label><textarea required maxlength="1200" placeholder="Example: Looking for a second-hand laptop in good condition around Dire Dawa..."></textarea></div>
+          <div class="field"><label>Contact phone (optional)</label><input placeholder="Your contact number"></div>
           <button class="primary" type="submit">Post request</button>
+          <span class="hint">Sign in to publish or interact.</span>
         </form>
       </div>
       <div id="requestsList"></div>
@@ -150,32 +163,25 @@ main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.c
 
     <section id="profilePage" class="hidden">
       <h1 class="page-title">Your account</h1><p class="page-intro">Manage your buyer, seller or merchant activity.</p>
-      <div class="panel" id="profileAuthCard">
+      <div class="panel">
         <h3 style="margin-top:0">Welcome to DireGebeya</h3>
         <p class="muted">Sign in or create an account to manage listings, saved products, shop details and notifications.</p>
-        <button class="primary" onclick="openAuth('signup')">Create account</button>
-        <button class="soft-btn" onclick="openAuth('login')">Log in</button>
-      </div>
-      <div class="panel hidden" id="profileSessionCard">
-        <h3 style="margin-top:0" id="sessionUserTitle">Signed in</h3>
-        <p class="muted" id="sessionUserMeta"></p>
-        <button class="soft-btn" onclick="signOutUser()">Sign out</button>
+        <button class="primary" onclick="openAuth('signup')">Continue with Google</button>
       </div>
       <div class="section-head"><h2>Account safety</h2></div>
       <div class="panel">
         <ul class="muted" style="padding-left:19px;margin:0">
-          <li>Use a SIM card personally owned and controlled by you.</li>
-          <li>Where practical, use a different number from the one you publicly share for marketplace transactions.</li>
-          <li>Use a unique password of at least 8 characters with lowercase, uppercase, number and special character.</li>
-          <li>Never share your password or account recovery details with another person.</li>
+          <li>Use a Google account that you personally control.</li><li>Keep your recovery email and Google account secure.</li><li>Your phone number is required for marketplace contact, not login.</li>
         </ul>
       </div>
     </section>
 
     <section id="adminPage" class="hidden">
       <h1 class="page-title">Platform administration</h1><p class="page-intro">Super Admin control center.</p>
-      <div class="panel" style="margin-bottom:14px"><h3 style="margin-top:0">Administrator access</h3><p class="muted" style="font-size:12px">Use your designated administrator email and password.</p><button class="primary" onclick="openAdminLogin()">Admin sign in</button></div>
-      <div class="admin-stat-grid"><div class="stat"><strong id="statUsers">—</strong><span>Total users</span></div><div class="stat"><strong id="statProducts">—</strong><span>Active products</span></div><div class="stat"><strong id="statShops">—</strong><span>Shops</span></div><div class="stat"><strong id="statSales">—</strong><span>Buyer-confirmed sales</span></div></div>
+      <div class="panel" style="margin-bottom:14px"><h3 style="margin-top:0">Administrator access</h3><p class="muted" style="font-size:12px">Continue with the Google account authorized as a DireGebeya administrator.</p><button class="primary" onclick="openAdminLogin()">Admin sign in</button></div>
+      <div class="admin-stat-grid"><div class="stat"><strong>—</strong><span>Total users</span></div><div class="stat"><strong>—</strong><span>Active products</span></div><div class="stat"><strong>—</strong><span>Shops</span></div><div class="stat"><strong>—</strong><span>Buyer-confirmed sales</span></div></div>
+      <div class="section-head"><h2>DireGebeya Intelligence Center</h2><span class="badge">AI</span></div>
+      <div class="panel"><p class="muted" style="margin-top:0">AI reviews aggregated operational signals and prepares recommendations.</p><div class="chips" style="margin-bottom:12px"><span class="chip">Activity analysis</span><span class="chip">Marketplace trends</span><span class="chip">UX diagnostics</span><span class="chip">Risk signals</span></div><button class="primary" id="dgRunAi" type="button">Analyze recent activity</button><p class="hint" id="dgAiStatus">Ready for AI analysis.</p><div id="dgAiRecommendations" style="margin-top:14px"></div></div>
       <div class="section-head"><h2>Platform-wide feature control</h2><span class="badge">Super Admin</span></div>
       <div class="panel"><div class="admin-control-grid" id="featureControls"></div></div>
       <div class="section-head"><h2>Global appearance</h2></div>
@@ -197,385 +203,175 @@ main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.c
 </div>
 
 <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="modal">
-    <div class="modal-head"><h2 id="authTitle">Create your account</h2><button class="close" onclick="closeModal('authModal')" aria-label="Close">×</button></div>
-    <form id="authForm">
-      <div class="field"><label>Full name *</label><input id="authName" required placeholder="Your name"></div>
-      <div class="field"><label>Email *</label><input id="authEmail" required type="email" autocomplete="email" placeholder="you@example.com"></div>
-      <div class="field"><label>Phone number *</label><input id="authPhone" required type="tel" placeholder="+251 9..."></div>
-      <div class="field"><label>Password *</label><input id="authPassword" required type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
-      <div class="field"><label>Account type *</label><select id="authRole"><option>Buyer</option><option>Individual Seller</option><option>Merchant</option></select></div>
-      <div class="notice">Use a SIM card you personally own and control. If possible, use a different number from the one you publicly share for marketplace transactions. Password must contain lowercase, uppercase, a number and a special character.</div>
-      <div class="hint" style="margin-bottom:12px">Never share your password.</div>
-      <button class="primary" type="submit" style="width:100%">Continue</button>
-    </form>
-    <p class="muted" style="font-size:12px;text-align:center;margin-bottom:0">Already have an account? <button class="text-btn" onclick="openAuth('login')">Log in</button></p>
+  <div class="modal"><div class="modal-head"><h2 id="authTitle">Continue to DireGebeya</h2><button class="close" onclick="closeModal('authModal')" aria-label="Close">×</button></div>
+    <p class="muted">Sign in securely using your Google account.</p>
+    <button class="primary" id="googleSignInBtn" type="button" style="width:100%;background:#fff;color:#202124;border:1px solid #dadce0;display:flex;justify-content:center;gap:10px;align-items:center"><strong style="font-size:18px">G</strong> Continue with Google</button>
+    <p class="hint" style="text-align:center">Your phone number is collected after sign-in for marketplace communication.</p>
   </div>
 </div>
-
-<div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Super Admin sign in</h2><button class="close" onclick="closeModal('adminLoginModal')">×</button></div><form id="adminLoginForm"><div class="field"><label>Administrator email *</label><input id="adminEmail" type="email" required autocomplete="username" placeholder="Your authorized admin email"></div><div class="field"><label>Password *</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter your admin password"></div><button class="primary" type="submit" style="width:100%">Sign in</button></form></div></div>
-<div class="modal-backdrop" id="businessRegisterModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Register your business</h2><button class="close" onclick="closeModal('businessRegisterModal')">×</button></div><form id="businessRegisterForm"><div class="field"><label>Business name *</label><input id="bizName" required maxlength="100" placeholder="Your business name"></div><div class="field"><label>Business category *</label><select id="bizCategory" required><option value="">Choose category</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div><div class="field"><label>City *</label><input id="bizCity" required value="Dire Dawa"></div><div class="field"><label>Neighborhood *</label><input id="bizArea" required placeholder="e.g. Kezira, Sabian"></div><div class="field"><label>Business phone *</label><input id="bizPhone" required type="tel" placeholder="Business contact number"></div><div class="field"><label>Short description</label><textarea id="bizDesc" maxlength="800" placeholder="What products or services do you offer?"></textarea></div><button class="primary" type="submit" style="width:100%">Save business</button></form></div></div>
+<div class="modal-backdrop" id="profileSetupModal" role="dialog" aria-modal="true" aria-labelledby="profileSetupTitle">
+ <div class="modal"><div class="modal-head"><h2 id="profileSetupTitle">Complete your profile</h2></div>
+  <form id="profileSetupForm"><div class="field"><label>Full name *</label><input id="setupName" required minlength="2" maxlength="100"></div>
+   <div class="field"><label>Phone number *</label><input id="setupPhone" required type="tel" placeholder="+251 9..." pattern="^\+?[0-9\s()-]{9,18}$"></div>
+   <div class="field"><label>Account type *</label><select id="setupRole"><option value="buyer">Buyer</option><option value="individual_seller">Individual Seller</option><option value="merchant">Merchant</option></select></div>
+   <div class="notice">Your phone number is required for buyer/seller communication.</div>
+   <button class="primary" type="submit" style="width:100%">Save profile</button>
+  </form>
+ </div>
+</div>
+<div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Administrator access</h2><button class="close" onclick="closeModal('adminLoginModal')">×</button></div><p class="muted">Sign in with the Google account authorized in the admin_users table.</p><button class="primary" id="adminGoogleBtn" style="width:100%">Continue with Google</button></div></div>
+<div class="modal-backdrop" id="businessRegisterModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Register your business</h2><button class="close" onclick="closeModal('businessRegisterModal')">×</button></div><form id="businessRegisterForm"><div class="field"><label>Business name *</label><input required maxlength="100" placeholder="Your business name"></div><div class="field"><label>Business category *</label><select required><option value="">Choose category</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div><div class="field"><label>City *</label><input required value="Dire Dawa"></div><div class="field"><label>Neighborhood *</label><input required placeholder="e.g. Kezira, Sabian"></div><div class="field"><label>Business phone *</label><input required type="tel" placeholder="Business contact number"></div><div class="field"><label>Short description</label><textarea maxlength="800" placeholder="What products or services do you offer?"></textarea></div><button class="primary" type="submit" style="width:100%">Register business</button></form></div></div>
 <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true"><div class="modal" id="detailModalContent"></div></div>
 <div class="toast" id="toast"></div>
 
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL = "https://rcbwsmghwodmhdyskgwf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA";
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DIREGE_BEYA_SUPABASE_URL = "https://rcbwsmghwodmhdyskgwf.supabase.co";
+const DIREGE_BEYA_SUPABASE_ANON_KEY = "sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA";
 const categories = [
  ["Phones & Accessories","📱"],["Electronics & Computers","💻"],["Clothing & Fashion","👕"],["Home & Furniture","🛋️"],["Vehicles & Parts","🚗"],["Property & Rentals","🏠"],["Food & Groceries","🛒"],["Construction & Hardware","🧰"],["Business & Industrial","🏭"],["Baby & Kids","🧸"],["Health & Beauty","🧴"],["Other Products","📦"]
 ];
-
 let products = [];
-let shops = [];
-let businesses = [];
-let requests = [];
-let currentUser = null;
-
+const shops = [];
+const businesses = [];
 const featureNames = ["Product marketplace","Shop directory","Business registration","Looking For board","Product reviews","Seller ratings","Favorites / saved items","Sponsored listings","Telegram notifications","Manual payments","Public announcements"];
 const featureState = Object.fromEntries(featureNames.map(n=>[n,true]));
 let globalTheme="system";
-let currentPage="home", authMode="signup";
+const requests = [];
+let currentPage="home", authMode="signup", selectedCategory="";
 const $=id=>document.getElementById(id);
-
-function money(n){return "ETB "+Number(n||0).toLocaleString("en-US")}
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2600)}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function navigate(page){
-  currentPage=page;
-  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-  const target=$(page+"Page");
-  if(target)target.classList.remove("hidden");
-  document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(page==="explore")renderExplore();
-  if(page==="shops")renderShops();
-  if(page==="looking")renderRequests();
-  if(page==="business")renderBusinesses();
-  if(page==="admin"){renderFeatureControls();loadAdminStats()}
-  if(page==="profile")renderProfileState();
-}
-
-window.navigate = navigate;
+function money(n){return "ETB "+Number(n).toLocaleString("en-US")}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function navigate(page){currentPage=page;document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));const target=$(page+"Page");if(target)target.classList.remove("hidden");document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="explore")renderExplore();if(page==="shops")renderShops();if(page==="looking")renderRequests();if(page==="business")renderBusinesses();if(page==="admin")renderFeatureControls()}
 document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.page)));
-
-function productCard(p){
-  const img = p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}">` : `<span>${escapeHtml(p.emoji||"📦")}</span>`;
-  return `<article class="product" onclick="showProduct('${p.id}')"><div class="product-image">${img}${p.sponsored?'<span class="tag sponsored">SPONSORED</span>':''}</div><div class="product-body"><div class="product-title">${escapeHtml(p.title)}</div><div class="price">${money(p.price)}</div><div class="product-meta"><span>${escapeHtml(p.area||"")}, ${escapeHtml(p.city||"Dire Dawa")}</span><span>◉ ${Number(p.views||0)}</span></div></div></article>`;
-}
-function shopCard(s){
-  return `<div class="shop-card"><div class="shop-avatar">${escapeHtml(s.emoji||"🏪")}</div><strong>${escapeHtml(s.name)} ${s.verified?'<span class="badge">Verified</span>':''}</strong><span class="muted" style="font-size:11px">${escapeHtml(s.category||"")}</span><p>📍 ${escapeHtml(s.area||"")}, ${escapeHtml(s.city||"Dire Dawa")} · ${escapeHtml(s.description||s.desc||"")}</p></div>`;
-}
-function requestCard(r){
-  return `<article class="request"><div class="request-top"><strong>${escapeHtml(r.author||"Member")}</strong><span class="muted" style="font-size:11px">${escapeHtml(r.time_label||r.time||"Recent")}</span></div><p>${escapeHtml(r.text||r.body||"")}</p><div class="request-foot"><span>♡ ${Number(r.likes||0)} likes</span><span>▢ ${Number(r.comments||0)} comments</span><span>↗ Share</span></div></article>`;
-}
-function businessCard(b){
-  return `<div class="business-item"><div class="business-logo">${escapeHtml(b.emoji||"🏢")}</div><div><strong>${escapeHtml(b.name)} ${b.featured?'<span class="badge">Featured</span>':''}</strong><small>${escapeHtml(b.category||"")} · 📍 ${escapeHtml(b.area||"")}, ${escapeHtml(b.city||"Dire Dawa")}</small></div></div>`;
-}
-
-function renderCategories(){
-  $("homeCategories").innerHTML=categories.map(c=>`<div class="category" onclick="filterCategory('${c[0].replace(/'/g,"\\'")}')"><span class="cat-icon">${c[1]}</span><small>${c[0]}</small></div>`).join("");
-  $("categoryFilter").innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("");
-  $("postCategory").innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("");
-}
-
-function renderHome(){
-  $("sponsoredGrid").innerHTML=products.filter(p=>p.sponsored).map(productCard).join("")||'<div class="empty" style="grid-column:1/-1">No sponsored products yet.</div>';
-  $("latestGrid").innerHTML=products.slice().reverse().slice(0,4).map(productCard).join("")||'<div class="empty" style="grid-column:1/-1">No products posted yet.</div>';
-  $("featuredShops").innerHTML=shops.map(shopCard).join("")||'<div class="empty" style="grid-column:1/-1">No shops listed yet.</div>';
-  $("homeRequests").innerHTML=requests.slice(0,2).map(requestCard).join("")||'<div class="empty">No active requests yet.</div>';
-  renderBusinesses();
-}
-
-function renderExplore(){
-  let q=($("exploreSearch").value||$("globalSearch").value||"").toLowerCase(),cat=$("categoryFilter").value,cond=$("conditionFilter").value,sort=$("sortFilter").value;
-  let list=products.filter(p=>(!q||((p.title||"")+" "+(p.seller||"")+" "+(p.category||"")).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!cond||p.condition===cond));
-  if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
-  if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
-  if(sort==="views")list.sort((a,b)=>Number(b.views||0)-Number(a.views||0));
-  $("exploreGrid").className="horizontal-products";
-  $("exploreGrid").innerHTML=list.length?list.map(productCard).join(""): '<div class="empty" style="grid-column:1/-1">No products match your search.</div>';
-}
-
-function renderShops(){
-  let q=($("shopSearch").value||"").toLowerCase(),city=$("shopCity").value;
-  let list=shops.filter(s=>(!q||((s.name||"")+" "+(s.category||"")).toLowerCase().includes(q))&&(!city||s.city===city));
-  $("shopsGrid").innerHTML=list.length?list.map(shopCard).join(""): '<div class="empty" style="grid-column:1/-1">No shops found.</div>';
-}
-
-function renderRequests(){
-  $("requestsList").innerHTML=requests.map(requestCard).join("")||'<div class="empty">No community requests yet.</div>';
-}
-
-function renderBusinesses(){
-  const q=( $("businessSearch")?.value||"" ).toLowerCase();
-  const c=$("businessCategory")?.value||"";
-  $("homeBusinesses").innerHTML=businesses.filter(b=>b.featured).slice(0,4).map(businessCard).join("")||'<div class="empty" style="grid-column:1/-1">No featured businesses yet.</div>';
-  const filtered=businesses.filter(b=>(!q||((b.name||"")+" "+(b.category||"")+" "+(b.area||"")).toLowerCase().includes(q))&&(!c||b.category===c));
-  if($("businessDirectory"))$("businessDirectory").innerHTML=filtered.map(businessCard).join("")||'<div class="empty" style="grid-column:1/-1">No matching businesses found.</div>';
-}
-
-function openBusinessRegister(){
-  if(!currentUser){toast("Please sign in first.");openAuth("login");return}
-  $("businessRegisterModal").classList.add("open");
-}
+function productCard(p){return `<article class="product" onclick="showProduct(${p.id})"><div class="product-image"><span>${p.emoji}</span>${p.sponsored?'<span class="tag sponsored">SPONSORED</span>':''}</div><div class="product-body"><div class="product-title">${escapeHtml(p.title)}</div><div class="price">${money(p.price)}</div><div class="product-meta"><span>${escapeHtml(p.area)}, ${escapeHtml(p.city)}</span><span>◉ ${p.views}</span></div></div></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shopCard(s){return `<div class="shop-card"><div class="shop-avatar">${s.emoji}</div><strong>${escapeHtml(s.name)} ${s.verified?'<span class="badge">Verified</span>':''}</strong><span class="muted" style="font-size:11px">${escapeHtml(s.category)}</span><p>📍 ${escapeHtml(s.area)}, ${escapeHtml(s.city)} · ${escapeHtml(s.desc)}</p></div>`}
+function requestCard(r){return `<article class="request"><div class="request-top"><strong>${escapeHtml(r.author)}</strong><span class="muted" style="font-size:11px">${r.time}</span></div><p>${escapeHtml(r.text)}</p><div class="request-foot"><span>♡ ${r.likes} likes</span><span>▢ ${r.comments} comments</span><span>↗ Share</span></div></article>`}
+function renderCategories(){ $("homeCategories").innerHTML=categories.map(c=>`<div class="category" onclick="filterCategory('${c[0].replace(/'/g,"\\'")}')"><span class="cat-icon">${c[1]}</span><small>${c[0]}</small></div>`).join("");$("categoryFilter").innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("");$("postCategory").innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("")}
+function renderHome(){$("sponsoredGrid").innerHTML=products.filter(p=>p.sponsored).map(productCard).join("");$("latestGrid").innerHTML=products.slice().reverse().slice(0,4).map(productCard).join("");$("featuredShops").innerHTML=shops.map(shopCard).join("");$("homeRequests").innerHTML=requests.slice(0,1).map(requestCard).join("");renderBusinesses()}
+function renderExplore(){let q=($("exploreSearch").value||$("globalSearch").value||"").toLowerCase(),cat=$("categoryFilter").value,cond=$("conditionFilter").value,sort=$("sortFilter").value;let list=products.filter(p=>(!q||(p.title+" "+p.seller+" "+p.category).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!cond||p.condition===cond));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="views")list.sort((a,b)=>b.views-a.views);$("exploreGrid").className="horizontal-products";$("exploreGrid").innerHTML=list.length?list.map(productCard).join():'<div class="empty" style="grid-column:1/-1">No products match your search.</div>'}
+function renderShops(){let q=($("shopSearch").value||"").toLowerCase(),city=$("shopCity").value;let list=shops.filter(s=>(!q||(s.name+" "+s.category).toLowerCase().includes(q))&&(!city||s.city===city));$("shopsGrid").innerHTML=list.length?list.map(shopCard).join():'<div class="empty" style="grid-column:1/-1">No shops found.</div>'}
+function renderRequests(){$("requestsList").innerHTML=requests.map(requestCard).join("")}
+function businessCard(b){return `<div class="business-item"><div class="business-logo">${b.emoji}</div><div><strong>${escapeHtml(b.name)} ${b.featured?'<span class="badge">Featured</span>':''}</strong><small>${escapeHtml(b.category)} · 📍 ${escapeHtml(b.area)}, Dire Dawa</small></div></div>`}
+function renderBusinesses(){const list=businesses;$("homeBusinesses").innerHTML=list.filter(b=>b.featured).slice(0,4).map(businessCard).join("");const q=( $("businessSearch")?.value||"" ).toLowerCase();const c=$("businessCategory")?.value||"";const filtered=list.filter(b=>(!q||(b.name+" "+b.category+" "+b.area).toLowerCase().includes(q))&&(!c||b.category===c));if($("businessDirectory"))$("businessDirectory").innerHTML=filtered.map(businessCard).join("")||'<div class="empty" style="grid-column:1/-1">No matching businesses found.</div>'}
+function openBusinessRegister(){ $("businessRegisterModal").classList.add("open") }
 function openAdminLogin(){ $("adminLoginModal").classList.add("open") }
-window.openBusinessRegister = openBusinessRegister;
-window.openAdminLogin = openAdminLogin;
-
-function renderFeatureControls(){
-  const host=$("featureControls");
-  if(!host)return;
-  host.innerHTML=featureNames.map(name=>`<label class="admin-control"><span><strong>${escapeHtml(name)}</strong><small>Platform feature availability</small></span><input class="toggle" type="checkbox" ${featureState[name]?"checked":""} onchange="toggleFeature('${name.replace(/'/g,"\\'")}',this.checked)"></label>`).join("");
-}
+function renderFeatureControls(){const host=$("featureControls");if(!host)return;host.innerHTML=featureNames.map((name,i)=>`<label class="admin-control"><span><strong>${escapeHtml(name)}</strong><small>Platform feature availability</small></span><input class="toggle" type="checkbox" ${featureState[name]?"checked":""} onchange="toggleFeature('${name.replace(/'/g,"\\'")}',this.checked)"></label>`).join("")}
 function toggleFeature(name,enabled){featureState[name]=enabled;toast(`${name}: ${enabled?"enabled":"disabled"}`)}
-window.toggleFeature = toggleFeature;
-
-function setGlobalTheme(theme){
-  globalTheme=theme;
-  document.querySelectorAll("[data-global-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.globalTheme===theme));
-  $("globalThemeStatus").textContent=`Selected default: ${theme}`;
-  applyTheme(theme);
-}
-window.setGlobalTheme = setGlobalTheme;
-
-function applyTheme(theme){
-  const dark=theme==="dark"||(theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme=dark?"dark":"light";
-  $("themeBtn").textContent=dark?"☀":"☾";
-}
-
+function setGlobalTheme(theme){globalTheme=theme;document.querySelectorAll("[data-global-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.globalTheme===theme));$("globalThemeStatus").textContent=`Selected default: ${theme}`;applyTheme(theme)}
+function applyTheme(theme){const dark=theme==="dark"||(theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";$ ("themeBtn").textContent=dark?"☀":"☾"}
 function filterCategory(cat){$("categoryFilter").value=cat;navigate("explore");renderExplore()}
-window.filterCategory = filterCategory;
-
-async function showProduct(id){
-  let p=products.find(x=>String(x.id)===String(id));
-  if(!p)return;
-  const nextViews = Number(p.views||0) + 1;
-  p.views = nextViews;
-  await supabase.from("products").update({views:nextViews}).eq("id",p.id);
-  const visual = p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}">` : escapeHtml(p.emoji||"📦");
-  $("detailPage").innerHTML=`<button class="text-btn" onclick="navigate('explore')">← Back to products</button><div class="detail-layout panel"><div class="detail-visual">${visual}</div><div><div class="muted">${escapeHtml(p.category||"")} · ${escapeHtml(p.condition||"")}</div><h1 class="page-title">${escapeHtml(p.title)}</h1><div class="detail-price">${money(p.price)}</div><p>${escapeHtml(p.description||"")}</p><p class="muted">📍 ${escapeHtml(p.area||"")}, ${escapeHtml(p.city||"Dire Dawa")}<br>Seller: ${escapeHtml(p.seller||"Seller")}<br>◉ ${nextViews} views</p><button class="primary" onclick="toast('Seller: ${escapeHtml(p.seller||"Seller")} (${escapeHtml(p.area||"Dire Dawa")})')">Contact seller</button> <button class="soft-btn" onclick="toast('Saved')">♡ Save</button></div></div>`;
-  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-  $("detailPage").classList.remove("hidden");
-  currentPage="detail";
-  window.scrollTo(0,0);
-}
-window.showProduct = showProduct;
-
-function openAuth(mode){
-  authMode=mode;
-  $("authTitle").textContent=mode==="signup"?"Create your account":"Log in to DireGebeya";
-  $("authName").parentElement.classList.toggle("hidden",mode==="login");
-  $("authPhone").parentElement.classList.toggle("hidden",mode==="login");
-  $("authRole").parentElement.classList.toggle("hidden",mode==="login");
-  $("authPassword").autocomplete=mode==="signup"?"new-password":"current-password";
-  $("authModal").classList.add("open");
-}
+function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$("detailPage").innerHTML=`<button class="text-btn" onclick="navigate('explore')">← Back to products</button><div class="detail-layout panel"><div class="detail-visual">${p.emoji}</div><div><div class="muted">${escapeHtml(p.category)} · ${escapeHtml(p.condition)}</div><h1 class="page-title">${escapeHtml(p.title)}</h1><div class="detail-price">${money(p.price)}</div><p>${escapeHtml(p.description)}</p><p class="muted">📍 ${escapeHtml(p.area)}, ${escapeHtml(p.city)}<br>Seller: ${escapeHtml(p.seller)}<br>◉ ${p.views} views</p><button class="primary" onclick="toast('Seller contact action triggered.')">Contact seller</button> <button class="soft-btn" onclick="toast('Saved product.')">♡ Save</button></div></div>`;document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$("detailPage").classList.remove("hidden");currentPage="detail";window.scrollTo(0,0)}
+function openAuth(mode){window.openAuth(mode);}
 function closeModal(id){$(id).classList.remove("open")}
-window.openAuth = openAuth;
-window.closeModal = closeModal;
-
-function renderProfileState(){
-  if(currentUser){
-    $("profileAuthCard").classList.add("hidden");
-    $("profileSessionCard").classList.remove("hidden");
-    $("sessionUserTitle").textContent = currentUser.user_metadata?.full_name || currentUser.email || "Account";
-    $("sessionUserMeta").textContent = `${currentUser.email || ""} · ${currentUser.user_metadata?.role || "Member"}`;
-    $("loginBtn").innerHTML = `<span class="login-label">Account</span>`;
-  }else{
-    $("profileAuthCard").classList.remove("hidden");
-    $("profileSessionCard").classList.add("hidden");
-    $("loginBtn").innerHTML = `<span class="login-label">Log in / </span>Sign up`;
-  }
-}
-
-async function signOutUser(){
-  await supabase.auth.signOut();
-  currentUser = null;
-  renderProfileState();
-  toast("Signed out");
-}
-window.signOutUser = signOutUser;
-
-async function loadData(){
-  const [pRes, sRes, bRes, rRes] = await Promise.all([
-    supabase.from("products").select("*").order("created_at",{ascending:false}),
-    supabase.from("shops").select("*"),
-    supabase.from("businesses").select("*"),
-    supabase.from("requests").select("*").order("created_at",{ascending:false})
-  ]);
-  if(!pRes.error && pRes.data) products = pRes.data;
-  if(!sRes.error && sRes.data) shops = sRes.data;
-  if(!bRes.error && bRes.data) businesses = bRes.data;
-  if(!rRes.error && rRes.data) requests = rRes.data;
-  renderHome();
-  renderExplore();
-  renderShops();
-  renderRequests();
-}
-
-async function loadAdminStats(){
-  const [u,p,s] = await Promise.all([
-    supabase.from("profiles").select("*",{count:"exact",head:true}),
-    supabase.from("products").select("*",{count:"exact",head:true}),
-    supabase.from("shops").select("*",{count:"exact",head:true})
-  ]);
-  if(!u.error) $("statUsers").textContent = u.count ?? "—";
-  if(!p.error) $("statProducts").textContent = p.count ?? products.length;
-  if(!s.error) $("statShops").textContent = s.count ?? shops.length;
-}
-
-$("loginBtn").addEventListener("click",()=>currentUser?navigate("profile"):openAuth("signup"));
-
-$("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const email = $("authEmail").value.trim();
-  const pw = $("authPassword").value;
-  if(authMode==="signup"){
-    const valid = pw.length>=8&&/[a-z]/.test(pw)&&/[A-Z]/.test(pw)&&/[0-9]/.test(pw)&&/[^A-Za-z0-9]/.test(pw);
-    if(!valid){toast("Use at least 8 characters with lowercase, uppercase, number and symbol.");return}
-    const full_name = $("authName").value.trim();
-    const phone = $("authPhone").value.trim();
-    const role = $("authRole").value;
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password: pw,
-      options: { data: { full_name, phone, role } }
-    });
-    if(error){toast(error.message);return}
-    if(data?.user){
-      await supabase.from("profiles").upsert({ id: data.user.id, full_name, phone, role });
-    }
-    toast("Account created. Check your email if confirmation is enabled.");
-    closeModal("authModal");
-  }else{
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
-    if(error){toast(error.message);return}
-    currentUser = data.user;
-    renderProfileState();
-    toast("Signed in");
-    closeModal("authModal");
-  }
-});
-
-$("adminLoginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if(error){toast(error.message);return}
-  currentUser = data.user;
-  renderProfileState();
-  closeModal("adminLoginModal");
-  loadAdminStats();
-  toast("Administrator signed in");
-});
-
-$("businessRegisterForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!currentUser){toast("Sign in required.");openAuth("login");return}
-  const payload = {
-    owner_id: currentUser.id,
-    name: $("bizName").value.trim(),
-    category: $("bizCategory").value,
-    city: $("bizCity").value.trim(),
-    area: $("bizArea").value.trim(),
-    phone: $("bizPhone").value.trim(),
-    description: $("bizDesc").value.trim(),
-    emoji: "🏢",
-    featured: false
-  };
-  const { error } = await supabase.from("businesses").insert(payload);
-  if(error){toast(error.message);return}
-  closeModal("businessRegisterModal");
-  e.target.reset();
-  await loadData();
-  toast("Business saved");
-});
-
-$("productForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!currentUser){toast("Please sign in to post a product.");openAuth("login");return}
-  const files = Array.from($("photoInput").files || []);
-  let image_url = null;
-  if(files[0]){
-    const ext = (files[0].name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g,"");
-    const filePath = `${currentUser.id}/${Date.now()}.${ext}`;
-    const up = await supabase.storage.from("product-images").upload(filePath, files[0]);
-    if(up.error){toast(up.error.message);return}
-    const { data: pub } = supabase.storage.from("product-images").getPublicUrl(filePath);
-    image_url = pub?.publicUrl || null;
-  }
-  const payload = {
-    seller_id: currentUser.id,
-    seller: currentUser.user_metadata?.full_name || currentUser.email || "Seller",
-    title: $("postTitle").value.trim(),
-    price: Number($("postPrice").value || 0),
-    pricing_type: $("postPricingType").value,
-    category: $("postCategory").value,
-    condition: $("postCondition").value,
-    city: $("postCity").value.trim(),
-    area: $("postArea").value.trim(),
-    description: $("postDescription").value.trim(),
-    availability: $("postAvailability").value,
-    image_url,
-    emoji: "📦",
-    views: 0,
-    sponsored: false
-  };
-  const { error } = await supabase.from("products").insert(payload);
-  if(error){toast(error.message);return}
-  e.target.reset();
-  $("photoHint").textContent = "Choose up to 10 real product photos.";
-  await loadData();
-  navigate("explore");
-  toast("Product published");
-});
-
-$("requestForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!currentUser){toast("Please sign in to post a request.");openAuth("login");return}
-  const payload = {
-    user_id: currentUser.id,
-    author: currentUser.user_metadata?.full_name || currentUser.email || "Member",
-    text: $("requestText").value.trim(),
-    phone: $("requestPhone").value.trim() || null,
-    time_label: "Just now",
-    likes: 0,
-    comments: 0
-  };
-  const { error } = await supabase.from("requests").insert(payload);
-  if(error){toast(error.message);return}
-  e.target.reset();
-  await loadData();
-  toast("Request posted");
-});
-
+$("loginBtn").addEventListener("click",()=>openAuth("signup"));
+$("businessRegisterForm").addEventListener("submit",e=>{e.preventDefault();toast("Business registration submitted.");closeModal("businessRegisterModal");openAuth("signup")});
 ["businessSearch","businessCategory"].forEach(id=>$(id)?.addEventListener("input",renderBusinesses));
+$("productForm").addEventListener("submit",e=>{e.preventDefault();toast("Sign in to publish a product.");openAuth("signup")});
+$("requestForm").addEventListener("submit",e=>{e.preventDefault();toast("Sign in to publish a request.");openAuth("signup")});
 $("photoInput").addEventListener("change",e=>{let n=e.target.files.length;$("photoHint").textContent=n>10?"Please choose no more than 10 photos.":`${n} photo(s) selected.`;if(n>10)e.target.value=""});
 $("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){navigate("explore");$("exploreSearch").value=e.target.value;renderExplore()}});
 ["exploreSearch","categoryFilter","conditionFilter","sortFilter"].forEach(id=>$(id).addEventListener("input",renderExplore));
 ["shopSearch","shopCity"].forEach(id=>$(id).addEventListener("input",renderShops));
 $("themeBtn").addEventListener("click",()=>{let dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"☀":"☾"});
 ["authModal","adminLoginModal","businessRegisterModal","detailModal"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target===$(id))closeModal(id)}));
+renderCategories();renderHome();renderRequests();renderExplore();renderShops();renderBusinesses();renderFeatureControls();
 
-supabase.auth.getSession().then(({ data })=>{
-  currentUser = data?.session?.user || null;
-  renderProfileState();
+// ---- DireGebeya production integration layer (Google OAuth + profile + AI event telemetry) ----
+let dgSupabase = null, dgSession = null, dgProfile = null, dgAdmin = false;
+const dgConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(DIREGE_BEYA_SUPABASE_URL) && !DIREGE_BEYA_SUPABASE_URL.includes('YOUR_PROJECT') && DIREGE_BEYA_SUPABASE_ANON_KEY && !DIREGE_BEYA_SUPABASE_ANON_KEY.includes('YOUR_');
+if (window.supabase && dgConfigured) dgSupabase = window.supabase.createClient(DIREGE_BEYA_SUPABASE_URL, DIREGE_BEYA_SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+function dgToast(s){ if(typeof toast==='function') toast(s); else alert(s); }
+function dgOpenAuth(){ if(!dgSupabase){dgToast('Supabase client could not initialize.');return;} document.getElementById('authModal').classList.add('open'); }
+window.openAuth = dgOpenAuth;
+window.openAdminLogin = function(){ if(!dgSupabase){dgToast('Supabase client could not initialize.');return;} document.getElementById('adminLoginModal').classList.add('open'); };
+async function dgGoogleLogin(){
+ if(!dgSupabase){dgToast('Supabase client could not initialize.');return;}
+ const {error}=await dgSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname,queryParams:{prompt:'select_account'}}});
+ if(error) dgToast('Google sign-in failed: '+error.message);
+}
+document.getElementById('googleSignInBtn')?.addEventListener('click',dgGoogleLogin);
+document.getElementById('adminGoogleBtn')?.addEventListener('click',dgGoogleLogin);
+async function dgLoadIdentity(){
+ if(!dgSupabase)return;
+ const {data:{session},error}=await dgSupabase.auth.getSession(); if(error){console.error(error);return;}
+ dgSession=session; if(!session){return;}
+ const {data:profile,error:profileErr}=await dgSupabase.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+ if(profileErr){console.error(profileErr);dgToast('Could not load your profile.');return;}
+ dgProfile=profile;
+ const {data:admin}=await dgSupabase.from('admin_users').select('user_id,is_active').eq('user_id',session.user.id).eq('is_active',true).maybeSingle();
+ dgAdmin=!!admin;
+ if(!profile || !profile.phone_e164){
+   document.getElementById('setupName').value=profile?.full_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || '';
+   document.getElementById('profileSetupModal').classList.add('open');
+ }
+ dgUpdateAccountUI();
+}
+function dgUpdateAccountUI(){
+ const panel=document.querySelector('#profilePage .panel'); if(!panel)return;
+ if(dgSession && dgProfile){panel.innerHTML=`<h3 style="margin-top:0">Welcome, ${escapeHtml(dgProfile.full_name)}</h3><p class="muted">${escapeHtml(dgSession.user.email||'')} · ${escapeHtml(dgProfile.phone_e164||'')}</p><p class="muted">Account status: ${escapeHtml(dgProfile.account_status||'active')}</p><button class="soft-btn" id="dgSignOut">Sign out</button>`;document.getElementById('dgSignOut')?.addEventListener('click',async()=>{await dgSupabase.auth.signOut();location.reload();});}
+}
+document.getElementById('profileSetupForm')?.addEventListener('submit',async e=>{
+ e.preventDefault(); if(!dgSession||!dgSupabase){dgToast('Please sign in with Google first.');return;}
+ const full_name=document.getElementById('setupName').value.trim(), rawPhone=document.getElementById('setupPhone').value.trim(), role=document.getElementById('setupRole').value;
+ let phone_e164=rawPhone.replace(/[\s()-]/g,''); if(/^0[97]\d{8}$/.test(phone_e164)) phone_e164='+251'+phone_e164.slice(1);
+ if(full_name.length<2||!/^\+[1-9]\d{7,14}$/.test(phone_e164)){dgToast('Enter a valid international phone number, for example +2519XXXXXXXX.');return;}
+ const {error}=await dgSupabase.rpc('complete_my_profile',{p_full_name:full_name,p_phone_e164:phone_e164,p_role:role});
+ if(error){dgToast('Profile could not be saved: '+error.message);return;}
+ dgProfile={...(dgProfile||{}),id:dgSession.user.id,full_name,phone_e164};document.getElementById('profileSetupModal').classList.remove('open');dgUpdateAccountUI();dgToast('Your DireGebeya profile is ready.');
 });
-supabase.auth.onAuthStateChange((_event, session)=>{
-  currentUser = session?.user || null;
-  renderProfileState();
-});
+// Collect coarse, non-sensitive UX events only. No search text, phone, email, passwords or message contents.
+let dgLastEventAt=0;
+async function dgTrack(event_type, metadata={}){
+ if(!dgSupabase)return; const now=Date.now(); if(now-dgLastEventAt<1200 && event_type==='page_view')return; dgLastEventAt=now;
+ const safe={page:String(metadata.page||'').slice(0,40),source:String(metadata.source||'web').slice(0,20)};
+ try{await dgSupabase.from('platform_activity_events').insert({user_id:dgSession?.user?.id||null,event_type,metadata:safe});}catch(err){console.debug('Activity telemetry unavailable',err.message);}
+}
+const dgOriginalNavigate=window.navigate;
+if(typeof dgOriginalNavigate==='function') window.navigate=function(page){dgOriginalNavigate(page);dgTrack('page_view',{page});};
+const dgOriginalShowProduct=window.showProduct;
+if(typeof dgOriginalShowProduct==='function') window.showProduct=function(id){dgTrack('product_opened',{source:'web'});return dgOriginalShowProduct(id);};
+document.getElementById('globalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')dgTrack('search_used',{source:'header'});});
+document.getElementById('exploreSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')dgTrack('search_used',{source:'explore'});});
+['categoryFilter','conditionFilter','sortFilter'].forEach(id=>document.getElementById(id)?.addEventListener('change',()=>dgTrack('filter_used',{source:id})));
+async function dgLoadMarketplace(){
+ if(!dgSupabase)return;
+ try{
+  const [{data:rows,error},{data:cats}] = await Promise.all([
+   dgSupabase.from('products').select('id,title,price_etb,pricing_type,condition,availability,neighborhood,description,view_count,seller_id,shop_id,category_id,city_id,product_images(storage_path,display_order),categories(name),locations(city_name)').eq('listing_status','active').is('deleted_at',null).order('published_at',{ascending:false}).limit(60),
+   dgSupabase.from('categories').select('id,name,icon').eq('is_active',true).order('sort_order')
+  ]);
+  if(error)throw error;
+  if(Array.isArray(rows)){
+   products=rows.map(p=>({id:p.id,title:p.title,price:Number(p.price_etb),category:p.categories?.name||'Other',condition:p.condition.replace('_',' '),city:p.locations?.city_name||'Dire Dawa',area:p.neighborhood,seller:'Seller',emoji:'📦',views:Number(p.view_count||0),sponsored:false,description:p.description,imagePath:(p.product_images||[]).sort((a,b)=>a.display_order-b.display_order)[0]?.storage_path,availability:p.availability}));
+   renderHome();renderExplore();
+  }
+  await dgTrack('marketplace_loaded',{source:'web'});
+ }catch(err){console.error('Marketplace load failed',err);dgToast('Live listings could not load. Check database policies and schema.');}
+}
+dgSupabase?.auth.onAuthStateChange((_event,session)=>{dgSession=session;setTimeout(()=>dgLoadIdentity(),0);});
+if(dgSupabase){dgLoadIdentity().then(async()=>{await dgLoadMarketplace();dgTrack('page_view',{page:'home'});});}
 
-renderCategories();
-renderFeatureControls();
-loadData();
+
+async function dgRefreshAiRecommendations(){
+ if(!dgSupabase||!dgAdmin)return;
+ const {data,error}=await dgSupabase.from('ai_recommendations').select('id,title,summary,priority,status,created_at').order('created_at',{ascending:false}).limit(10);
+ const host=document.getElementById('dgAiRecommendations'); if(!host)return;
+ if(error){host.innerHTML='<p class="hint">Could not load AI recommendations. Check admin RLS.</p>';return;}
+ host.innerHTML=(data||[]).map(x=>`<div class="request"><div class="request-top"><strong>${escapeHtml(x.title)}</strong><span class="badge">${escapeHtml(x.priority)}</span></div><p>${escapeHtml(x.summary)}</p><small class="muted">${escapeHtml(x.status)} · ${new Date(x.created_at).toLocaleString()}</small></div>`).join('')||'<p class="muted">No AI recommendations yet.</p>';
+}
+document.getElementById('dgRunAi')?.addEventListener('click',async()=>{
+ const status=document.getElementById('dgAiStatus');
+ if(!dgSupabase||!dgSession){status.textContent='Sign in with the authorized admin Google account first.';return;}
+ if(!dgAdmin){status.textContent='Your account is not authorized as an active administrator.';return;}
+ status.textContent='Analyzing recent aggregated activity…';
+ const {data,error}=await dgSupabase.functions.invoke('ai-platform-monitor',{body:{task:'analyze_recent_activity'}});
+ if(error){status.textContent='AI analysis failed: '+error.message;return;}
+ status.textContent=data?.message||'Analysis completed.'; await dgRefreshAiRecommendations();
+});
+const dgAdminObserver=new MutationObserver(()=>{if(dgAdmin&&document.getElementById('adminPage')&&!document.getElementById('adminPage').classList.contains('hidden'))dgRefreshAiRecommendations();});
+dgAdminObserver.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 </script>
 </body>
 </html>
