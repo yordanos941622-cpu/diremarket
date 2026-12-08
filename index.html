@@ -35,16 +35,20 @@ h1.t{font-size:28px;letter-spacing:-.6px;margin:2px 0 4px}h2{font-size:19px;marg
 .hero{border-radius:24px;padding:44px 36px;background:radial-gradient(900px 300px at 90% -10%,color-mix(in srgb,var(--sun) 35%,transparent),transparent),linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);box-shadow:var(--sh)}
 .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-1.6px;margin:0 0 12px;max-width:620px}.hero p{max-width:480px;opacity:.9;margin:0 0 22px}
 .hero .btn{border-color:transparent}.hero .pri{background:#fff;color:#0b3b37}.hero .ghost{background:rgba(255,255,255,.16);color:inherit}
+.banner{background:var(--s);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.end{justify-content:flex-end}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.chip{border:1px solid var(--ln);background:var(--s);border-radius:99px;padding:8px 14px;white-space:nowrap;font-weight:600}.chip:hover{border-color:var(--ac);color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ln);background:var(--s);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:600}.chip:hover{border-color:var(--ac);color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.grid.shg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .pc{background:var(--s);border:1px solid var(--ln);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;transition:.18s}
-.pc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.pi{aspect-ratio:4/3;background:var(--s2);display:grid;place-items:center;font-size:42px;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
-.pb{padding:12px 14px 14px}.pt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp{font-weight:800;color:var(--ac);font-size:17px;margin:2px 0}.pm{font-size:12px;color:var(--mu)}
-.fav{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--s) 90%,transparent);display:grid;place-items:center;color:var(--mu)}.fav.on{color:var(--bad)}.fav.on .ic{fill:currentColor}
-.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pc:hover,.pc:focus-visible,.pc:active{transform:scale(1.22);z-index:6;box-shadow:var(--sh)}
+.pc.pro{border-color:color-mix(in srgb,var(--sun) 65%,var(--ln))}
+.pi{aspect-ratio:1/1;background:var(--s2);display:grid;place-items:center;font-size:30px;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
+.pb{padding:7px 9px 9px}.pt{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp{font-weight:800;color:var(--ac);font-size:13.5px;margin:1px 0}.pm{font-size:11px;color:var(--mu)}
+.fav{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in srgb,var(--s) 90%,transparent);display:grid;place-items:center;color:var(--mu)}.fav.on{color:var(--bad)}.fav.on .ic{fill:currentColor}
+.fav .ic{width:14px;height:14px}.vt{display:inline-flex;align-items:center;background:var(--ac);color:var(--on);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}.ptag{display:inline-flex;align-items:center;background:color-mix(in srgb,var(--sun) 22%,transparent);color:#92400e;border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-left:4px}
+[data-theme=dark] .ptag,[data-theme=blue] .ptag{color:#fde68a}
+.bd.un{background:var(--s2);color:var(--mu);font-size:11px}.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:18px}
 .shop{display:flex;gap:12px;align-items:center}.av{width:46px;height:46px;border-radius:13px;background:var(--s2);display:grid;place-items:center;font-weight:800;color:var(--ac);flex:none}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start}
 .ask{padding:16px;border-bottom:1px solid var(--ln)}.ask:last-child{border:0}.ask p{margin:6px 0;white-space:pre-wrap}
@@ -57,7 +61,7 @@ h1.t{font-size:28px;letter-spacing:-.6px;margin:2px 0 4px}h2{font-size:19px;marg
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.stat{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:16px}.stat b{display:block;font-size:28px;letter-spacing:-1px}.stat span{color:var(--mu);font-size:13px}
 .tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--s)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-size:12.5px;background:var(--s2)}tr:last-child td{border:0}
 .mb{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}.mb.open{display:flex}
-.md{width:min(100%,540px);max-height:90vh;overflow:auto;background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:var(--sh);animation:pop .18s}@keyframes pop{from{transform:scale(.96);opacity:0}}
+.md{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:var(--sh);animation:pop .18s}@keyframes pop{from{transform:scale(.96);opacity:0}}
 .md h3{margin:0 0 12px;font-size:20px}.dimg{aspect-ratio:4/3;border-radius:14px;background:var(--s2);overflow:hidden;display:grid;place-items:center;font-size:70px;margin-bottom:14px}.dimg img{width:100%;height:100%;object-fit:contain}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 17px;border-radius:12px;z-index:90;font-weight:600;font-size:14px;max-width:92vw;box-shadow:var(--sh)}.toast.err{background:var(--bad);color:#fff}
 .bn{display:none}
@@ -83,21 +87,26 @@ h1.t{font-size:28px;letter-spacing:-.6px;margin:2px 0 4px}h2{font-size:19px;marg
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 "use strict";
-const CFG={url:"https://rcbwsmghwodmhdyskgwf.supabase.co",key:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",bucket:"product-images"};
+const CFG={url:"https://rcbwsmghwodmhdyskgwf.supabase.co",key:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",bucket:"product-images",receiptBucket:"payment-receipts"};
 const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=n=>"ETB "+Number(n||0).toLocaleString("en-US"),date=d=>new Date(d).toLocaleDateString(),V=h=>$("#v").innerHTML=h,sk=n=>'<div class="skel"></div>'.repeat(n);
+const money=n=>"ETB "+Number(n||0).toLocaleString("en-US"),date=d=>d?new Date(d).toLocaleDateString():"—",V=h=>$("#v").innerHTML=h,sk=n=>'<div class="skel"></div>'.repeat(n);
 const DEV=["localhost","127.0.0.1"].includes(location.hostname)||/[?&]debug/.test(location.search);
-const S={user:null,profile:null,admin:false,ready:false,cats:[],cities:[],products:[],shops:[],favs:new Set(),f:{q:"",cat:"",sort:"new"},ad:{page:0,q:""},asks:[],cm:{},nm:{}};
+const S={user:null,profile:null,admin:false,ready:false,cats:[],cities:[],products:[],shops:[],favs:new Set(),sv:new Set(),promoProd:new Set(),promoShop:new Set(),settings:{},f:{q:"",cat:"",sort:"new"},ad:{page:0,q:"",status:""},asks:[],cm:{},nm:{}};
 const IC={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4",plus:"M12 5v14M5 12h14",chat:"M4 5h16v11H9l-5 4z",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",heart:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
 const badge=s=>`<span class="bd ${/active|verified|approved|resolved|open/i.test(s)?"ok":/pending|new/i.test(s)?"wn":"bad"}">${esc(s||"—")}</span>`;
 const btn=(l,a,d={},c="")=>`<button class="btn sm ${c}" data-act="${a}" ${Object.entries(d).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${l}</button>`;
 const tg=u=>String(u||"").replace(/^@/,"").replace(/[^\w]/g,"").slice(0,32);
+const num=v=>{let x=String(v||"").replace(/[^\d.,]/g,"").replace(/,/g,"");if((x.match(/\./g)||[]).length>1)x=x.replace(/\./g,"");const n=parseFloat(x);return isNaN(n)?null:n};
+const vt=ok=>ok?'<span class="vt">✓ Verified</span>':'<span class="bd un">Unverified</span>';
+const isV=x=>x.verification_status==="verified"&&(!x.verified_until||new Date(x.verified_until)>Date.now());
+const shrink=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>r(b||f),"image/jpeg",.82)};i.onerror=()=>r(f);i.src=u});
+document.addEventListener("focusout",e=>{if(e.target.name==="price"){const n=num(e.target.value);if(n!==null)e.target.value=n.toLocaleString("en-US",{maximumFractionDigits:2})}});
 const tgl=u=>tg(u)?`<a target="_blank" rel="noopener" href="https://t.me/${tg(u)}">@${tg(u)}</a>`:"";
-let tt;function toast(m,e){const t=$("#toast");t.textContent=m;t.className="toast"+(e?" err":"");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),3600)}
+let tt;function toast(m,e){const t=$("#toast");t.textContent=m;t.className="toast"+(e?" err":"");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),3800)}
 function fail(l,e){console.error(l,e.code,e.message,e.details,e.hint);
- toast((e.code==="42501"?"You don't have permission to do that.":e.code==="23505"?"That record already exists.":/JWT|expired/i.test(e.message)?"Your session expired. Please sign in again.":"That didn't work. Please try again.")+(DEV?` [${e.code||""}] ${e.message}`:""),1)}
+ toast((e.code==="42501"?"You don't have permission to do that.":e.code==="23505"?"That record already exists.":e.code==="23514"?"One of the values is not accepted by the database.":e.code==="23502"?"A required field is missing.":/JWT|expired/i.test(e.message)?"Your session expired. Please sign in again.":/POST_LIMIT/i.test(e.message)?e.message:"That didn't work. Please try again.")+(DEV?` [${e.code||""}] ${e.message}`:""),1)}
 function modal(h){$("#md").innerHTML=h;$("#mb").classList.add("open")}
 function closeM(){if(window._c){const r=_c;_c=null;r(false)}$("#mb").classList.remove("open")}
 const sure=m=>new Promise(r=>{window._c=r;modal(`<h3>Please confirm</h3><p>${esc(m)}</p><div class="row end"><button class="btn" data-act="no">Cancel</button><button class="btn pri" data-act="yes">Confirm</button></div>`)});
@@ -141,18 +150,32 @@ function setup(){modal(`<h3>Complete your profile</h3><p class="sub">Buyers and 
 <div class="fld"><label>Telegram username (optional)</label><input name="t" maxlength="33"></div><button class="btn pri">Save profile</button></form>`)}
 
 /* public data */
+const unq=v=>typeof v==="string"?v.replace(/^"+|"+$/g,""):v;
 async function loadPublic(){
- const [c,l,s]=await Promise.all([sb.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order"),sb.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true),sb.from("shops").select("*").order("created_at",{ascending:false}).limit(60)]);
+ const [c,l,s,ps,ap]=await Promise.all([
+  sb.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order"),
+  sb.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true),
+  sb.from("shops").select("*").order("created_at",{ascending:false}).limit(60),
+  sb.rpc("public_settings"),
+  sb.rpc("active_promotions")
+ ]);
  if(c.error)fail("categories",c.error);if(l.error)fail("locations",l.error);if(s.error)fail("shops",s.error);
  S.cats=c.data||[];S.cities=l.data||[];S.shops=s.data||[];
+ S.settings=ps.data||{};
+ S.promoProd=new Set();S.promoShop=new Set();
+ (ap.data||[]).forEach(x=>{if(x.product_id)S.promoProd.add(x.product_id);if(x.shop_id)S.promoShop.add(x.shop_id)});
+ const sv=await sb.from("seller_verifications").select("user_id,verified_until");
+ S.sv=new Set((sv.data||[]).filter(x=>!x.verified_until||new Date(x.verified_until)>Date.now()).map(x=>x.user_id));
  let p=await sb.from("products").select("*,product_images(storage_path,display_order)").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80);
  if(p.error){console.error("products+images",p.error.code,p.error.message);p=await sb.from("products").select("*").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80)}
- if(p.error)fail("products",p.error);S.products=p.data||[];
+ if(p.error)fail("products",p.error);
+ S.products=(p.data||[]).sort((a,b)=>(S.promoProd.has(b.id)?1:0)-(S.promoProd.has(a.id)?1:0));
 }
 const cat=id=>S.cats.find(c=>c.id===id),city=id=>S.cities.find(c=>c.id===id)?.city_name||"Dire Dawa";
 const pimg=p=>{const f=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order)[0];return f?sb.storage.from(CFG.bucket).getPublicUrl(f.storage_path).data.publicUrl:""};
-const pcard=p=>`<article class="pc" data-act="open" data-id="${esc(p.id)}"><button class="fav ${S.favs.has(p.id)?"on":""}" data-act="fav" data-id="${esc(p.id)}" aria-label="Save">${ic("heart")}</button><div class="pi">${pimg(p)?`<img loading="lazy" alt="" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div><div class="pb"><div class="pt">${esc(p.title)}</div><div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)}</div><div class="pm">${esc(p.neighborhood)}, ${esc(city(p.city_id))}</div></div></article>`;
-const scard=s=>`<div class="card shop"><div class="av">${esc(s.name.charAt(0).toUpperCase())}</div><div><b>${esc(s.name)}</b> ${s.verification_status==="verified"?badge("verified"):""}<div class="pm">${esc(s.neighborhood||"Dire Dawa")} · ${esc(cat(s.category_id)?.name||"Local shop")}</div></div></div>`;
+const pcard=p=>{const pro=S.promoProd.has(p.id);return`<article class="pc ${pro?"pro":""}" tabindex="0" data-act="open" data-id="${esc(p.id)}"><button class="fav ${S.favs.has(p.id)?"on":""}" data-act="fav" data-id="${esc(p.id)}" aria-label="Save">${ic("heart")}</button><div class="pi">${pimg(p)?`<img loading="lazy" alt="" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div><div class="pb"><div class="pt">${esc(p.title)}${pro?'<span class="ptag">★ Promoted</span>':""}</div><div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)}</div><div class="pm">${esc(p.neighborhood)}, ${esc(city(p.city_id))}</div></div></article>`};
+const scard=s=>{const pro=S.promoShop.has(s.id);return`<div class="card shop"><div class="av">${esc(s.name.charAt(0).toUpperCase())}</div><div style="min-width:0;flex:1"><b>${esc(s.name)}</b> ${vt(isV(s))}${pro?'<span class="ptag">★ Promoted</span>':""}<div class="pm">${esc(s.neighborhood||"Dire Dawa")} · ${esc(cat(s.category_id)?.name||"Local shop")}</div></div></div>`};
+const banner=()=>{const t=unq(S.settings.announcement_text);return t?`<div class="banner">${esc(t)}</div>`:""};
 
 /* router */
 const R={};
@@ -161,12 +184,12 @@ async function route(){const [p,sub]=(location.hash.slice(2)||"home").split("/")
  S.route=n;mark();scrollTo(0,0);await R[n](sub)}
 addEventListener("hashchange",route);
 
-R.home=()=>{V(`<section class="hero"><h1>Find it. Sell it. Right here in Dire Dawa.</h1><p>Local products, trusted shops and neighbors who can help.</p><div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn ghost" href="#/post">Sell something</a></div></section>
+R.home=()=>{V(`${banner()}<section class="hero"><h1>Find it. Sell it. Right here in Dire Dawa.</h1><p>Local products, trusted shops and neighbors who can help.</p><div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn ghost" href="#/post">Sell something</a></div></section>
 <h2>Categories</h2><div class="chips">${S.cats.map(c=>`<button class="chip" data-act="cat" data-id="${esc(c.id)}">${esc(c.icon||"📦")} ${esc(c.name)}</button>`).join("")}</div>
 <h2>Latest listings</h2><div class="grid">${S.products.slice(0,8).map(pcard).join("")||'<div class="empty">No listings yet. Be the first to sell something.</div>'}</div>
-<h2>Shops</h2><div class="grid">${S.shops.slice(0,6).map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`)};
+<h2>Shops</h2><div class="grid shg">${S.shops.slice(0,6).map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`)};
 
-R.explore=()=>{const f=S.f;V(`<h1 class="t">Explore</h1><p class="sub">Products from sellers across Dire Dawa.</p><div class="filters"><input data-f="q" type="search" placeholder="Search products" value="${esc(f.q)}"><select data-f="cat"><option value="">All categories</option>${S.cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select><select data-f="sort"><option value="new">Newest</option><option value="low" ${f.sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${f.sort==="high"?"selected":""}>Price: high to low</option></select></div><div class="grid" id="grid"></div>`);grid()};
+R.explore=()=>{const f=S.f;V(`${banner()}<h1 class="t">Explore</h1><p class="sub">Products from sellers across Dire Dawa.</p><div class="filters"><input data-f="q" type="search" placeholder="Search products" value="${esc(f.q)}"><select data-f="cat"><option value="">All categories</option>${S.cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select><select data-f="sort"><option value="new">Newest</option><option value="low" ${f.sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${f.sort==="high"?"selected":""}>Price: high to low</option></select></div><div class="grid" id="grid"></div>`);grid()};
 function grid(){const f=S.f,q=f.q.toLowerCase();let l=S.products.filter(p=>(!f.cat||p.category_id===f.cat)&&(!q||`${p.title} ${p.description}`.toLowerCase().includes(q)));
  if(f.sort==="low")l.sort((a,b)=>a.price_etb-b.price_etb);if(f.sort==="high")l.sort((a,b)=>b.price_etb-a.price_etb);
  $("#grid").innerHTML=l.map(pcard).join("")||'<div class="empty">No products match. Try a different search or category.</div>'}
@@ -174,25 +197,33 @@ document.addEventListener("input",e=>{const k=e.target.dataset?.f;if(k){S.f[k]=e
 $("#gs").addEventListener("keydown",e=>{if(e.key==="Enter"){S.f.q=e.target.value;location.hash!=="#/explore"?location.hash="#/explore":route()}});
 
 R.post=()=>{if(!S.user){V(`<div class="empty">Sign in to post a listing.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- V(`<h1 class="t">Post a product</h1><p class="sub">Clear photos and an honest description sell faster.</p><form class="card fl" data-form="post">
+ const rules=unq(S.settings.listing_rules);
+ V(`${banner()}<h1 class="t">Post a product</h1><p class="sub">Clear photos and an honest description sell faster.</p>
+ <div id="quotaBox" class="card" style="margin-bottom:14px">${sk(1)}</div>
+ ${rules?`<div class="card" style="margin-bottom:14px"><b>Listing rules</b><p class="pm" style="margin:6px 0 0;white-space:pre-line">${esc(rules)}</p></div>`:""}
+ <form class="card fl" data-form="post">
 <div class="fld"><label>Title</label><input name="title" required maxlength="100"></div>
-<div class="fl f2"><div class="fld"><label>Price (ETB)</label><input name="price" type="number" min="0" required></div><div class="fld"><label>Pricing</label><select name="pt"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div>
+<div class="fl f2"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,500.50"></div><div class="fld"><label>Pricing</label><select name="pt"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div>
 <div class="fld"><label>Category</label><select name="cat" required><option value="">Choose</option>${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
 <div class="fld"><label>Condition</label><select name="cond"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div>
 <div class="fld"><label>City</label><select name="city">${[...new Map(S.cities.map(c=>[c.city_name,c])).values()].map(c=>`<option value="${esc(c.id)}">${esc(c.city_name)}</option>`).join("")}</select></div>
 <div class="fld"><label>Neighborhood</label><input name="nb" required maxlength="80"></div></div>
 <div class="fld"><label>Description</label><textarea name="d" required maxlength="3000"></textarea></div>
-<div class="fld"><label>Photos (up to 10, 5 MB each)</label><input name="img" type="file" accept="image/*" multiple></div><button class="btn pri">Publish listing</button></form>`)};
+<div class="fld"><label>Photos (up to 10)</label><input name="img" type="file" accept="image/*" multiple></div><button class="btn pri">Publish listing</button></form>`);
+ loadQuota()};
+async function loadQuota(){const {data,error}=await sb.rpc("my_posting_status",{p_shop:null});if(!$("#quotaBox"))return;
+ if(error||!data){$("#quotaBox").innerHTML=`<span class="pm">Posting allowance unavailable.</span>`;return}
+ const left=Math.max(0,data.free_limit-data.free_used);
+ $("#quotaBox").innerHTML=`<div class="row"><div class="sp"><b>Posting allowance</b><div class="pm">Free used: <b>${data.free_used} / ${data.free_limit}</b> (${left} free left) · Paid credits: <b>${data.credits}</b></div></div>${btn("Buy post credits","paymodal",{kind:"publishing"})}</div>`}
 
-R.shops=()=>{V(`<div class="row"><div class="sp"><h1 class="t">Shops &amp; businesses</h1><p class="sub">Verified storefronts and local businesses.</p></div><button class="btn pri" data-act="newshop">Register a shop</button></div><div class="filters" style="grid-template-columns:1fr"><input data-s="1" type="search" placeholder="Search shops"></div><div class="grid" id="sg">${S.shops.map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`)};
+R.shops=async()=>{let mine=[];if(S.user){const m=await sb.from("shops").select("*").eq("owner_id",S.user.id);mine=m.data||[]}
+ V(`${banner()}<div class="row"><div class="sp"><h1 class="t">Shops &amp; businesses</h1><p class="sub">Verified shops are checked by our team. All others are shown as unverified.</p></div>${S.user?btn("Become merchant","merchant")+" ":""}<button class="btn pri" data-act="newshop">Register a shop</button></div>
+ ${mine.length?`<h2>Your shops</h2><div class="grid shg">${mine.map(x=>`<div>${scard(x)}<div class="row" style="margin-top:6px">${isV(x)?"":btn("Buy verification","paymodal",{kind:"verification",shop:x.id})}${btn("Promote shop","paymodal",{kind:"promotion",shop:x.id})}</div></div>`).join("")}</div>`:""}
+ <div class="filters" style="grid-template-columns:1fr"><input data-s="1" type="search" placeholder="Search shops"></div><div class="grid shg" id="sg">${S.shops.map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`)};
 document.addEventListener("input",e=>{if(e.target.dataset?.s){const q=e.target.value.toLowerCase();$("#sg").innerHTML=S.shops.filter(s=>s.name.toLowerCase().includes(q)).map(scard).join("")||'<div class="empty">No shops match.</div>'}});
 
-const aq=p=>{const l=String(p.content).split("\n"),m=/^Category:/.test(l[l.length-1])?l.pop():"";return{t:l[0],b:l.slice(1).join("\n").trim(),m}};
-R.ask=async()=>{V(`<h1 class="t">Ask DireDawa</h1><p class="sub">Looking for something? Ask your neighbors.</p><div class="cols"><div class="card" id="al">${sk(3)}</div><form class="card fl" data-form="ask"><h3 style="margin:0">New request</h3>
-<div class="fld"><label>What do you need?</label><input name="t" required maxlength="100" placeholder="e.g. Used laptop under 25,000 ETB"></div>
-<div class="fld"><label>Category</label><select name="c">${S.cats.map(c=>`<option>${esc(c.name)}</option>`).join("")}</select></div>
-<div class="fld"><label>Details</label><textarea name="d" required maxlength="1200"></textarea></div><div class="fld"><label>Budget (ETB, optional)</label><input name="b" type="number" min="0"></div>
-<div class="fld"><label>Area</label><input name="l" value="Dire Dawa"></div><button class="btn pri">${S.user?"Post request":"Sign in to post"}</button></form></div>`);await asks()};
+const aq=p=>({t:String(p.content).replace(/\s+/g," ").slice(0,70)});
+R.ask=async()=>{V(`${banner()}<h1 class="t">Ask DireDawa</h1><p class="sub">Looking for something? Ask your neighbors.</p><div class="cols"><div class="card" id="al">${sk(3)}</div><form class="card fl" data-form="ask"><h3 style="margin:0">Write a post</h3><div class="fld"><textarea name="t" required maxlength="2000" placeholder="Looking for something? Write it here."></textarea></div><button class="btn pri">${S.user?"Post":"Sign in to post"}</button></form></div>`);await asks()};
 async function asks(){const {data,error}=await sb.from("looking_for_posts").select("*").order("created_at",{ascending:false}).limit(50);
  if(error){console.error("looking_for_posts",error.code,error.message,error.details,error.hint);$("#al").innerHTML=`<div class="empty">We couldn't load requests. Please try again.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
  const now=Date.now();S.asks=(data||[]).filter(r=>S.admin||(!r.deleted_at&&new Date(r.expires_at)>now));S.cm={};S.nm={};
@@ -200,28 +231,57 @@ async function asks(){const {data,error}=await sb.from("looking_for_posts").sele
   (c.data||[]).forEach(x=>(S.cm[x.post_id]=S.cm[x.post_id]||[]).push(x));
   const u=[...new Set([...S.asks.map(r=>r.author_id),...(c.data||[]).map(x=>x.user_id)])];
   const p=await sb.from("profiles").select("id,full_name,telegram_username").in("id",u);(p.data||[]).forEach(x=>S.nm[x.id]=x)}
- $("#al").innerHTML=S.asks.map(r=>{const a=aq(r),o=S.nm[r.author_id]||{};return`<div class="ask"><b>${esc(a.t)}</b> ${r.deleted_at?badge("removed"):""}<p>${esc(a.b)}</p><div class="pm">${esc(o.full_name||"Member")} ${tgl(o.telegram_username)} · ${esc(a.m.replace("Category: ",""))} · ${date(r.created_at)}</div>
+ $("#al").innerHTML=S.asks.map(r=>{const a=aq(r),o=S.nm[r.author_id]||{};return`<div class="ask">${r.deleted_at?badge("removed"):""}<p>${esc(r.content)}</p><div class="pm">${esc(o.full_name||"Member")} ${vt(S.sv.has(r.author_id))} ${tgl(o.telegram_username)} · ${date(r.created_at)}</div>
  ${(S.cm[r.id]||[]).map(c=>`<div class="pm" style="margin-top:8px"><b>${esc((S.nm[c.user_id]||{}).full_name||"Member")}</b>: ${esc(c.content)}</div>`).join("")}
  <form class="row" style="margin-top:10px" data-form="reply" data-id="${esc(r.id)}"><input name="c" required maxlength="500" placeholder="Reply" style="flex:1"><button class="btn sm">Reply</button>${S.admin?btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger"):""}</form></div>`}).join("")||'<div class="empty">No requests yet. Post the first one.</div>'}
 
 R.profile=()=>{if(!S.user){V(`<div class="empty">Sign in to manage your profile.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- const p=S.profile||{};V(`<h1 class="t">Profile</h1><p class="sub">${esc(S.user.email||"")} ${S.admin?badge("administrator"):""}</p><form class="card fl" style="max-width:520px" data-form="prof"><div class="fld"><label>Display name</label><input name="n" required value="${esc(p.full_name||"")}"></div><div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(p.telegram_username||"")}"></div><button class="btn pri">Save changes</button></form>`)};
+ const p=S.profile||{};V(`${banner()}<h1 class="t">Profile</h1><p class="sub">${esc(S.user.email||"")} ${S.admin?badge("administrator"):""}</p><form class="card fl" style="max-width:520px" data-form="prof"><div class="fld"><label>Display name</label><input name="n" required value="${esc(p.full_name||"")}"></div><div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(p.telegram_username||"")}"></div><button class="btn pri">Save changes</button></form>`)};
 
-/* product detail + favorites */
+/* product detail + favorites + payments */
 async function openP(id){const p=S.products.find(x=>x.id===id);if(!p)return;
+ sb.rpc("record_view",{p_product:id,p_source:"web"}).catch(()=>{});
  const imgs=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order).map(i=>sb.storage.from(CFG.bucket).getPublicUrl(i.storage_path).data.publicUrl);
- modal(`<div class="dimg">${imgs[0]?`<img alt="" src="${esc(imgs[0])}">`:esc(cat(p.category_id)?.icon||"📦")}</div><h3>${esc(p.title)}</h3><div class="pp">${money(p.price_etb)} ${badge(p.availability)}</div><p>${esc(p.description)}</p><p class="pm">${esc(cat(p.category_id)?.name||"")} · ${esc(String(p.condition).replace(/_/g," "))} · ${esc(p.neighborhood)}, ${esc(city(p.city_id))}</p><div id="sl" class="pm">Loading seller…</div><div class="row end"><button class="btn" data-act="no">Close</button></div>`);
+ const mine=S.user&&p.seller_id===S.user.id;
+ modal(`<div class="dimg">${imgs[0]?`<img alt="" src="${esc(imgs[0])}">`:esc(cat(p.category_id)?.icon||"📦")}</div><h3>${esc(p.title)}${S.promoProd.has(p.id)?'<span class="ptag">★ Promoted</span>':""}</h3><div class="pp">${money(p.price_etb)} ${badge(p.availability)}</div><p>${esc(p.description)}</p><p class="pm">${esc(cat(p.category_id)?.name||"")} · ${esc(String(p.condition).replace(/_/g," "))} · ${esc(p.neighborhood)}, ${esc(city(p.city_id))}</p><div id="sl" class="pm">Loading seller…</div><div class="row end" style="margin-top:14px">${mine?btn("Promote listing","paymodal",{kind:"promotion",product:p.id,shop:p.shop_id||""},"pri"):""}<button class="btn" data-act="no">Close</button></div>`);
  const {data}=await sb.from("profiles").select("full_name,telegram_username,phone_e164").eq("id",p.seller_id).maybeSingle();
- if($("#sl"))$("#sl").innerHTML=data?`Seller: <b>${esc(data.full_name)}</b> ${tgl(data.telegram_username)} ${S.user&&data.phone_e164?`· <a href="tel:${esc(data.phone_e164)}">Call</a>`:S.user?"":"· Sign in to see contact options"}`:""}
+ if($("#sl"))$("#sl").innerHTML=data?`Seller: <b>${esc(data.full_name)}</b> ${vt(S.sv.has(p.seller_id))} ${tgl(data.telegram_username)} ${S.user&&data.phone_e164?`· <a href="tel:${esc(data.phone_e164)}">Call</a>`:S.user?"":"· Sign in to see contact options"}`:""}
+
+async function openPayModal(d){
+ if(!S.user)return A.login();
+ const kind=d.kind||"publishing";
+ const {data,error}=await sb.rpc("admin_list_packages");
+ let pkgs=[];
+ if(!error&&data){
+  pkgs=(data[kind]||[]).filter(x=>x.is_active!==false);
+ }else{
+  const tbl=kind==="verification"?"verification_packages":kind==="promotion"?"promotion_packages":"publishing_packages";
+  const q=await sb.from(tbl).select("*").eq("is_active",true);
+  pkgs=q.data||[];
+ }
+ const instr=unq(S.settings.payment_instructions);
+ modal(`<h3>Submit payment — ${esc(kind)}</h3>
+  ${instr?`<div class="banner" style="margin-bottom:12px;white-space:pre-line">${esc(instr)}</div>`:""}
+  ${!pkgs.length?`<p class="pm">No active ${esc(kind)} packages configured yet.</p><div class="row end"><button class="btn" data-act="no">Close</button></div>`:`
+  <form class="fl" data-form="pay" data-kind="${esc(kind)}" data-shop="${esc(d.shop||"")}" data-product="${esc(d.product||"")}">
+   <div class="fld"><label>Package</label><select name="pkg" required>${pkgs.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} — ${money(x.price_etb)}${x.additional_posts?` (${x.additional_posts} posts)`:""}${x.duration_days?` · ${x.duration_days}d`:""}</option>`).join("")}</select></div>
+   <div class="fld"><label>Payment method</label><select name="method" required><option value="telebirr">Telebirr</option><option value="ebirr">e-Birr</option><option value="cbe">CBE / Bank Transfer</option><option value="cash">Cash</option></select></div>
+   <div class="fld"><label>Transaction / reference number</label><input name="ref" required maxlength="120" placeholder="e.g. FT26342..."></div>
+   <div class="fld"><label>Receipt photo (optional)</label><input name="rcp" type="file" accept="image/*"></div>
+   <div class="row end"><button class="btn" type="button" data-act="no">Cancel</button><button class="btn pri">Submit payment</button></div>
+  </form>`}`)
+}
 
 /* actions */
 const A={
  login:async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)fail("oauth",error)},
  logout:async()=>{await sb.auth.signOut();S.user=null;S.admin=false;S.profile=null;prev="";await identity()},
  theme:()=>theme(TH[(TH.indexOf(document.documentElement.dataset.theme)+1)%3]),
- admin:()=>location.hash="#/admin/dashboard",no:()=>{if(window._c){const r=_c;_c=null;closeM();r(false)}else closeM()},yes:()=>{const r=_c;_c=null;closeM();r&&r(true)},
+ admin:()=>location.hash="#/admin/revenue",no:()=>{if(window._c){const r=_c;_c=null;closeM();r(false)}else closeM()},yes:()=>{const r=_c;_c=null;closeM();r&&r(true)},
  cat:d=>{S.f.cat=d.id;location.hash!=="#/explore"?location.hash="#/explore":route()},
  open:d=>openP(d.id),
+ paymodal:d=>openPayModal(d),
+ merchant:async()=>{if(!await sure("Activate merchant role on your account?"))return;const {error}=await sb.rpc("become_merchant");if(error)return fail("become_merchant",error);toast("Merchant role active.")},
  fav:async(d,t,e)=>{e.stopPropagation();if(!S.user)return toast("Sign in to save favorites.");const on=S.favs.has(d.id);
   const {error}=on?await sb.from("product_favorites").delete().eq("user_id",S.user.id).eq("product_id",d.id):await sb.from("product_favorites").insert({user_id:S.user.id,product_id:d.id});
   if(error)return fail("favorite",error);on?S.favs.delete(d.id):S.favs.add(d.id);t.classList.toggle("on",!on)},
@@ -233,7 +293,31 @@ const A={
  arep:async d=>{if(!await sure(`Mark this report as ${d.s}?`))return;const {error}=await sb.rpc("admin_resolve_report",{p_id:d.id,p_status:d.s});if(error)return fail("admin_resolve_report",error);toast("Report "+d.s+".");adminTable()},
  aai:async d=>{if(!await sure(`${d.s==="approved"?"Approve":"Dismiss"} this recommendation? Approval records your decision only; nothing runs automatically.`))return;const {error}=await sb.from("ai_recommendations").update({status:d.s,reviewed_by:S.user.id,reviewed_at:new Date().toISOString()}).eq("id",d.id);if(error)return fail("ai_recommendations",error);toast("Decision saved.");ai()},
  airun:async()=>{toast("Analyzing aggregated activity…");const {data,error}=await sb.functions.invoke("ai-platform-monitor",{body:{task:"analyze_recent_activity"}});if(error)return fail("ai-platform-monitor",error);toast(data?.message||"Analysis complete.");ai()},
- apg:d=>{S.ad.page=Math.max(0,S.ad.page+Number(d.d));adminTable()}
+ reqv:async d=>{if(!await sure("Send a verification request for this shop? An administrator will review it. Any fee is arranged directly with the administrator, outside this app."))return;const {error}=await sb.from("shop_verifications").insert({shop_id:d.id,submitted_by:S.user.id,status:"pending"});if(error)return fail("shop_verifications",error);toast("Verification requested.")},
+ agrant:d=>modal(`<h3>Grant verified badge</h3><p class="sub">Use this after payment is confirmed outside the platform.</p><form class="fl" data-form="grant" data-id="${esc(d.id)}" data-kind="${esc(d.kind)}"><div class="fld"><label>Duration in days (blank = no expiry)</label><input name="d" inputmode="numeric" value="365"></div><div class="fld"><label>Note (e.g. payment reference)</label><input name="n" maxlength="200"></div><button class="btn pri">Grant verified badge</button></form>`),
+ arevoke:async d=>{if(!await sure("Remove the verified badge?"))return;const {error}=await sb.rpc(d.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:d.id,p_revoke:true});if(error)return fail("revoke verification",error);toast("Badge removed.");await loadPublic();adminTable()},
+ apg:d=>{S.ad.page=Math.max(0,S.ad.page+Number(d.d));adminTable()},
+ payrev:async d=>{const ok=d.ok==="1";const note=prompt(ok?"Approval note (optional):":"Rejection reason:");if(!ok&&note===null)return;
+  const {error}=await sb.rpc("admin_review_payment",{p_id:d.id,p_approve:ok,p_note:note||null});
+  if(error)return fail("admin_review_payment",error);toast(ok?"Payment approved & activated.":"Payment rejected.");await loadPublic();paymentsTab()},
+ rcpview:async d=>{const {data,error}=await sb.storage.from(CFG.receiptBucket).createSignedUrl(d.path,120);
+  if(error||!data?.signedUrl)return fail("receipt url",error||{message:"Missing URL"});
+  modal(`<h3>Payment receipt</h3><div class="dimg"><img alt="Receipt" src="${esc(data.signedUrl)}"></div><div class="row end"><button class="btn" data-act="no">Close</button></div>`)},
+ grantcred:d=>modal(`<h3>Grant posting credits</h3><form class="fl" data-form="grantcred" data-user="${esc(d.user)}" data-shop="${esc(d.shop||"")}">
+  <div class="fld"><label>Number of posts (1–1000)</label><input name="posts" type="number" min="1" max="1000" required value="10"></div>
+  <div class="fld"><label>Expires in days (blank = never)</label><input name="days" type="number" min="1"></div>
+  <div class="fld"><label>Note</label><input name="note" maxlength="200"></div>
+  <div class="row end"><button class="btn" type="button" data-act="no">Cancel</button><button class="btn pri">Grant credits</button></div></form>`),
+ pkgform:d=>modal(`<h3>${d.id?"Edit":"New"} ${esc(d.kind)} package</h3><form class="fl" data-form="pkg" data-kind="${esc(d.kind)}" data-id="${esc(d.id||"")}">
+  <div class="fld"><label>Name</label><input name="name" required value="${esc(d.name||"")}"></div>
+  <div class="fl f2"><div class="fld"><label>Price (ETB)</label><input name="price" type="number" step="0.01" min="0" required value="${esc(d.price??"")}"></div>
+  <div class="fld"><label>Duration (days, blank = none)</label><input name="days" type="number" min="1" value="${esc(d.days??"")}"></div></div>
+  ${d.kind==="publishing"?`<div class="fld"><label>Additional posts</label><input name="posts" type="number" min="1" required value="${esc(d.posts??"10")}"></div>`:""}
+  ${d.kind==="promotion"?`<div class="fld"><label>Placement</label><input name="placement" value="${esc(d.placement||"home")}"></div>`:""}
+  <div class="fld"><label>Description</label><textarea name="description">${esc(d.description||"")}</textarea></div>
+  <label class="row"><input type="checkbox" name="active" style="width:auto" ${d.active==="false"?"":"checked"}> Active</label>
+  <div class="row end"><button class="btn" type="button" data-act="no">Cancel</button><button class="btn pri">Save package</button></div></form>`),
+ pkgstat:async d=>{if(!await sure(`Set package to "${d.s}"?`))return;const {error}=await sb.rpc("admin_set_package_status",{p_id:d.id,p_status:d.s});if(error)return fail("admin_set_package_status",error);toast("Package status updated.");activeTab()}
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t&&A[t.dataset.act]){if(t.tagName==="A")e.preventDefault();A[t.dataset.act](t.dataset,t,e)}});
 const phone=v=>{let p=v.replace(/[\s()-]/g,"");if(/^0[97]\d{8}$/.test(p))p="+251"+p.slice(1);return/^\+[1-9]\d{7,14}$/.test(p)?p:null};
@@ -244,40 +328,147 @@ const F={
   const t=tg(v.t)||null;if(t){const x=await sb.from("profiles").update({telegram_username:t}).eq("id",S.user.id);if(x.error)fail("telegram",x.error)}
   closeM();toast("Profile saved.");prev="";identity()},
  prof:async f=>{const v=Object.fromEntries(new FormData(f)),{error}=await sb.from("profiles").update({full_name:v.n.trim(),telegram_username:tg(v.t)||null}).eq("id",S.user.id);if(error)return fail("profile update",error);toast("Profile updated.");prev="";identity()},
- ask:async f=>{if(!S.user)return A.login();const v=Object.fromEntries(new FormData(f));
-  const m=`Category: ${v.c}`+(v.b?` · Budget: ${money(v.b)}`:"")+` · Area: ${v.l||"Dire Dawa"}`;
-  const {error}=await sb.from("looking_for_posts").insert({author_id:S.user.id,content:[v.t.trim(),v.d.trim(),m].join("\n"),expires_at:new Date(Date.now()+30*864e5).toISOString()});
-  if(error)return fail("ask insert",error);f.reset();toast("Request posted.");asks()},
+ ask:async f=>{if(!S.user)return A.login();const t=new FormData(f).get("t").trim();if(!t)return;const {error}=await sb.from("looking_for_posts").insert({author_id:S.user.id,content:t,expires_at:new Date(Date.now()+30*864e5).toISOString()});if(error)return fail("ask insert",error);f.reset();toast("Posted.");asks()},
  reply:async f=>{if(!S.user)return A.login();const c=new FormData(f).get("c").trim();const {error}=await sb.from("post_comments").insert({post_id:f.dataset.id,user_id:S.user.id,content:c});if(error)return fail("comment",error);toast("Reply posted.");asks()},
  shop:async f=>{const v=Object.fromEntries(new FormData(f)),p=phone(v.p);if(!p)return toast("Enter a valid phone number.",1);
   const {error}=await sb.from("shops").insert({owner_id:S.user.id,name:v.n.trim(),slug:slug(v.n),description:v.d.trim()||null,category_id:v.c,phone_e164:p,neighborhood:v.nb.trim()});
-  if(error)return fail("shop insert",error);closeM();toast("Shop submitted for review.")},
+  if(error)return fail("shop insert",error);closeM();toast("Shop submitted for review.");await loadPublic()},
  post:async f=>{const b=f.querySelector("button"),v=Object.fromEntries(new FormData(f)),files=[...f.img.files];
-  if(files.length>10||files.some(x=>x.size>5242880))return toast("Use up to 10 photos, 5 MB each.",1);
+  if(files.length>10||files.some(x=>x.size>20971520))return toast("Use up to 10 photos, 20 MB each.",1);
+  const pr=v.pt==="free"?0:num(v.price);if(pr===null||pr<0)return toast("Enter a valid price, like 12,500 or 12500.50.",1);
   b.disabled=true;const now=new Date();
-  const {data,error}=await sb.from("products").insert({seller_id:S.user.id,title:v.title.trim(),slug:slug(v.title),description:v.d.trim(),price_etb:v.pt==="free"?0:Number(v.price),pricing_type:v.pt,category_id:v.cat,condition:v.cond,city_id:v.city||null,neighborhood:v.nb.trim(),availability:"available",listing_status:"active",published_at:now.toISOString(),expires_at:new Date(+now+60*864e5).toISOString(),view_count:0}).select("id").single();
+  const {data,error}=await sb.from("products").insert({seller_id:S.user.id,title:v.title.trim(),slug:slug(v.title),description:v.d.trim(),price_etb:pr,pricing_type:v.pt,category_id:v.cat,condition:v.cond,city_id:v.city||null,neighborhood:v.nb.trim(),availability:"available",listing_status:"active",published_at:now.toISOString(),expires_at:new Date(+now+60*864e5).toISOString(),view_count:0}).select("id").single();
   if(error){b.disabled=false;return fail("product insert",error)}
-  let bad=0;for(let i=0;i<files.length;i++){const path=`${S.user.id}/${data.id}/${i}-${files[i].name.replace(/[^\w.-]/g,"_")}`;
-   const u=await sb.storage.from(CFG.bucket).upload(path,files[i]);if(u.error){bad++;console.error("upload",u.error.message);continue}
-   const r=await sb.from("product_images").insert({product_id:data.id,storage_path:path,display_order:i});if(r.error){bad++;console.error("image row",r.error.message)}}
-  b.disabled=false;toast(bad?`Listing published. ${bad} photo(s) failed to upload.`:"Listing published.",!!bad);await loadPublic();location.hash="#/explore"},
+  let bad=0,why="";for(let i=0;i<files.length;i++){const path=`${S.user.id}/${data.id}/${i}.jpg`;
+   const u=await sb.storage.from(CFG.bucket).upload(path,await shrink(files[i]),{contentType:"image/jpeg"});if(u.error){bad++;why=u.error.message;console.error("upload",u.error);continue}
+   const r=await sb.from("product_images").insert({product_id:data.id,storage_path:path,display_order:i});if(r.error){bad++;why=r.error.message;console.error("image row",r.error)}}
+  b.disabled=false;toast(bad?`Listing published, but ${bad} photo(s) failed to upload.${DEV?" "+why:""}`:"Listing published.",!!bad);await loadPublic();location.hash="#/explore"},
+ pay:async f=>{const b=f.querySelector("button[type=submit]"),fd=new FormData(f),v=Object.fromEntries(fd),file=fd.get("rcp");
+  b.disabled=true;let rcpPath=null;
+  if(file&&file.size>0){
+   if(file.size>20971520){b.disabled=false;return toast("Receipt must be 20 MB or smaller.",1)}
+   rcpPath=`${S.user.id}/${Date.now()}.jpg`;
+   const up=await sb.storage.from(CFG.receiptBucket).upload(rcpPath,await shrink(file),{contentType:"image/jpeg"});
+   if(up.error){b.disabled=false;return fail("receipt upload",up.error)}
+  }
+  const {error}=await sb.rpc("submit_payment",{
+   p_kind:f.dataset.kind,p_package:v.pkg,p_shop:f.dataset.shop||null,p_product:f.dataset.product||null,
+   p_method:v.method,p_reference:v.ref.trim(),p_receipt:rcpPath
+  });
+  b.disabled=false;if(error)return fail("submit_payment",error);
+  closeM();toast("Payment submitted for review.");loadQuota()},
+ grant:async f=>{const v=Object.fromEntries(new FormData(f)),d=v.d.trim()===""?null:parseInt(v.d,10);if(d!==null&&(isNaN(d)||d<1))return toast("Enter a number of days, or leave it blank for no expiry.",1);
+  const {error}=await sb.rpc(f.dataset.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:f.dataset.id,p_days:d,p_note:v.n.trim()||null});
+  if(error)return fail("grant verification",error);closeM();toast("Verified badge granted.");await loadPublic();adminTable()},
+ grantcred:async f=>{const v=Object.fromEntries(new FormData(f)),posts=parseInt(v.posts,10),days=v.days.trim()===""?null:parseInt(v.days,10);
+  const {error}=await sb.rpc("admin_grant_posting_credits",{p_user:f.dataset.user,p_shop:f.dataset.shop||null,p_posts:posts,p_days:days,p_note:v.note.trim()||null});
+  if(error)return fail("admin_grant_posting_credits",error);closeM();toast("Credits granted.");usageTab()},
+ pkg:async f=>{const v=Object.fromEntries(new FormData(f)),kind=f.dataset.kind;
+  const payload={
+   id:f.dataset.id||null,name:v.name.trim(),price:Number(v.price),
+   days:v.days.trim()===""?null:parseInt(v.days,10),active:!!f.active.checked,
+   description:v.description.trim()||null,
+   posts:kind==="publishing"?parseInt(v.posts,10):null,
+   placement:kind==="promotion"?(v.placement||"home").trim():null
+  };
+  const {error}=await sb.rpc("admin_save_package",{p_kind:kind,p_data:payload});
+  if(error)return fail("admin_save_package",error);closeM();toast("Package saved.");packagesTab()},
  asearch:f=>{S.ad.q=new FormData(f).get("q").trim();S.ad.page=0;adminTable()}
 };
 document.addEventListener("submit",async e=>{const f=e.target;if(f.dataset.form&&F[f.dataset.form]){e.preventDefault();try{await F[f.dataset.form](f)}catch(x){console.error(x);toast("Something went wrong. Please try again.",1)}}});
 
 /* admin center */
 const AD={
- users:{t:"profiles",sel:"id,full_name,account_status,created_at",q:"full_name",cols:[["Name",r=>esc(r.full_name)],["Status",r=>badge(r.account_status)],["Joined",r=>date(r.created_at)]],act:r=>r.id===S.user.id?"":btn(r.account_status==="suspended"?"Reactivate":"Suspend","auser",{id:r.id,s:r.account_status==="suspended"?"active":"suspended"})},
+ users:{t:"profiles",sel:"id,full_name,account_status,created_at",q:"full_name",cols:[["Name",r=>esc(r.full_name)+" "+vt(S.sv.has(r.id))],["Status",r=>badge(r.account_status)],["Joined",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"seller"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"seller"})+" "+btn("Grant credits","grantcred",{user:r.id})+" "+(r.id===S.user.id?"":btn(r.account_status==="suspended"?"Reactivate":"Suspend","auser",{id:r.id,s:r.account_status==="suspended"?"active":"suspended"}))},
  products:{t:"products",sel:"id,title,price_etb,listing_status,availability,published_at",q:"title",ord:"published_at",cols:[["Title",r=>esc(r.title)],["Price",r=>money(r.price_etb)],["Status",r=>badge(r.listing_status)],["Availability",r=>esc(r.availability)],["Posted",r=>date(r.published_at)]],act:r=>r.listing_status==="removed"?btn("Restore","aprod",{id:r.id,s:"active"}):btn("Remove","aprod",{id:r.id,s:"removed"},"danger")},
- shops:{t:"shops",sel:"id,name,verification_status,shop_status,created_at",q:"name",cols:[["Shop",r=>esc(r.name)],["Verification",r=>badge(r.verification_status)],["Shop status",r=>badge(r.shop_status)],["Created",r=>date(r.created_at)]],act:r=>btn("Verify","ashop",{id:r.id,v:"verified"})+" "+btn("Reject","ashop",{id:r.id,v:"rejected"})+" "+(r.shop_status==="suspended"?btn("Reactivate","ashop",{id:r.id,s:"active"}):btn("Suspend","ashop",{id:r.id,s:"suspended"},"danger"))},
+ shops:{t:"shops",sel:"id,owner_id,name,verification_status,verified_until,shop_status,created_at",q:"name",cols:[["Shop",r=>esc(r.name)],["Verification",r=>vt(isV(r))+(r.verified_until?` until ${date(r.verified_until)}`:"")],["Shop status",r=>badge(r.shop_status)],["Created",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"shop"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"shop"})+" "+btn("Grant credits","grantcred",{user:r.owner_id,shop:r.id})+" "+(r.shop_status==="suspended"?btn("Reactivate","ashop",{id:r.id,s:"active"}):btn("Suspend","ashop",{id:r.id,s:"suspended"},"danger"))},
+ verif:{t:"shop_verifications",sel:"id,shop_id,status,created_at",cols:[["Shop",r=>esc(S.shops.find(x=>x.id===r.shop_id)?.name||String(r.shop_id).slice(0,8))],["Status",r=>badge(r.status)],["Requested",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.shop_id,kind:"shop"})},
  asks:{t:"looking_for_posts",sel:"id,content,status,deleted_at,created_at",q:"content",cols:[["Request",r=>esc(aq(r).t)],["Status",r=>badge(r.deleted_at?"removed":r.status)],["Posted",r=>date(r.created_at)]],act:r=>btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger")},
  reports:{t:"reports",sel:"id,target_type,reason,status,created_at",q:"reason",cols:[["Type",r=>esc(r.target_type)],["Reason",r=>esc(r.reason)],["Status",r=>badge(r.status)],["Reported",r=>date(r.created_at)]],act:r=>/pending|new|open/i.test(r.status)?btn("Resolve","arep",{id:r.id,s:"resolved"})+" "+btn("Reject","arep",{id:r.id,s:"rejected"}):""},
  logs:{t:"admin_activity_logs",sel:"id,action,target_type,created_at",cols:[["Action",r=>esc(String(r.action).replace(/_/g," "))],["Target",r=>esc(r.target_type||"—")],["When",r=>new Date(r.created_at).toLocaleString()]]}
 };
-R.admin=async sub=>{sub=sub||"dashboard";S.ad={kind:sub,page:0,q:""};
- const T=[["dashboard","Dashboard"],["users","Users"],["products","Products"],["shops","Shops & directory"],["asks","Ask DireDawa"],["reports","Reports"],["settings","Settings"],["ai","AI insights"],["logs","Activity"]];
+R.admin=async sub=>{sub=sub||"revenue";S.ad={kind:sub,page:0,q:"",status:""};
+ const T=[["revenue","Revenue"],["payments","Payments"],["packages","Packages"],["active","Active pkgs"],["usage","Posting usage"],["dashboard","Overview"],["users","Users"],["products","Products"],["shops","Shops"],["verif","Verif reqs"],["asks","Asks"],["reports","Reports"],["settings","Settings"],["ai","AI"],["logs","Activity"]];
  V(`<h1 class="t">Admin Center</h1><p class="sub">Every action here is checked on the server and logged.</p><nav class="tabs">${T.map(t=>`<a href="#/admin/${t[0]}" class="${t[0]===sub?"on":""}">${t[1]}</a>`).join("")}</nav><div id="adm">${sk(3)}</div>`);
- if(sub==="settings")return settings();if(sub==="ai")return ai();if(AD[sub])return adminTable();return dash()};
+ if(sub==="revenue")return revenueTab();
+ if(sub==="payments")return paymentsTab();
+ if(sub==="packages")return packagesTab();
+ if(sub==="active")return activeTab();
+ if(sub==="usage")return usageTab();
+ if(sub==="settings")return settings();
+ if(sub==="ai")return ai();
+ if(AD[sub])return adminTable();
+ return dash()};
+
+async function revenueTab(){
+ const {data,error}=await sb.rpc("admin_revenue_stats");
+ if(error){$("#adm").innerHTML=`<div class="empty">Revenue stats unavailable.${DEV?`<br><small>${esc(error.message)}</small>`:""}</div>`;return}
+ const m=data||{};
+ const cards=[["Total revenue",money(m.total)],["Last 7 days",money(m.week)],["This month",money(m.month)],["Publishing",money(m.publishing)],["Verification",money(m.verification)],["Promotion",money(m.promotion)],["Pending count",Number(m.pending_count||0).toLocaleString()],["Pending amount",money(m.pending_amount)],["Rejected",Number(m.rejected||0).toLocaleString()],["Active verifications",Number(m.active_subs||0).toLocaleString()],["Active promotions",Number(m.active_promos||0).toLocaleString()]];
+ const months=m.months||[];
+ $("#adm").innerHTML=`<div class="stats">${cards.map(([l,v])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div>
+  <h2>Last 6 months</h2><div class="tw"><table><thead><tr><th>Month</th><th>Approved Revenue</th></tr></thead><tbody>${months.map(x=>`<tr><td>${esc(x.m)}</td><td>${money(x.amt)}</td></tr>`).join("")||`<tr><td colspan="2" style="color:var(--mu)">No monthly revenue yet.</td></tr>`}</tbody></table></div>`
+}
+
+async function paymentsTab(){
+ $("#adm").innerHTML=`<div class="row" style="margin-bottom:12px"><select id="pfilt" style="max-width:200px"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="ptbl">${sk(3)}</div>`;
+ $("#pfilt").value=S.ad.status;
+ $("#pfilt").onchange=e=>{S.ad.status=e.target.value;S.ad.page=0;loadPayRows()};
+ await loadPayRows();
+}
+async function loadPayRows(){
+ const {data,error}=await sb.rpc("admin_list_payments",{p_status:S.ad.status||null,p_limit:25,p_offset:S.ad.page*25});
+ if(error){$("#ptbl").innerHTML=`<div class="empty">Failed to load payments.${DEV?`<br><small>${esc(error.message)}</small>`:""}</div>`;return}
+ const rows=data?.rows||[],tot=Number(data?.total||0);
+ $("#ptbl").innerHTML=`<div class="tw"><table><thead><tr><th>User</th><th>Type</th><th>Amount</th><th>Method</th><th>Ref</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr>
+  <td>${esc(r.user_name||"—")}${r.shop_name?` · ${esc(r.shop_name)}`:""}${r.product_title?` · ${esc(r.product_title)}`:""}</td>
+  <td>${esc(r.package_type)}</td><td>${money(r.amount_etb)}</td><td>${esc(r.payment_method)}</td><td>${esc(r.reference_number)}</td>
+  <td>${badge(r.status)}</td><td>${date(r.created_at)}</td>
+  <td>${r.receipt_path?btn("Receipt","rcpview",{path:r.receipt_path})+" ":""}${r.status==="pending"?btn("Approve","payrev",{id:r.id,ok:"1"},"pri")+" "+btn("Reject","payrev",{id:r.id,ok:"0"},"danger"):""}</td>
+ </tr>`).join("")||`<tr><td colspan="8" style="text-align:center;color:var(--mu);padding:24px">No payments.</td></tr>`}</tbody></table></div>
+ <div class="row end" style="margin-top:10px"><span class="pm">Total: ${tot}</span>${btn("Previous","apg",{d:-1})}${btn("Next","apg",{d:1})}</div>`
+}
+
+async function packagesTab(){
+ const {data,error}=await sb.rpc("admin_list_packages");
+ if(error){$("#adm").innerHTML=`<div class="empty">Could not load packages.${DEV?`<br><small>${esc(error.message)}</small>`:""}</div>`;return}
+ const kinds=[["publishing","Publishing packages"],["verification","Verification packages"],["promotion","Promotion packages"]];
+ $("#adm").innerHTML=kinds.map(([k,title])=>{
+  const list=data?.[k]||[];
+  return`<div class="row" style="margin:18px 0 10px"><h2 style="margin:0" class="sp">${title}</h2>${btn("+ Add","pkgform",{kind:k},"pri")}</div>
+   <div class="tw"><table><thead><tr><th>Name</th><th>Price</th><th>Extra</th><th>Days</th><th>Active</th><th>Actions</th></tr></thead><tbody>${list.map(p=>`<tr>
+    <td>${esc(p.name)}</td><td>${money(p.price_etb)}</td><td>${k==="publishing"?(p.additional_posts+" posts"):k==="promotion"?esc(p.placement||"home"):"—"}</td><td>${p.duration_days??"∞"}</td>
+    <td>${p.is_active!==false?badge("active"):badge("inactive")}</td>
+    <td>${btn("Edit","pkgform",{kind:k,id:p.id,name:p.name,price:p.price_etb,days:p.duration_days??"",posts:p.additional_posts??"",placement:p.placement||"home",description:p.description||"",active:p.is_active!==false})}</td>
+   </tr>`).join("")||`<tr><td colspan="6" style="color:var(--mu)">None yet.</td></tr>`}</tbody></table></div>`
+ }).join("")
+}
+
+async function activeTab(){
+ $("#adm").innerHTML=`<div class="row" style="margin-bottom:12px"><select id="actype" style="max-width:220px"><option value="publishing">Publishing</option><option value="verification">Verification</option><option value="promotion">Promotion</option></select></div><div id="atbl">${sk(3)}</div>`;
+ $("#actype").onchange=loadActiveRows;
+ await loadActiveRows();
+}
+async function loadActiveRows(){
+ const t=$("#actype")?.value||"publishing";
+ const {data,error}=await sb.rpc("admin_list_active",{p_type:t});
+ if(error){$("#atbl").innerHTML=`<div class="empty">Could not load active packages.</div>`;return}
+ $("#atbl").innerHTML=`<div class="tw"><table><thead><tr><th>Owner</th><th>Shop / Item</th><th>Posts left</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead><tbody>${(data||[]).map(r=>`<tr>
+  <td>${esc(r.owner_name||"—")}</td><td>${esc(r.shop_name||r.product_title||"—")}</td><td>${r.posts_remaining??0}</td><td>${date(r.expires_at)}</td>
+  <td>${badge(r.status)}</td>
+  <td>${btn("Activate","pkgstat",{id:r.id,s:"active"})} ${btn("Suspend","pkgstat",{id:r.id,s:"suspended"})} ${btn("Cancel","pkgstat",{id:r.id,s:"cancelled"},"danger")}</td>
+ </tr>`).join("")||`<tr><td colspan="6" style="color:var(--mu)">No packages found.</td></tr>`}</tbody></table></div>`
+}
+
+async function usageTab(){
+ const {data,error}=await sb.rpc("admin_posting_usage");
+ if(error){$("#adm").innerHTML=`<div class="empty">Could not load posting usage.</div>`;return}
+ $("#adm").innerHTML=`<div class="tw"><table><thead><tr><th>User</th><th>Shop</th><th>Free used</th><th>Paid used</th><th>Total</th><th>Action</th></tr></thead><tbody>${(data||[]).map(r=>`<tr>
+  <td>${esc(r.full_name||"—")}</td><td>${esc(r.shop_name||"Individual")}</td><td>${r.free_used}</td><td>${r.paid_used}</td><td>${r.total}</td>
+  <td>${btn("Grant credits","grantcred",{user:r.user_id,shop:r.shop_id||""})}</td>
+ </tr>`).join("")||`<tr><td colspan="6" style="color:var(--mu)">No usage recorded.</td></tr>`}</tbody></table></div>`
+}
+
 let logged=false;
 async function dash(){const {data,error}=await sb.rpc("admin_dashboard_stats");if(error){console.error("admin_dashboard_stats",error.code,error.message);$("#adm").innerHTML=`<div class="empty">Statistics are unavailable. Run the admin migration first.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
  const L={users_total:"Registered users",users_active:"Active users",individual_sellers:"Individual sellers",merchants:"Merchants",products_total:"Products",products_active:"Active listings",products_reserved:"Reserved",products_sold:"Sold",shops_total:"Shops",shops_pending:"Pending shops",asks_total:"Ask DireDawa posts",reports_pending:"Pending reports"};
@@ -290,12 +481,12 @@ async function adminTable(){const k=S.ad.kind,c=AD[k],a=S.ad;if(!c)return;$("#ad
  const n=count||0;$("#adm").innerHTML=`${c.q?`<form class="row" data-form="asearch" style="margin-bottom:12px"><input name="q" type="search" placeholder="Search" value="${esc(a.q)}" style="max-width:320px"><button class="btn">Search</button></form>`:""}
  <div class="tw"><table><thead><tr>${c.cols.map(x=>`<th>${x[0]}</th>`).join("")}${c.act?"<th>Actions</th>":""}</tr></thead><tbody>${(data||[]).map(r=>`<tr>${c.cols.map(x=>`<td>${x[1](r)}</td>`).join("")}${c.act?`<td>${c.act(r)}</td>`:""}</tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--mu);padding:30px">Nothing here yet.</td></tr>`}</tbody></table></div>
  <div class="row end" style="margin-top:12px"><span class="pm">${n?a.page*25+1:0}–${Math.min(n,a.page*25+25)} of ${n}</span>${btn("Previous","apg",{d:-1})}${btn("Next","apg",{d:1})}</div>`}
-const SET=[["free_posts_individual","Free posts per individual seller","number",5],["free_posts_merchant","Free posts per merchant shop","number",10],["announcement_text","Announcement banner text","text",""],["listing_rules","Listing rules","textarea",""]];
+const SET=[["free_posts_individual","Free posts per individual seller","number",5],["free_posts_merchant","Free posts per merchant shop","number",10],["announcement_text","Announcement banner text","text",""],["listing_rules","Listing rules","textarea",""],["payment_instructions","Payment instructions","textarea",""]];
 async function settings(){const {data,error}=await sb.from("platform_settings").select("setting_key,setting_value");if(error){fail("platform_settings",error);$("#adm").innerHTML='<div class="empty">Could not load settings.</div>';return}
- const m=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));
+ const m=Object.fromEntries((data||[]).map(x=>[x.setting_key,unq(x.setting_value)]));
  $("#adm").innerHTML=`<form class="card fl" style="max-width:620px" data-form="sets">${SET.map(([k,l,t,d])=>`<div class="fld"><label>${l}</label>${t==="textarea"?`<textarea name="${k}">${esc(m[k]??d)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(m[k]??d)}">`}</div>`).join("")}<button class="btn pri">Save settings</button></form>`}
 F.sets=async f=>{const v=Object.fromEntries(new FormData(f));if(!await sure("Save platform settings?"))return;
- for(const [k,,t] of SET){const {error}=await sb.rpc("admin_set_setting",{p_key:k,p_value:t==="number"?Number(v[k]):v[k]});if(error)return fail("admin_set_setting",error)}toast("Settings saved.")};
+ for(const [k,,t] of SET){const {error}=await sb.rpc("admin_set_setting",{p_key:k,p_value:t==="number"?Number(v[k]):v[k]});if(error)return fail("admin_set_setting",error)}await loadPublic();toast("Settings saved.")};
 async function ai(){const {data,error}=await sb.from("ai_recommendations").select("*").order("created_at",{ascending:false}).limit(30);if(error){fail("ai_recommendations",error);return}
  $("#adm").innerHTML=`<div class="row" style="margin-bottom:14px"><p class="sub sp" style="margin:0">Recommendations come from aggregated activity only. You decide what happens next.</p>${btn("Analyze recent activity","airun",{},"pri")}</div>${(data||[]).map(r=>`<div class="card" style="margin-bottom:10px"><div class="row"><b class="sp">${esc(r.title)}</b>${badge(r.status)}<span class="bd">${esc(r.priority)}</span></div><p>${esc(r.summary)}</p>${r.suggested_action?`<p class="pm">Suggested: ${esc(r.suggested_action)}</p>`:""}${/pending|new/i.test(r.status)?`<div class="row">${btn("Approve","aai",{id:r.id,s:"approved"})} ${btn("Dismiss","aai",{id:r.id,s:"dismissed"})}</div>`:""}</div>`).join("")||'<div class="empty">No recommendations yet.</div>'}`}
 
