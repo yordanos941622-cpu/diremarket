@@ -1,377 +1,778 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f97316">
-<title>DireGebeya — Local marketplace</title>
-<meta name="description" content="Discover local shops and listings on DireGebeya.">
+<title>DireGebeya — Your City. Your Marketplace.</title>
+<meta name="description" content="Discover products, shops and community requests on DireGebeya.">
 <style>
-:root{--bg:#f6f7f9;--surface:#fff;--surface2:#f0f2f5;--text:#17202b;--muted:#687385;--line:#e4e7ec;--accent:#f97316;--accent2:#ea580c;--shadow:0 8px 28px rgba(20,30,45,.08);--green:#15803d;--red:#dc2626}
-[data-theme="dark"]{--bg:#0d1118;--surface:#151c27;--surface2:#202a38;--text:#eef2f7;--muted:#9aa7b8;--line:#2b3747;--accent:#fb923c;--accent2:#f97316;--shadow:0 8px 28px rgba(0,0,0,.24)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:66px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 max(18px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:20px;letter-spacing:-.6px;white-space:nowrap}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:900}.brand span:last-child{color:var(--accent)}.searchbox{margin-left:auto;max-width:490px;flex:1;position:relative}.searchbox input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);padding:0 14px 0 40px;outline:none}.searchbox:before{content:"⌕";position:absolute;left:14px;top:4px;font-size:25px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:8px}.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;min-height:40px;padding:0 12px}.icon-btn{width:40px;padding:0;font-size:18px}.primary{border:0;background:var(--accent);color:#fff;border-radius:11px;padding:10px 16px;font-weight:750}.primary:hover{background:var(--accent2)}.soft-btn:hover,.icon-btn:hover{background:var(--surface2)}.layout{max-width:1180px;margin:0 auto;padding:22px 18px 100px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.sidebar{position:sticky;top:86px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}.side-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--muted);font-weight:650;cursor:pointer}.side-link.active,.side-link:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.side-link .ico{width:20px;text-align:center;font-size:17px}.side-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:14px 12px 5px}.main{min-width:0}.hero{background:linear-gradient(115deg,#1c2635,#303d4d 58%,#8a431c);color:white;border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:260px;height:260px;border:38px solid rgba(255,255,255,.08);border-radius:50%;right:7%;top:-100px}.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fdba74}.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:8px 0 10px;letter-spacing:-1.1px}.hero p{color:#e1e7ef;margin:0 0 18px;max-width:470px}.hero .primary{background:#fb923c;color:#211308}.hero-art{font-size:88px;opacity:.95;position:relative;z-index:1;margin-right:20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}.muted{color:var(--muted)}.text-btn{background:none;border:0;color:var(--accent);font-weight:750;padding:6px}.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.category{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;min-width:0}.category:hover,.category.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}.category .cat-icon{font-size:24px;display:block;margin-bottom:5px}.category small{font-size:11px;font-weight:700;display:block;line-height:1.25}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;cursor:pointer;transition:transform .15s,box-shadow .15s}.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.product-image{height:150px;background:var(--surface2);display:grid;place-items:center;font-size:54px;position:relative}.product-image img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:9px;left:9px;background:var(--surface);color:var(--text);border-radius:6px;padding:3px 7px;font-size:10px;font-weight:800}.tag.sponsored{background:#fff0dc;color:#a34b00}.product-body{padding:11px}.product-title{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.price{font-size:16px;font-weight:850;color:var(--accent);margin:5px 0}.product-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.chip.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px}.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shop-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--surface)}.shop-avatar{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:22px;float:left;margin-right:10px}.shop-card strong{display:block}.shop-card p{clear:both;color:var(--muted);font-size:12px;margin:12px 0 0}.badge{display:inline-block;border-radius:99px;background:#dcfce7;color:#166534;padding:2px 7px;font-size:10px;font-weight:800}.request{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin-bottom:10px}.request-top{display:flex;justify-content:space-between;gap:10px}.request p{margin:8px 0}.request-foot{display:flex;gap:13px;color:var(--muted);font-size:12px}.page-title{font-size:25px;margin:3px 0 4px;letter-spacing:-.6px}.page-intro{color:var(--muted);margin:0 0 20px}.empty{padding:40px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.bottom-nav{display:none}.modal-backdrop{position:fixed;inset:0;background:rgba(5,10,18,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font-size:20px;margin:0}.close{border:0;background:var(--surface2);color:var(--text);border-radius:9px;width:34px;height:34px;font-size:19px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:11px;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.hint{font-size:11px;color:var(--muted);margin-top:3px}.notice{padding:11px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text);font-size:12px;margin:12px 0}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#17202b;color:white;padding:11px 16px;border-radius:10px;z-index:80;display:none;box-shadow:var(--shadow);font-size:13px}.toast.show{display:block}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.filters input,.filters select{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail-visual{min-height:290px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:90px}.detail-visual img{max-width:100%;max-height:360px;object-fit:contain}.detail-price{font-size:25px;font-weight:900;color:var(--accent)}.admin-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--surface2);border-radius:12px;padding:14px}.stat strong{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}.hidden{display:none!important}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.topbar{padding:0 14px}.hero-art{font-size:64px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:7px 4px max(7px,env(safe-area-inset-bottom))}.bottom-nav button{border:0;background:none;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:48px}.bottom-nav button span{font-size:19px}.bottom-nav button.active{color:var(--accent)}}
-@media(max-width:600px){.topbar{height:58px;gap:9px}.brand{font-size:17px}.brand-mark{width:30px;height:30px}.searchbox{max-width:none}.searchbox input{height:38px;font-size:12px}.top-actions .login-label{display:none}.top-actions .soft-btn{padding:0 9px;min-height:38px}.layout{padding:14px 12px 95px}.hero{padding:22px 18px;border-radius:16px}.hero-art{display:none}.hero h1{font-size:27px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.category{padding:10px 5px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image{height:125px}.product-body{padding:9px}.shop-grid{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.admin-stat-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{margin-top:21px}.page-title{font-size:22px}}
-
-/* Motion, business directory, horizontal discovery and admin controls */
-:root{scroll-padding-top:78px}.side-link,.category,.product,.shop-card,.primary,.soft-btn,.icon-btn{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
-.side-link:active,.primary:active,.soft-btn:active,.icon-btn:active{transform:scale(.97)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}50%{box-shadow:0 0 0 7px rgba(249,115,22,.09)}}
-main section:not(.hidden){animation:fadeUp .32s ease both}.product,.shop-card,.category,.request{animation:fadeUp .38s ease both}
-.hero{transition:filter .3s ease,transform .3s ease}.hero:hover{filter:saturate(1.08)}
-.business-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#fff1e6,#ffedd5);color:#54270b;border:1px solid #fed7aa;border-radius:16px;padding:19px;margin-top:22px}
-[data-theme="dark"] .business-cta{background:linear-gradient(110deg,#352416,#402a19);color:#ffedd5;border-color:#69401e}
-.business-cta h3{margin:0 0 4px;font-size:17px}.business-cta p{margin:0;font-size:12px;opacity:.8}.business-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.business-item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;transition:transform .2s ease,border-color .2s ease}.business-item:hover{transform:translateY(-2px);border-color:var(--accent)}
-.business-logo{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:24px}.business-item strong{display:block;font-size:13px}.business-item small{color:var(--muted);font-size:11px}
-.horizontal-products{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) var(--surface2);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.horizontal-products .product{flex:0 0 clamp(190px,23%,245px);scroll-snap-align:start}.horizontal-products::-webkit-scrollbar{height:7px}.horizontal-products::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}.horizontal-products::-webkit-scrollbar-track{background:var(--surface2);border-radius:99px}
-.explore-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 10px;color:var(--muted);font-size:12px}
-.admin-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-control{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.admin-control strong{display:block;font-size:13px}.admin-control small{display:block;color:var(--muted);font-size:11px}.toggle{appearance:none;width:42px;height:24px;border-radius:99px;background:#9ca3af;position:relative;cursor:pointer;flex:0 0 42px;transition:background .2s}.toggle:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}.toggle:checked{background:var(--accent)}.toggle:checked:before{transform:translateX(18px)}
-.admin-theme-row{display:flex;gap:8px;flex-wrap:wrap}.admin-theme-row button.selected{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:600px){.business-list{grid-template-columns:1fr}.business-cta{align-items:flex-start;flex-direction:column}.horizontal-products .product{flex-basis:67vw}.admin-control-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* DireGebeya motion and accessibility layer */
-@keyframes dg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes dg-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 13%,transparent)}}
-.product,.shop-card,.category,.request,.panel{animation:dg-rise .32s ease both}
-.product,.shop-card,.category,.icon-btn,.soft-btn,.primary{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
-.primary:active,.icon-btn:active,.soft-btn:active{transform:scale(.97)}
-.product:focus-within,.product:hover{transform:translateY(-3px)}
-.modal-backdrop.open .modal{animation:dg-rise .22s ease both}
-#googleSignInBtn:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+:root{
+ --bg:#f5f6f8;--surface:#fff;--surface2:#edf0f4;
+ --text:#182230;--muted:#687586;--line:#e2e6eb;
+ --accent:#f97316;--accent2:#ea580c;
+ --shadow:0 8px 28px rgba(20,30,45,.08);
+ --green:#15803d;--red:#dc2626
+}
+[data-theme="dark"]{
+ --bg:#0d1118;--surface:#151c27;--surface2:#202a38;
+ --text:#eef2f7;--muted:#9aa7b8;--line:#2b3747;
+ --accent:#fb923c;--accent2:#f97316;
+ --shadow:0 8px 28px rgba(0,0,0,.24)
+}
+[data-theme="blue"]{
+ --bg:#080d18;--surface:#101a2b;--surface2:#17253b;
+ --text:#eaf2ff;--muted:#91a4c0;--line:#263956;
+ --accent:#2585ff;--accent2:#0866d9;
+ --shadow:0 8px 28px rgba(0,0,0,.32)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.hidden{display:none!important}
+.app{min-height:100vh}
+.topbar{
+ height:66px;background:var(--surface);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:16px;padding:0 max(16px,calc((100vw - 1200px)/2));
+ position:sticky;top:0;z-index:30
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;white-space:nowrap}
+.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--accent);color:white;display:grid;place-items:center}
+.brand-name span{color:var(--accent)}
+.searchbox{margin-left:auto;max-width:470px;flex:1;position:relative}
+.searchbox:before{content:"⌕";position:absolute;left:13px;top:3px;font-size:25px;color:var(--muted)}
+.searchbox input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);padding:0 12px 0 39px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;min-height:40px;padding:0 12px}
+.icon-btn{width:40px;padding:0;font-size:18px}
+.primary{border:0;background:var(--accent);color:white;border-radius:11px;padding:10px 16px;font-weight:800}
+.primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.soft-btn:hover,.icon-btn:hover{background:var(--surface2)}
+.layout{max-width:1200px;margin:auto;padding:22px 18px 100px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:22px}
+.sidebar{position:sticky;top:84px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.side-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:700;cursor:pointer}
+.side-link.active,.side-link:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.side-link .ico{width:20px;text-align:center;font-size:17px}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:14px 12px 5px}
+.notice{padding:11px;border-radius:10px;background:var(--surface2);font-size:11px;color:var(--muted);margin-top:12px}
+.main{min-width:0}
+.hero{
+ min-height:300px;border-radius:20px;padding:32px;display:flex;align-items:center;
+ background:linear-gradient(90deg,rgba(5,12,23,.93),rgba(5,12,23,.72),rgba(5,12,23,.35)),
+ url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85") center/cover;
+ color:white;position:relative;overflow:hidden
+}
+.hero-copy{position:relative;z-index:1;max-width:570px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:#fdba74}
+.hero h1{font-size:clamp(29px,4vw,44px);line-height:1.1;margin:9px 0;letter-spacing:-1px}
+.hero p{color:#e1e7ef;max-width:480px;margin:0 0 18px}
+.hero .primary{background:var(--accent)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.section-head h2{font-size:19px;margin:0}
+.muted{color:var(--muted)}
+.text-btn{background:none;border:0;color:var(--accent);font-weight:800;padding:6px}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.category{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 7px;text-align:center;cursor:pointer}
+.category:hover{border-color:var(--accent);background:var(--surface2)}
+.cat-icon{font-size:19px;display:block;margin-bottom:2px}
+.category small{font-size:11px;font-weight:750;line-height:1.2;display:block}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.horizontal-products{display:flex;gap:12px;overflow-x:auto;padding:3px 2px 12px}
+.horizontal-products .product{flex:0 0 220px}
+.product{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;cursor:pointer}
+.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.product-image{height:145px;background:var(--surface2);display:grid;place-items:center;font-size:48px;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;background:var(--surface);color:var(--text);border-radius:6px;padding:3px 7px;font-size:10px;font-weight:850}
+.product-body{padding:10px}
+.product-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-size:16px;font-weight:900;color:var(--accent);margin:4px 0}
+.product-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shop-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--surface);cursor:pointer}
+.shop-avatar{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:22px;float:left;margin-right:10px}
+.shop-card strong{display:block}
+.shop-card p{clear:both;color:var(--muted);font-size:12px;margin:12px 0 0}
+.badge{display:inline-block;border-radius:99px;background:#dcfce7;color:#166534;padding:2px 7px;font-size:10px;font-weight:800}
+.business-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#fff1e6,#ffedd5);color:#54270b;border:1px solid #fed7aa;border-radius:16px;padding:20px;margin-top:23px}
+[data-theme="dark"] .business-cta,[data-theme="blue"] .business-cta{background:linear-gradient(110deg,#17253b,#1d304b);color:var(--text);border-color:var(--line)}
+.business-cta h3{margin:0 0 4px}
+.business-cta p{margin:0;font-size:12px;opacity:.8}
+.business-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.business-item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px}
+.business-logo{width:45px;height:45px;flex:0 0 45px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:23px}
+.business-item strong{display:block;font-size:13px}
+.business-item small{color:var(--muted);font-size:11px}
+.request{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin-bottom:10px}
+.request-top{display:flex;justify-content:space-between;gap:10px}
+.request p{margin:8px 0}
+.request-foot{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.page-title{font-size:25px;margin:3px 0 4px;letter-spacing:-.6px}
+.page-intro{color:var(--muted);margin:0 0 20px}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.filters input,.filters select{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);padding:10px;outline:none}
+.field textarea{min-height:65px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.hint{font-size:11px;color:var(--muted);margin-top:3px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail-visual{min-height:270px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:85px;overflow:hidden}
+.detail-visual img{width:100%;height:100%;object-fit:contain}
+.detail-price{font-size:25px;font-weight:900;color:var(--accent)}
+.profile-cover{height:145px;border-radius:14px;background:linear-gradient(115deg,#1c3554,#1f6fb5,var(--accent));position:relative;margin-bottom:48px}
+.profile-avatar{position:absolute;bottom:-34px;left:22px;width:82px;height:82px;border:5px solid var(--surface);border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--accent)}
+.profile-info{padding:0 10px 12px}
+.profile-info h2{margin:0}
+.safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.safety-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.safety-card .safety-icon{font-size:22px}
+.safety-card strong{display:block;font-size:13px;margin:5px 0}
+.safety-card p{font-size:11px;color:var(--muted);margin:0}
+.telegram-link{color:#229ed9;font-weight:800;text-decoration:none}
+.telegram-link:hover{text-decoration:underline}
+.ask-hero{padding:25px;border-radius:17px;background:linear-gradient(115deg,#10253d,#15518a);color:white;margin-bottom:18px}
+.ask-hero h1{font-size:30px;margin:5px 0}
+.ask-hero p{color:#d9e8f8;margin:0 0 14px}
+.ask-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:15px;align-items:start}
+.reply-box{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.reply-box textarea{width:100%;min-height:55px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px;color:var(--text)}
+.stepper{display:flex;gap:7px;margin:12px 0 20px}
+.step{flex:1;height:5px;background:var(--surface2);border-radius:99px}
+.step.active{background:var(--accent)}
+.step-label{font-size:12px;color:var(--muted);margin-bottom:14px}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--surface2);border-radius:12px;padding:14px}
+.stat strong{font-size:22px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.admin-control-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.admin-control{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.admin-control strong{display:block;font-size:13px}
+.admin-control small{color:var(--muted);font-size:11px}
+.toggle{appearance:none;width:42px;height:24px;border-radius:99px;background:#9ca3af;position:relative;cursor:pointer}
+.toggle:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;left:3px;transition:.2s}
+.toggle:checked{background:var(--accent)}
+.toggle:checked:before{transform:translateX(18px)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,10,18,.68);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h2{font-size:20px;margin:0}
+.close{border:0;background:var(--surface2);color:var(--text);border-radius:9px;width:34px;height:34px;font-size:19px}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#17202b;color:white;padding:11px 16px;border-radius:10px;z-index:90;display:none;box-shadow:var(--shadow);font-size:13px;max-width:90vw}
+.toast.show{display:block}
+.bottom-nav{display:none}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topbar{padding:0 14px}
+ .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:40;justify-content:space-around;padding:7px 4px max(7px,env(safe-area-inset-bottom))}
+ .bottom-nav button{border:0;background:none;color:var(--muted);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .bottom-nav button span{font-size:19px}
+ .bottom-nav button.active{color:var(--accent)}
+}
+@media(max-width:600px){
+ .topbar{height:58px;gap:8px}
+ .brand{font-size:16px}
+ .brand-mark{width:30px;height:30px}
+ .searchbox input{height:37px;font-size:11px}
+ .top-actions .login-label{display:none}
+ .top-actions .soft-btn{padding:0 8px}
+ .layout{padding:13px 11px 95px}
+ .hero{min-height:270px;padding:22px 18px;background-position:center}
+ .hero h1{font-size:29px}
+ .categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .category{padding:8px 3px}
+ .cat-icon{font-size:17px}
+ .category small{font-size:9px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-image{height:120px}
+ .shop-grid,.business-list{grid-template-columns:1fr}
+ .business-cta{align-items:flex-start;flex-direction:column}
+ .form-grid{grid-template-columns:1fr 1fr}
+ .field.full{grid-column:1/-1}
+ .detail-layout,.ask-layout{grid-template-columns:1fr}
+ .admin-stat-grid{grid-template-columns:repeat(2,1fr)}
+ .admin-control-grid{grid-template-columns:1fr}
+ .safety-grid{grid-template-columns:1fr}
+ .page-title{font-size:22px}
+}
+@media(max-width:380px){.categories{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="app">
 <header class="topbar">
-  <div class="brand"><div class="brand-mark">D</div><div>Dire<span>Gebeya</span></div></div>
-  <div class="searchbox"><input id="globalSearch" type="search" placeholder="Search phones, furniture, shops..." aria-label="Search marketplace"></div>
-  <div class="top-actions">
-    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button>
-    <button class="soft-btn" id="loginBtn"><span class="login-label">Log in / </span>Sign up</button>
-  </div>
+ <div class="brand"><div class="brand-mark">D</div><div class="brand-name">Dire<span>Gebeya</span></div></div>
+ <div class="searchbox"><input id="globalSearch" type="search" placeholder="Search products, shops..." aria-label="Search"></div>
+ <div class="top-actions">
+  <button class="icon-btn" id="themeBtn" title="Change theme">☾</button>
+  <button class="soft-btn" id="loginBtn">Log in / Sign up</button>
+  <button class="soft-btn hidden" id="accountBtn" onclick="navigate('profile')">♙ Account</button>
+ </div>
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
-    <div class="side-link active" data-page="home"><span class="ico">⌂</span>Home</div>
-    <div class="side-link" data-page="explore"><span class="ico">⌕</span>Explore products</div>
-    <div class="side-link" data-page="post"><span class="ico">＋</span>Post a product</div>
-    <div class="side-link" data-page="shops"><span class="ico">▦</span>Shops</div>
-    <div class="side-link" data-page="business"><span class="ico">▤</span>Register business</div>
-    <div class="side-link" data-page="looking"><span class="ico">◉</span>Looking For</div>
-    <div class="side-label">Your account</div>
-    <div class="side-link" data-page="profile"><span class="ico">♙</span>Profile</div>
-    <div class="side-link" data-page="admin"><span class="ico">⚙</span>Admin</div>
-    <div class="notice">A local marketplace for Dire Dawa and the rest of Ethiopia.</div>
+<aside class="sidebar">
+ <div class="side-link active" data-page="home"><span class="ico">⌂</span>Home</div>
+ <div class="side-link" data-page="explore"><span class="ico">⌕</span>Explore products</div>
+ <div class="side-link" data-page="post"><span class="ico">＋</span>Post a product</div>
+ <div class="side-link" data-page="shops"><span class="ico">▦</span>Shops</div>
+ <div class="side-link" data-page="business"><span class="ico">▤</span>Business directory</div>
+ <div class="side-link" data-page="ask"><span class="ico">◉</span>Ask DireDawa</div>
+ <div class="side-label">Your account</div>
+ <div class="side-link" data-page="profile"><span class="ico">♙</span>Profile</div>
+ <div class="side-link hidden" id="adminNav" data-page="admin"><span class="ico">⚙</span>Admin</div>
+ <div class="notice">A local marketplace for Dire Dawa and the rest of Ethiopia.</div>
+</aside>
+
+<main class="main">
+<section id="homePage">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">DIRE DAWA • YOUR CITY • YOUR MARKETPLACE</div>
+   <h1>Find what you need.<br>Sell what you have.</h1>
+   <p>Discover products, local shops and community requests across Dire Dawa and beyond.</p>
+   <button class="primary" onclick="navigate('explore')">Explore marketplace →</button>
+  </div>
+ </div>
+ <div class="section-head"><h2>Shop by category</h2><button class="text-btn" onclick="navigate('explore')">View all</button></div>
+ <div class="categories" id="homeCategories"></div>
+ <div class="section-head"><h2>Sponsored products</h2><span class="muted">Promoted listings</span></div>
+ <div class="product-grid" id="sponsoredGrid"></div>
+ <div class="section-head"><h2>Latest products</h2><button class="text-btn" onclick="navigate('explore')">See all</button></div>
+ <div class="product-grid" id="latestGrid"></div>
+ <div class="section-head"><h2>Featured shops</h2><button class="text-btn" onclick="navigate('shops')">All shops</button></div>
+ <div class="shop-grid" id="featuredShops"></div>
+ <div class="business-cta"><div><h3>Grow your business with DireGebeya</h3><p>Create a searchable storefront and reach more customers.</p></div><button class="primary" onclick="navigate('business')">Register your business →</button></div>
+ <div class="section-head"><h2>Community requests</h2><button class="text-btn" onclick="navigate('ask')">Ask DireDawa →</button></div>
+ <div id="homeRequests"></div>
+</section>
+
+<section id="explorePage" class="hidden">
+ <h1 class="page-title">Explore products</h1><p class="page-intro">Discover products from local sellers and shops.</p>
+ <div class="filters">
+  <input id="exploreSearch" placeholder="Search products">
+  <select id="categoryFilter"><option value="">All categories</option></select>
+  <select id="conditionFilter"><option value="">Any condition</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option></select>
+  <select id="sortFilter"><option value="newest">Newest</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="views">Most viewed</option></select>
+ </div>
+ <div class="product-grid" id="exploreGrid"></div>
+</section>
+
+<section id="postPage" class="hidden">
+ <h1 class="page-title">Post a product</h1><p class="page-intro">Create a clear listing so buyers can find and contact you.</p>
+ <div class="panel">
+  <form id="productForm">
+   <div class="form-grid">
+    <div class="field full"><label>Product title *</label><input id="productTitle" required maxlength="100" placeholder="e.g. Samsung Galaxy A15"></div>
+    <div class="field"><label>Price (ETB) *</label><input id="productPrice" type="number" min="0" required></div>
+    <div class="field"><label>Pricing type *</label><select id="pricingType"><option>Fixed</option><option>Negotiable</option><option>Free</option></select></div>
+    <div class="field"><label>Category *</label><select id="postCategory" required></select></div>
+    <div class="field"><label>Condition *</label><select id="productCondition" required><option value="">Choose</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option><option>Damaged / For parts</option></select></div>
+    <div class="field"><label>City *</label><input id="productCity" required value="Dire Dawa"></div>
+    <div class="field"><label>Neighborhood *</label><input id="productArea" required placeholder="e.g. Sabian"></div>
+    <div class="field full"><label>Description *</label><textarea id="productDescription" required maxlength="3000" placeholder="Describe your product and its condition."></textarea></div>
+    <div class="field full"><label>Product photos (up to 10)</label><input id="photoInput" type="file" accept="image/*" multiple><span id="photoHint" class="hint">Choose up to 10 photos.</span></div>
+    <div class="field full"><label>Availability</label><select id="productAvailability"><option>Available</option><option>Reserved</option><option>Sold</option></select></div>
+   </div>
+   <button class="primary" type="submit">Continue</button>
+  </form>
+ </div>
+</section>
+
+<section id="shopsPage" class="hidden">
+ <h1 class="page-title">Local shops</h1><p class="page-intro">Explore seller storefronts and merchant businesses.</p>
+ <div class="filters"><input id="shopSearch" placeholder="Search shops"><select id="shopCity"><option value="">All cities</option><option>Dire Dawa</option><option>Harar</option><option>Addis Ababa</option><option>Jigjiga</option></select></div>
+ <div class="shop-grid" id="shopsGrid"></div>
+ <div class="panel" style="margin-top:18px"><h3>Want your own storefront?</h3><p class="muted">Open a shop on DireGebeya and organize your products under one identity.</p><button class="primary" onclick="openShopWizard()">Open a shop</button></div>
+</section>
+
+<section id="businessPage" class="hidden">
+ <h1 class="page-title">Dire Dawa business directory</h1><p class="page-intro">Discover local businesses and services.</p>
+ <div class="business-cta"><div><h3>Put your business on the map</h3><p>Make your business easier to discover online.</p></div><button class="primary" onclick="openBusinessRegister()">Register business</button></div>
+ <div class="filters"><input id="businessSearch" placeholder="Search business"><select id="businessCategory"><option value="">All categories</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div>
+ <div class="business-list" id="businessDirectory"></div>
+</section>
+
+<section id="askPage" class="hidden">
+ <div class="ask-hero"><div class="eyebrow">THE DIRE DAWA COMMUNITY</div><h1>Ask DireDawa</h1><p>Looking for something? Ask the community. Know the answer? Help someone find it.</p><button class="primary" onclick="document.getElementById('askFormPanel').scrollIntoView({behavior:'smooth'})">+ Post a request</button></div>
+ <div class="ask-layout">
+  <div>
+   <div class="section-head"><h2>Community requests</h2><span class="muted">Latest posts</span></div>
+   <div class="filters"><input id="askSearch" placeholder="Search requests"><select id="askCategory"><option value="">All categories</option><option>Electronics</option><option>Housing</option><option>Vehicles</option><option>Jobs</option><option>Services</option><option>Education</option><option>Other</option></select></div>
+   <div id="askRequests"></div>
+  </div>
+  <aside class="panel" id="askFormPanel">
+   <h2 style="margin-top:0">What do you need?</h2>
+   <form id="askRequestForm">
+    <div class="field"><label>Request title *</label><input id="askTitle" required maxlength="100" placeholder="Looking for a used laptop"></div>
+    <div class="field"><label>Category *</label><select id="askPostCategory" required><option value="">Choose</option><option>Electronics</option><option>Housing</option><option>Vehicles</option><option>Jobs</option><option>Services</option><option>Education</option><option>Other</option></select></div>
+    <div class="field"><label>Description *</label><textarea id="askDescription" required maxlength="1200" placeholder="Describe what you need..."></textarea></div>
+    <div class="field"><label>Budget (ETB, optional)</label><input id="askBudget" type="number" min="0"></div>
+    <div class="field"><label>Location</label><input id="askLocation" value="Dire Dawa"></div>
+    <button class="primary" type="submit">Publish request</button>
+    <p class="hint">Sign in to publish and respond.</p>
+   </form>
   </aside>
+ </div>
+</section>
 
-  <main class="main" id="mainContent">
-    <section id="homePage">
-      <div class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow">Your city. Your marketplace.</div>
-          <h1>Find what you need.<br>Sell what you have.</h1>
-          <p>Discover products, local shops and community requests across Dire Dawa and beyond.</p>
-          <button class="primary" onclick="navigate('explore')">Explore marketplace →</button>
-        </div>
-        <div class="hero-art" aria-hidden="true">🛍️</div>
-      </div>
+<section id="profilePage" class="hidden">
+ <h1 class="page-title">Your profile</h1><p class="page-intro">Your DireGebeya identity and account dashboard.</p>
+ <div class="panel">
+  <div class="profile-cover"><div class="profile-avatar" id="profileAvatar">D</div></div>
+  <div class="profile-info"><h2 id="profileName">Welcome to DireGebeya</h2><p class="muted" id="profileEmail">Sign in to manage your account.</p><p id="profileTelegram"></p><button class="soft-btn" id="profileEditBtn" onclick="openAuth()">Continue with Google</button></div>
+ </div>
+ <div class="section-head"><h2>Account safety</h2></div>
+ <div class="safety-grid">
+  <div class="safety-card"><div class="safety-icon">🔐</div><strong>Google security</strong><p>Use a Google account you personally control.</p></div>
+  <div class="safety-card"><div class="safety-icon">📱</div><strong>Contact information</strong><p>Your phone number supports marketplace communication.</p></div>
+  <div class="safety-card"><div class="safety-icon">🛡️</div><strong>Account protection</strong><p>Keep your Google recovery information secure.</p></div>
+ </div>
+ <div class="section-head"><h2>Public profile settings</h2></div>
+ <div class="panel">
+  <form id="publicProfileForm">
+   <div class="field"><label>Display name</label><input id="publicName" maxlength="100"></div>
+   <div class="field"><label>Telegram username (optional)</label><input id="telegramUsername" maxlength="32" placeholder="e.g. yordanos1994"><span class="hint">Your public profile can show a clickable Telegram link.</span></div>
+   <button class="primary" type="submit">Save profile details</button>
+  </form>
+  <button class="soft-btn" id="signOutBtn" style="margin-top:12px">Sign out</button>
+ </div>
+</section>
 
-      <div class="section-head"><h2>Shop by category</h2><button class="text-btn" onclick="navigate('explore')">View all</button></div>
-      <div class="categories" id="homeCategories"></div>
+<section id="publicProfilePage" class="hidden">
+ <button class="text-btn" onclick="navigate('ask')">← Back</button>
+ <div class="panel">
+  <div class="profile-cover"><div class="profile-avatar" id="publicAvatar">D</div></div>
+  <div class="profile-info"><h2 id="publicDisplayName">Member</h2><p class="muted">DireGebeya community member</p><p id="publicTelegram"></p></div>
+ </div>
+</section>
 
-      <div class="section-head"><h2>Sponsored products</h2><span class="muted" style="font-size:12px">Promoted listings</span></div>
-      <div class="product-grid" id="sponsoredGrid"></div>
+<section id="adminPage" class="hidden">
+ <h1 class="page-title">Platform administration</h1><p class="page-intro">Authorized administrator control center.</p>
+ <div class="admin-stat-grid">
+  <div class="stat"><strong id="adminUsers">—</strong><span>Total users</span></div>
+  <div class="stat"><strong id="adminProducts">—</strong><span>Active products</span></div>
+  <div class="stat"><strong id="adminShops">—</strong><span>Shops</span></div>
+  <div class="stat"><strong>—</strong><span>Confirmed sales</span></div>
+ </div>
+ <div class="section-head"><h2>DireGebeya Intelligence Center</h2><span class="badge">AI</span></div>
+ <div class="panel"><p class="muted">AI reviews aggregated operational signals and prepares recommendations for administrator review.</p><button class="primary" id="dgRunAi">Analyze recent activity</button><p class="hint" id="dgAiStatus">Ready.</p><div id="dgAiRecommendations"></div></div>
+ <div class="section-head"><h2>Platform feature controls</h2></div>
+ <div class="panel"><div class="admin-control-grid" id="featureControls"></div></div>
+ <div class="section-head"><h2>Theme preview</h2></div>
+ <div class="panel"><button class="soft-btn" onclick="setTheme('light')">☀ Light</button> <button class="soft-btn" onclick="setTheme('dark')">☾ Dark</button> <button class="soft-btn" onclick="setTheme('blue')">◈ Black & Blue</button></div>
+</section>
 
-      <div class="section-head"><h2>Latest products</h2><button class="text-btn" onclick="navigate('explore')">See all</button></div>
-      <div class="product-grid" id="latestGrid"></div>
-
-      <div class="section-head"><h2>Featured shops</h2><button class="text-btn" onclick="navigate('shops')">All shops</button></div>
-      <div class="shop-grid" id="featuredShops"></div>
-
-      <div class="business-cta"><div><h3>Register your business on DireGebeya</h3><p>Give your Dire Dawa business a searchable online storefront and reach more customers.</p></div><button class="primary" onclick="navigate('business')">Register your business →</button></div>
-      <div class="section-head"><h2>Top businesses in Dire Dawa</h2><button class="text-btn" onclick="navigate('business')">View directory</button></div>
-      <div class="business-list" id="homeBusinesses"></div>
-
-      <div class="section-head"><h2>Looking For</h2><button class="text-btn" onclick="navigate('looking')">Open board</button></div>
-      <div id="homeRequests"></div>
-    </section>
-
-    <section id="explorePage" class="hidden">
-      <h1 class="page-title">Explore products</h1><p class="page-intro">Search local listings and discover what is available.</p>
-      <div class="filters">
-        <input id="exploreSearch" placeholder="Product name or keyword">
-        <select id="categoryFilter"><option value="">All categories</option></select>
-        <select id="conditionFilter"><option value="">Any condition</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option><option>Damaged / For parts</option></select>
-        <select id="sortFilter"><option value="newest">Newest first</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="views">Most viewed</option></select>
-      </div>
-      <div class="product-grid" id="exploreGrid"></div>
-    </section>
-
-    <section id="postPage" class="hidden">
-      <h1 class="page-title">Post a product</h1><p class="page-intro">Create a clear listing so buyers can find and contact you.</p>
-      <div class="panel">
-        <form id="productForm">
-          <div class="form-grid">
-            <div class="field full"><label>Product title *</label><input required maxlength="100" placeholder="e.g. Samsung Galaxy A15"></div>
-            <div class="field"><label>Price (ETB) *</label><input type="number" min="0" required placeholder="0"></div>
-            <div class="field"><label>Pricing type *</label><select required><option>Fixed</option><option>Negotiable</option><option>Free</option></select></div>
-            <div class="field"><label>Category *</label><select required id="postCategory"></select></div>
-            <div class="field"><label>Condition *</label><select required><option value="">Choose condition</option><option>New</option><option>Used</option><option>Refurbished</option><option>Like new</option><option>Damaged / For parts</option></select></div>
-            <div class="field"><label>City *</label><input required value="Dire Dawa"></div>
-            <div class="field"><label>Neighborhood *</label><input required placeholder="e.g. Sabian, Kezira"></div>
-            <div class="field full"><label>Description *</label><textarea required maxlength="3000" placeholder="Describe the product honestly, including its important details."></textarea></div>
-            <div class="field full"><label>Product photos (up to 10) *</label><input type="file" accept="image/*" multiple id="photoInput"><div class="hint" id="photoHint">Choose up to 10 real product photos.</div></div>
-            <div class="field full"><label>Availability *</label><select required><option>Available</option><option>Reserved</option><option>Sold</option></select></div>
-          </div>
-          <button class="primary" type="submit">Continue to sign in</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="shopsPage" class="hidden">
-      <h1 class="page-title">Local shops</h1><p class="page-intro">Explore seller storefronts and merchant businesses.</p>
-      <div class="filters"><input id="shopSearch" placeholder="Search shop name or category"><select id="shopCity"><option value="">All cities</option><option>Dire Dawa</option><option>Harar</option><option>Addis Ababa</option><option>Jigjiga</option></select></div>
-      <div class="shop-grid" id="shopsGrid"></div>
-    </section>
-
-    <section id="businessPage" class="hidden">
-      <h1 class="page-title">Dire Dawa business directory</h1><p class="page-intro">Discover local businesses and register your own business to be found by customers.</p>
-      <div class="business-cta"><div><h3>Put your business on the map</h3><p>Create a business listing with your name, category, location and contact information.</p></div><button class="primary" onclick="openBusinessRegister()">Register your business</button></div>
-      <div class="section-head"><h2>Popular businesses in Dire Dawa</h2><span class="muted" style="font-size:12px">Directory</span></div>
-      <div class="filters"><input id="businessSearch" placeholder="Search business or service"><select id="businessCategory"><option value="">All business categories</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div>
-      <div class="business-list" id="businessDirectory"></div>
-    </section>
-
-    <section id="lookingPage" class="hidden">
-      <h1 class="page-title">Looking For</h1><p class="page-intro">Tell the community what you are searching for. Posts stay visible for 7 days.</p>
-      <div class="panel" style="margin-bottom:14px">
-        <form id="requestForm">
-          <div class="field"><label>What are you looking for?</label><textarea required maxlength="1200" placeholder="Example: Looking for a second-hand laptop in good condition around Dire Dawa..."></textarea></div>
-          <div class="field"><label>Contact phone (optional)</label><input placeholder="Your contact number"></div>
-          <button class="primary" type="submit">Post request</button>
-          <span class="hint">Sign in to publish or interact.</span>
-        </form>
-      </div>
-      <div id="requestsList"></div>
-    </section>
-
-    <section id="profilePage" class="hidden">
-      <h1 class="page-title">Your account</h1><p class="page-intro">Manage your buyer, seller or merchant activity.</p>
-      <div class="panel">
-        <h3 style="margin-top:0">Welcome to DireGebeya</h3>
-        <p class="muted">Sign in or create an account to manage listings, saved products, shop details and notifications.</p>
-        <button class="primary" onclick="openAuth('signup')">Continue with Google</button>
-      </div>
-      <div class="section-head"><h2>Account safety</h2></div>
-      <div class="panel">
-        <ul class="muted" style="padding-left:19px;margin:0">
-          <li>Use a Google account that you personally control.</li><li>Keep your recovery email and Google account secure.</li><li>Your phone number is required for marketplace contact, not login.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="adminPage" class="hidden">
-      <h1 class="page-title">Platform administration</h1><p class="page-intro">Super Admin control center.</p>
-      <div class="panel" style="margin-bottom:14px"><h3 style="margin-top:0">Administrator access</h3><p class="muted" style="font-size:12px">Continue with the Google account authorized as a DireGebeya administrator.</p><button class="primary" onclick="openAdminLogin()">Admin sign in</button></div>
-      <div class="admin-stat-grid"><div class="stat"><strong>—</strong><span>Total users</span></div><div class="stat"><strong>—</strong><span>Active products</span></div><div class="stat"><strong>—</strong><span>Shops</span></div><div class="stat"><strong>—</strong><span>Buyer-confirmed sales</span></div></div>
-      <div class="section-head"><h2>DireGebeya Intelligence Center</h2><span class="badge">AI</span></div>
-      <div class="panel"><p class="muted" style="margin-top:0">AI reviews aggregated operational signals and prepares recommendations.</p><div class="chips" style="margin-bottom:12px"><span class="chip">Activity analysis</span><span class="chip">Marketplace trends</span><span class="chip">UX diagnostics</span><span class="chip">Risk signals</span></div><button class="primary" id="dgRunAi" type="button">Analyze recent activity</button><p class="hint" id="dgAiStatus">Ready for AI analysis.</p><div id="dgAiRecommendations" style="margin-top:14px"></div></div>
-      <div class="section-head"><h2>Platform-wide feature control</h2><span class="badge">Super Admin</span></div>
-      <div class="panel"><div class="admin-control-grid" id="featureControls"></div></div>
-      <div class="section-head"><h2>Global appearance</h2></div>
-      <div class="panel"><p class="muted" style="font-size:12px;margin-top:0">Set the default theme for all visitors.</p><div class="admin-theme-row"><button class="soft-btn" data-global-theme="light" onclick="setGlobalTheme('light')">☀ Light</button><button class="soft-btn" data-global-theme="dark" onclick="setGlobalTheme('dark')">☾ Dark</button><button class="soft-btn" data-global-theme="system" onclick="setGlobalTheme('system')">◐ System default</button></div><div class="hint" id="globalThemeStatus" style="margin-top:10px">Current default: System</div></div>
-      <div class="section-head"><h2>Platform modules</h2></div>
-      <div class="panel"><div class="chips"><span class="chip">User management</span><span class="chip">Shop verification</span><span class="chip">Product moderation</span><span class="chip">Categories</span><span class="chip">Payments</span><span class="chip">Promotions</span><span class="chip">Reports</span><span class="chip">Announcements</span><span class="chip">Activity logs</span><span class="chip">Backups</span></div></div>
-    </section>
-    <section id="detailPage" class="hidden"></section>
-  </main>
+<section id="detailPage" class="hidden"></section>
+</main>
 </div>
 
 <nav class="bottom-nav">
-  <button class="active" data-page="home"><span>⌂</span>Home</button>
-  <button data-page="explore"><span>⌕</span>Explore</button>
-  <button data-page="post"><span>＋</span>Post</button>
-  <button data-page="shops"><span>▦</span>Shops</button>
-  <button data-page="profile"><span>♙</span>Profile</button>
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="explore"><span>⌕</span>Explore</button>
+ <button data-page="post"><span>＋</span>Post</button>
+ <button data-page="ask"><span>◉</span>Ask</button>
+ <button data-page="profile"><span>♙</span>Profile</button>
 </nav>
 </div>
 
-<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="modal"><div class="modal-head"><h2 id="authTitle">Continue to DireGebeya</h2><button class="close" onclick="closeModal('authModal')" aria-label="Close">×</button></div>
-    <p class="muted">Sign in securely using your Google account.</p>
-    <button class="primary" id="googleSignInBtn" type="button" style="width:100%;background:#fff;color:#202124;border:1px solid #dadce0;display:flex;justify-content:center;gap:10px;align-items:center"><strong style="font-size:18px">G</strong> Continue with Google</button>
-    <p class="hint" style="text-align:center">Your phone number is collected after sign-in for marketplace communication.</p>
-  </div>
+<!-- Authentication -->
+<div class="modal-backdrop" id="authModal">
+ <div class="modal"><div class="modal-head"><h2>Continue to DireGebeya</h2><button class="close" onclick="closeModal('authModal')">×</button></div>
+ <p class="muted">Sign in securely using your Google account.</p>
+ <button class="primary" id="googleSignInBtn" style="width:100%;background:#fff;color:#202124;border:1px solid #ddd">G &nbsp; Continue with Google</button>
+ <p class="hint">Your phone number is collected after sign-in for marketplace communication.</p></div>
 </div>
-<div class="modal-backdrop" id="profileSetupModal" role="dialog" aria-modal="true" aria-labelledby="profileSetupTitle">
- <div class="modal"><div class="modal-head"><h2 id="profileSetupTitle">Complete your profile</h2></div>
-  <form id="profileSetupForm"><div class="field"><label>Full name *</label><input id="setupName" required minlength="2" maxlength="100"></div>
-   <div class="field"><label>Phone number *</label><input id="setupPhone" required type="tel" placeholder="+251 9..." pattern="^\+?[0-9\s()-]{9,18}$"></div>
-   <div class="field"><label>Account type *</label><select id="setupRole"><option value="buyer">Buyer</option><option value="individual_seller">Individual Seller</option><option value="merchant">Merchant</option></select></div>
-   <div class="notice">Your phone number is required for buyer/seller communication.</div>
-   <button class="primary" type="submit" style="width:100%">Save profile</button>
-  </form>
+
+<div class="modal-backdrop" id="profileSetupModal">
+ <div class="modal"><div class="modal-head"><h2>Complete your profile</h2></div>
+ <form id="profileSetupForm">
+  <div class="field"><label>Full name *</label><input id="setupName" required minlength="2" maxlength="100"></div>
+  <div class="field"><label>Phone number *</label><input id="setupPhone" required type="tel" placeholder="+251 9..." pattern="^\+?[0-9\s()-]{9,18}$"></div>
+  <div class="field"><label>Account type *</label><select id="setupRole"><option value="buyer">Buyer</option><option value="individual_seller">Individual Seller</option><option value="merchant">Merchant</option></select></div>
+  <div class="field"><label>Telegram username (optional)</label><input id="setupTelegram" maxlength="32" placeholder="username"></div>
+  <button class="primary" type="submit" style="width:100%">Save profile</button>
+ </form></div>
+</div>
+
+<div class="modal-backdrop" id="businessRegisterModal">
+ <div class="modal"><div class="modal-head"><h2>Register your business</h2><button class="close" onclick="closeModal('businessRegisterModal')">×</button></div>
+ <form id="businessRegisterForm">
+  <div class="field"><label>Business name *</label><input required maxlength="100"></div>
+  <div class="field"><label>Category *</label><select required><option value="">Choose category</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div>
+  <div class="field"><label>City *</label><input required value="Dire Dawa"></div>
+  <div class="field"><label>Neighborhood *</label><input required placeholder="Kezira, Sabian..."></div>
+  <div class="field"><label>Business phone *</label><input required type="tel"></div>
+  <div class="field"><label>Description</label><textarea maxlength="800"></textarea></div>
+  <button class="primary" type="submit" style="width:100%">Continue</button>
+ </form></div>
+</div>
+
+<div class="modal-backdrop" id="shopWizardModal">
+ <div class="modal"><div class="modal-head"><h2>Open your shop</h2><button class="close" onclick="closeModal('shopWizardModal')">×</button></div>
+ <div class="stepper"><div class="step active" id="shopStep1"></div><div class="step" id="shopStep2"></div><div class="step" id="shopStep3"></div></div>
+ <div class="step-label" id="shopStepLabel">Step 1 of 3 · Shop identity</div>
+ <form id="shopWizardForm">
+  <div id="shopWizardContent"></div>
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px"><button type="button" class="soft-btn" id="shopPrev">Back</button><button type="button" class="primary" id="shopNext">Continue</button></div>
+ </form>
  </div>
 </div>
-<div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Administrator access</h2><button class="close" onclick="closeModal('adminLoginModal')">×</button></div><p class="muted">Sign in with the Google account authorized in the admin_users table.</p><button class="primary" id="adminGoogleBtn" style="width:100%">Continue with Google</button></div></div>
-<div class="modal-backdrop" id="businessRegisterModal" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Register your business</h2><button class="close" onclick="closeModal('businessRegisterModal')">×</button></div><form id="businessRegisterForm"><div class="field"><label>Business name *</label><input required maxlength="100" placeholder="Your business name"></div><div class="field"><label>Business category *</label><select required><option value="">Choose category</option><option>Retail</option><option>Restaurant & Cafe</option><option>Technology</option><option>Health</option><option>Transport</option><option>Professional Services</option><option>Other</option></select></div><div class="field"><label>City *</label><input required value="Dire Dawa"></div><div class="field"><label>Neighborhood *</label><input required placeholder="e.g. Kezira, Sabian"></div><div class="field"><label>Business phone *</label><input required type="tel" placeholder="Business contact number"></div><div class="field"><label>Short description</label><textarea maxlength="800" placeholder="What products or services do you offer?"></textarea></div><button class="primary" type="submit" style="width:100%">Register business</button></form></div></div>
-<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true"><div class="modal" id="detailModalContent"></div></div>
+
+<div class="modal-backdrop" id="detailModal"><div class="modal" id="detailModalContent"></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const DIREGE_BEYA_SUPABASE_URL = "https://rcbwsmghwodmhdyskgwf.supabase.co";
-const DIREGE_BEYA_SUPABASE_ANON_KEY = "sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA";
-const categories = [
- ["Phones & Accessories","📱"],["Electronics & Computers","💻"],["Clothing & Fashion","👕"],["Home & Furniture","🛋️"],["Vehicles & Parts","🚗"],["Property & Rentals","🏠"],["Food & Groceries","🛒"],["Construction & Hardware","🧰"],["Business & Industrial","🏭"],["Baby & Kids","🧸"],["Health & Beauty","🧴"],["Other Products","📦"]
-];
-let products = [];
-const shops = [];
-const businesses = [];
-const featureNames = ["Product marketplace","Shop directory","Business registration","Looking For board","Product reviews","Seller ratings","Favorites / saved items","Sponsored listings","Telegram notifications","Manual payments","Public announcements"];
-const featureState = Object.fromEntries(featureNames.map(n=>[n,true]));
-let globalTheme="system";
-const requests = [];
-let currentPage="home", authMode="signup", selectedCategory="";
-const $=id=>document.getElementById(id);
-function money(n){return "ETB "+Number(n).toLocaleString("en-US")}
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function navigate(page){currentPage=page;document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));const target=$(page+"Page");if(target)target.classList.remove("hidden");document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="explore")renderExplore();if(page==="shops")renderShops();if(page==="looking")renderRequests();if(page==="business")renderBusinesses();if(page==="admin")renderFeatureControls()}
-document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.page)));
-function productCard(p){return `<article class="product" onclick="showProduct(${p.id})"><div class="product-image"><span>${p.emoji}</span>${p.sponsored?'<span class="tag sponsored">SPONSORED</span>':''}</div><div class="product-body"><div class="product-title">${escapeHtml(p.title)}</div><div class="price">${money(p.price)}</div><div class="product-meta"><span>${escapeHtml(p.area)}, ${escapeHtml(p.city)}</span><span>◉ ${p.views}</span></div></div></article>`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function shopCard(s){return `<div class="shop-card"><div class="shop-avatar">${s.emoji}</div><strong>${escapeHtml(s.name)} ${s.verified?'<span class="badge">Verified</span>':''}</strong><span class="muted" style="font-size:11px">${escapeHtml(s.category)}</span><p>📍 ${escapeHtml(s.area)}, ${escapeHtml(s.city)} · ${escapeHtml(s.desc)}</p></div>`}
-function requestCard(r){return `<article class="request"><div class="request-top"><strong>${escapeHtml(r.author)}</strong><span class="muted" style="font-size:11px">${r.time}</span></div><p>${escapeHtml(r.text)}</p><div class="request-foot"><span>♡ ${r.likes} likes</span><span>▢ ${r.comments} comments</span><span>↗ Share</span></div></article>`}
-function renderCategories(){ $("homeCategories").innerHTML=categories.map(c=>`<div class="category" onclick="filterCategory('${c[0].replace(/'/g,"\\'")}')"><span class="cat-icon">${c[1]}</span><small>${c[0]}</small></div>`).join("");$("categoryFilter").innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("");$("postCategory").innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option>${c[0]}</option>`).join("")}
-function renderHome(){$("sponsoredGrid").innerHTML=products.filter(p=>p.sponsored).map(productCard).join("");$("latestGrid").innerHTML=products.slice().reverse().slice(0,4).map(productCard).join("");$("featuredShops").innerHTML=shops.map(shopCard).join("");$("homeRequests").innerHTML=requests.slice(0,1).map(requestCard).join("");renderBusinesses()}
-function renderExplore(){let q=($("exploreSearch").value||$("globalSearch").value||"").toLowerCase(),cat=$("categoryFilter").value,cond=$("conditionFilter").value,sort=$("sortFilter").value;let list=products.filter(p=>(!q||(p.title+" "+p.seller+" "+p.category).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!cond||p.condition===cond));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="views")list.sort((a,b)=>b.views-a.views);$("exploreGrid").className="horizontal-products";$("exploreGrid").innerHTML=list.length?list.map(productCard).join():'<div class="empty" style="grid-column:1/-1">No products match your search.</div>'}
-function renderShops(){let q=($("shopSearch").value||"").toLowerCase(),city=$("shopCity").value;let list=shops.filter(s=>(!q||(s.name+" "+s.category).toLowerCase().includes(q))&&(!city||s.city===city));$("shopsGrid").innerHTML=list.length?list.map(shopCard).join():'<div class="empty" style="grid-column:1/-1">No shops found.</div>'}
-function renderRequests(){$("requestsList").innerHTML=requests.map(requestCard).join("")}
-function businessCard(b){return `<div class="business-item"><div class="business-logo">${b.emoji}</div><div><strong>${escapeHtml(b.name)} ${b.featured?'<span class="badge">Featured</span>':''}</strong><small>${escapeHtml(b.category)} · 📍 ${escapeHtml(b.area)}, Dire Dawa</small></div></div>`}
-function renderBusinesses(){const list=businesses;$("homeBusinesses").innerHTML=list.filter(b=>b.featured).slice(0,4).map(businessCard).join("");const q=( $("businessSearch")?.value||"" ).toLowerCase();const c=$("businessCategory")?.value||"";const filtered=list.filter(b=>(!q||(b.name+" "+b.category+" "+b.area).toLowerCase().includes(q))&&(!c||b.category===c));if($("businessDirectory"))$("businessDirectory").innerHTML=filtered.map(businessCard).join("")||'<div class="empty" style="grid-column:1/-1">No matching businesses found.</div>'}
-function openBusinessRegister(){ $("businessRegisterModal").classList.add("open") }
-function openAdminLogin(){ $("adminLoginModal").classList.add("open") }
-function renderFeatureControls(){const host=$("featureControls");if(!host)return;host.innerHTML=featureNames.map((name,i)=>`<label class="admin-control"><span><strong>${escapeHtml(name)}</strong><small>Platform feature availability</small></span><input class="toggle" type="checkbox" ${featureState[name]?"checked":""} onchange="toggleFeature('${name.replace(/'/g,"\\'")}',this.checked)"></label>`).join("")}
-function toggleFeature(name,enabled){featureState[name]=enabled;toast(`${name}: ${enabled?"enabled":"disabled"}`)}
-function setGlobalTheme(theme){globalTheme=theme;document.querySelectorAll("[data-global-theme]").forEach(b=>b.classList.toggle("selected",b.dataset.globalTheme===theme));$("globalThemeStatus").textContent=`Selected default: ${theme}`;applyTheme(theme)}
-function applyTheme(theme){const dark=theme==="dark"||(theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";$ ("themeBtn").textContent=dark?"☀":"☾"}
-function filterCategory(cat){$("categoryFilter").value=cat;navigate("explore");renderExplore()}
-function showProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$("detailPage").innerHTML=`<button class="text-btn" onclick="navigate('explore')">← Back to products</button><div class="detail-layout panel"><div class="detail-visual">${p.emoji}</div><div><div class="muted">${escapeHtml(p.category)} · ${escapeHtml(p.condition)}</div><h1 class="page-title">${escapeHtml(p.title)}</h1><div class="detail-price">${money(p.price)}</div><p>${escapeHtml(p.description)}</p><p class="muted">📍 ${escapeHtml(p.area)}, ${escapeHtml(p.city)}<br>Seller: ${escapeHtml(p.seller)}<br>◉ ${p.views} views</p><button class="primary" onclick="toast('Seller contact action triggered.')">Contact seller</button> <button class="soft-btn" onclick="toast('Saved product.')">♡ Save</button></div></div>`;document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$("detailPage").classList.remove("hidden");currentPage="detail";window.scrollTo(0,0)}
-function openAuth(mode){window.openAuth(mode);}
-function closeModal(id){$(id).classList.remove("open")}
-$("loginBtn").addEventListener("click",()=>openAuth("signup"));
-$("businessRegisterForm").addEventListener("submit",e=>{e.preventDefault();toast("Business registration submitted.");closeModal("businessRegisterModal");openAuth("signup")});
-["businessSearch","businessCategory"].forEach(id=>$(id)?.addEventListener("input",renderBusinesses));
-$("productForm").addEventListener("submit",e=>{e.preventDefault();toast("Sign in to publish a product.");openAuth("signup")});
-$("requestForm").addEventListener("submit",e=>{e.preventDefault();toast("Sign in to publish a request.");openAuth("signup")});
-$("photoInput").addEventListener("change",e=>{let n=e.target.files.length;$("photoHint").textContent=n>10?"Please choose no more than 10 photos.":`${n} photo(s) selected.`;if(n>10)e.target.value=""});
-$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){navigate("explore");$("exploreSearch").value=e.target.value;renderExplore()}});
-["exploreSearch","categoryFilter","conditionFilter","sortFilter"].forEach(id=>$(id).addEventListener("input",renderExplore));
-["shopSearch","shopCity"].forEach(id=>$(id).addEventListener("input",renderShops));
-$("themeBtn").addEventListener("click",()=>{let dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"☀":"☾"});
-["authModal","adminLoginModal","businessRegisterModal","detailModal"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target===$(id))closeModal(id)}));
-renderCategories();renderHome();renderRequests();renderExplore();renderShops();renderBusinesses();renderFeatureControls();
+"use strict";
 
-// ---- DireGebeya production integration layer (Google OAuth + profile + AI event telemetry) ----
-let dgSupabase = null, dgSession = null, dgProfile = null, dgAdmin = false;
-const dgConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(DIREGE_BEYA_SUPABASE_URL) && !DIREGE_BEYA_SUPABASE_URL.includes('YOUR_PROJECT') && DIREGE_BEYA_SUPABASE_ANON_KEY && !DIREGE_BEYA_SUPABASE_ANON_KEY.includes('YOUR_');
-if (window.supabase && dgConfigured) dgSupabase = window.supabase.createClient(DIREGE_BEYA_SUPABASE_URL, DIREGE_BEYA_SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-function dgToast(s){ if(typeof toast==='function') toast(s); else alert(s); }
-function dgOpenAuth(){ if(!dgSupabase){dgToast('Supabase client could not initialize.');return;} document.getElementById('authModal').classList.add('open'); }
-window.openAuth = dgOpenAuth;
-window.openAdminLogin = function(){ if(!dgSupabase){dgToast('Supabase client could not initialize.');return;} document.getElementById('adminLoginModal').classList.add('open'); };
-async function dgGoogleLogin(){
- if(!dgSupabase){dgToast('Supabase client could not initialize.');return;}
- const {error}=await dgSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname,queryParams:{prompt:'select_account'}}});
- if(error) dgToast('Google sign-in failed: '+error.message);
+/* Supabase configuration */
+const DIREGE_BEYA_SUPABASE_URL="https://rcbwsmghwodmhdyskgwf.supabase.co";
+const DIREGE_BEYA_SUPABASE_ANON_KEY="sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA";
+
+const categories=[
+ ["Phones & Accessories","📱"],["Electronics & Computers","💻"],
+ ["Clothing & Fashion","👕"],["Home & Furniture","🛋️"],
+ ["Vehicles & Parts","🚗"],["Property & Rentals","🏠"],
+ ["Food & Groceries","🛒"],["Construction & Hardware","🧰"],
+ ["Business & Industrial","🏭"],["Baby & Kids","🧸"],
+ ["Health & Beauty","🧴"],["Other Products","📦"]
+];
+
+let products=[],shops=[],businesses=[],requests=[];
+let currentPage="home",dgSupabase=null,dgSession=null,dgProfile=null,dgAdmin=false;
+let selectedCategory="",shopWizardStep=1;
+const featureNames=["Product marketplace","Shop directory","Business registration","Ask DireDawa","Product reviews","Seller ratings","Favorites","Sponsored listings","Telegram notifications","Public announcements"];
+const featureState=Object.fromEntries(featureNames.map(x=>[x,true]));
+const $=id=>document.getElementById(id);
+
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-document.getElementById('googleSignInBtn')?.addEventListener('click',dgGoogleLogin);
-document.getElementById('adminGoogleBtn')?.addEventListener('click',dgGoogleLogin);
+function toast(message){
+ const t=$("toast");t.textContent=message;t.classList.add("show");
+ clearTimeout(window.dgToastTimer);window.dgToastTimer=setTimeout(()=>t.classList.remove("show"),2800);
+}
+function money(value){return "ETB "+Number(value||0).toLocaleString("en-US")}
+function closeModal(id){$(id)?.classList.remove("open")}
+function openAuth(){if(!dgSupabase){toast("Supabase could not initialize.");return}$("authModal").classList.add("open")}
+function setTheme(theme){
+ if(!["light","dark","blue"].includes(theme))theme="light";
+ document.documentElement.dataset.theme=theme;
+ localStorage.setItem("dg-theme",theme);
+ $("themeBtn").textContent=theme==="light"?"☾":theme==="dark"?"☀":"◈";
+}
+$("themeBtn").addEventListener("click",()=>{
+ const current=document.documentElement.dataset.theme||"light";
+ setTheme(current==="light"?"dark":current==="dark"?"blue":"light");
+});
+setTheme(localStorage.getItem("dg-theme")||"light");
+
+function navigate(page){
+ if(page==="admin"&&!dgAdmin){toast("Administrator access required.");return}
+ currentPage=page;
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(page+"Page")?.classList.remove("hidden");
+ document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(page==="explore")renderExplore();
+ if(page==="shops")renderShops();
+ if(page==="ask")loadAskRequests();
+ if(page==="business")renderBusinesses();
+ if(page==="admin")loadAdminStats();
+}
+document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.page)));
+
+function renderCategories(){
+ $("homeCategories").innerHTML=categories.map(c=>`<button class="category" onclick="filterCategory('${escapeHtml(c[0])}')"><span class="cat-icon">${c[1]}</span><small>${escapeHtml(c[0])}</small></button>`).join("");
+ $("categoryFilter").innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option>${escapeHtml(c[0])}</option>`).join("");
+ $("postCategory").innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option>${escapeHtml(c[0])}</option>`).join("");
+}
+function productCard(p){
+ const image=p.imageUrl?`<img src="${escapeHtml(p.imageUrl)}" alt="">`:`<span>${escapeHtml(p.emoji||"📦")}</span>`;
+ return `<article class="product" onclick="showProduct('${String(p.id).replace(/'/g,"")}')"><div class="product-image">${image}${p.sponsored?'<span class="tag">SPONSORED</span>':""}</div><div class="product-body"><div class="product-title">${escapeHtml(p.title)}</div><div class="price">${money(p.price)}</div><div class="product-meta"><span>${escapeHtml(p.area)}, ${escapeHtml(p.city)}</span><span>◉ ${Number(p.views||0)}</span></div></div></article>`;
+}
+function shopCard(s){
+ return `<div class="shop-card"><div class="shop-avatar">${escapeHtml(s.emoji||"🏪")}</div><strong>${escapeHtml(s.name)} ${s.verified?'<span class="badge">Verified</span>':""}</strong><span class="muted">${escapeHtml(s.category||"Local shop")}</span><p>📍 ${escapeHtml(s.area||"Dire Dawa")}, ${escapeHtml(s.city||"Dire Dawa")} · ${escapeHtml(s.desc||"")}</p></div>`;
+}
+function renderHome(){
+ $("sponsoredGrid").innerHTML=products.filter(p=>p.sponsored).map(productCard).join("")||'<div class="empty">No sponsored listings yet.</div>';
+ $("latestGrid").innerHTML=products.slice(0,4).map(productCard).join("")||'<div class="empty">New listings will appear here.</div>';
+ $("featuredShops").innerHTML=shops.slice(0,6).map(shopCard).join("")||'<div class="empty">Shops will appear here.</div>';
+ $("homeRequests").innerHTML=requests.slice(0,2).map(askCard).join("")||'<div class="empty">No community requests yet.</div>';
+}
+function renderExplore(){
+ const q=($("exploreSearch").value||$("globalSearch").value||"").toLowerCase();
+ const cat=$("categoryFilter").value,condition=$("conditionFilter").value,sort=$("sortFilter").value;
+ let list=products.filter(p=>(!q||`${p.title} ${p.category} ${p.seller}`.toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!condition||p.condition===condition));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="views")list.sort((a,b)=>b.views-a.views);
+ $("exploreGrid").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">No products match your search.</div>';
+}
+function renderShops(){
+ const q=($("shopSearch").value||"").toLowerCase(),city=$("shopCity").value;
+ const list=shops.filter(s=>(!q||`${s.name} ${s.category}`.toLowerCase().includes(q))&&(!city||s.city===city));
+ $("shopsGrid").innerHTML=list.length?list.map(shopCard).join(""):'<div class="empty">No shops found yet.</div>';
+}
+function filterCategory(category){
+ $("categoryFilter").value=category;navigate("explore");renderExplore();
+}
+function showProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ $("detailPage").innerHTML=`<button class="text-btn" onclick="navigate('explore')">← Back to products</button><div class="detail-layout panel"><div class="detail-visual">${p.imageUrl?`<img src="${escapeHtml(p.imageUrl)}">`:escapeHtml(p.emoji||"📦")}</div><div><p class="muted">${escapeHtml(p.category)} · ${escapeHtml(p.condition)}</p><h1>${escapeHtml(p.title)}</h1><div class="detail-price">${money(p.price)}</div><p>${escapeHtml(p.description||"")}</p><p class="muted">📍 ${escapeHtml(p.area)}, ${escapeHtml(p.city)}</p><p>Availability: ${escapeHtml(p.availability||"Available")}</p><button class="primary" onclick="toast('Contact the seller through the listing details.')">Contact seller</button></div></div>`;
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $("detailPage").classList.remove("hidden");currentPage="detail";window.scrollTo(0,0);
+}
+function renderBusinesses(){
+ const q=($("businessSearch")?.value||"").toLowerCase(),cat=$("businessCategory")?.value||"";
+ const list=businesses.filter(b=>(!q||`${b.name} ${b.category}`.toLowerCase().includes(q))&&(!cat||b.category===cat));
+ $("businessDirectory").innerHTML=list.map(b=>`<div class="business-item"><div class="business-logo">${escapeHtml(b.emoji||"🏬")}</div><div><strong>${escapeHtml(b.name)}</strong><small>${escapeHtml(b.category)} · ${escapeHtml(b.area||"Dire Dawa")}</small></div></div>`).join("")||'<div class="empty">No directory entries yet.</div>';
+}
+function openBusinessRegister(){if(!dgSession){openAuth();return}$("businessRegisterModal").classList.add("open")}
+
+/* Ask DireDawa */
+function askCard(post){
+ return `<article class="request"><div class="request-top"><strong>${escapeHtml(post.title)}</strong><span class="badge">${escapeHtml(post.category||"Request")}</span></div><p>${escapeHtml(post.description)}</p><div class="request-foot"><span>📍 ${escapeHtml(post.location||"Dire Dawa")}</span><span>${post.budget?money(post.budget):"Budget not specified"}</span><span>${new Date(post.created_at).toLocaleDateString()}</span></div><div class="reply-box"><div id="replies-${escapeHtml(post.id)}"></div><textarea id="reply-${escapeHtml(post.id)}" placeholder="Help this person..."></textarea><button class="soft-btn" onclick="sendAskReply('${escapeHtml(post.id)}')">Reply</button></div></article>`;
+}
+async function loadAskRequests(){
+ if(!dgSupabase){$("askRequests").innerHTML='<div class="empty">Connect to the marketplace to load community requests.</div>';return}
+ $("askRequests").innerHTML='<p class="muted">Loading requests...</p>';
+ const {data,error}=await dgSupabase.from("ask_posts").select("*").eq("status","open").order("created_at",{ascending:false}).limit(50);
+ if(error){console.error(error);$("askRequests").innerHTML='<div class="empty">Could not load requests. Check the Ask DireDawa database migration.</div>';return}
+ requests=data||[];renderAskList();
+}
+function renderAskList(){
+ const q=($("askSearch").value||"").toLowerCase(),cat=$("askCategory").value;
+ const list=requests.filter(r=>(!cat||r.category===cat)&&(!q||`${r.title} ${r.description}`.toLowerCase().includes(q)));
+ $("askRequests").innerHTML=list.map(askCard).join("")||'<div class="empty">No matching requests. Be the first to post!</div>';
+}
+$("askRequestForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!dgSession){openAuth();return}
+ const payload={user_id:dgSession.user.id,title:$("askTitle").value.trim(),category:$("askPostCategory").value,description:$("askDescription").value.trim(),budget:$("askBudget").value?Number($("askBudget").value):null,location:$("askLocation").value.trim()||"Dire Dawa"};
+ const {error}=await dgSupabase.from("ask_posts").insert(payload);
+ if(error){toast("Request could not be published: "+error.message);return}
+ e.target.reset();$("askLocation").value="Dire Dawa";toast("Your request has been published.");loadAskRequests();
+});
+async function sendAskReply(postId){
+ if(!dgSession){openAuth();return}
+ const field=$("reply-"+postId),body=field.value.trim();if(!body)return;
+ const {error}=await dgSupabase.from("ask_replies").insert({post_id:postId,user_id:dgSession.user.id,body});
+ if(error){toast("Reply failed: "+error.message);return}
+ field.value="";toast("Reply submitted.");
+}
+$("askSearch").addEventListener("input",renderAskList);
+$("askCategory").addEventListener("change",renderAskList);
+
+/* Authentication and profiles */
+const dgConfigured=!!(window.supabase&&DIREGE_BEYA_SUPABASE_URL&&DIREGE_BEYA_SUPABASE_ANON_KEY);
+if(dgConfigured)dgSupabase=window.supabase.createClient(DIREGE_BEYA_SUPABASE_URL,DIREGE_BEYA_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+async function dgGoogleLogin(){
+ if(!dgSupabase){toast("Supabase is unavailable.");return}
+ const {error}=await dgSupabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
+ if(error)toast("Google sign-in failed: "+error.message);
+}
+$("loginBtn").addEventListener("click",openAuth);
+$("googleSignInBtn").addEventListener("click",dgGoogleLogin);
+
+function normalizeTelegram(value){
+ return String(value||"").trim().replace(/^@/,"").replace(/\s/g,"").replace(/[^a-zA-Z0-9_]/g,"").slice(0,32);
+}
+function telegramHTML(value){
+ const username=normalizeTelegram(value);
+ return username?`<a class="telegram-link" target="_blank" rel="noopener noreferrer" href="https://t.me/${encodeURIComponent(username)}">@${escapeHtml(username)}</a>`:'<span class="muted">Telegram not provided</span>';
+}
 async function dgLoadIdentity(){
  if(!dgSupabase)return;
- const {data:{session},error}=await dgSupabase.auth.getSession(); if(error){console.error(error);return;}
- dgSession=session; if(!session){return;}
- const {data:profile,error:profileErr}=await dgSupabase.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
- if(profileErr){console.error(profileErr);dgToast('Could not load your profile.');return;}
+ const {data:{session}}=await dgSupabase.auth.getSession();
+ dgSession=session;
+ if(!session){dgProfile=null;dgAdmin=false;updateAccountUI();return}
+ const {data:profile,error}=await dgSupabase.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+ if(error){console.error(error);toast("Could not load profile.");return}
  dgProfile=profile;
- const {data:admin}=await dgSupabase.from('admin_users').select('user_id,is_active').eq('user_id',session.user.id).eq('is_active',true).maybeSingle();
- dgAdmin=!!admin;
- if(!profile || !profile.phone_e164){
-   document.getElementById('setupName').value=profile?.full_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || '';
-   document.getElementById('profileSetupModal').classList.add('open');
+ const {data:admin,error:adminError}=await dgSupabase.from("admin_users").select("user_id,is_active").eq("user_id",session.user.id).eq("is_active",true).maybeSingle();
+ dgAdmin=!adminError&&!!admin;
+ $("adminNav").classList.toggle("hidden",!dgAdmin);
+ if(!profile||!profile.phone_e164){
+  $("setupName").value=profile?.full_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||"";
+  $("profileSetupModal").classList.add("open");
  }
- dgUpdateAccountUI();
+ updateAccountUI();
 }
-function dgUpdateAccountUI(){
- const panel=document.querySelector('#profilePage .panel'); if(!panel)return;
- if(dgSession && dgProfile){panel.innerHTML=`<h3 style="margin-top:0">Welcome, ${escapeHtml(dgProfile.full_name)}</h3><p class="muted">${escapeHtml(dgSession.user.email||'')} · ${escapeHtml(dgProfile.phone_e164||'')}</p><p class="muted">Account status: ${escapeHtml(dgProfile.account_status||'active')}</p><button class="soft-btn" id="dgSignOut">Sign out</button>`;document.getElementById('dgSignOut')?.addEventListener('click',async()=>{await dgSupabase.auth.signOut();location.reload();});}
+function updateAccountUI(){
+ $("loginBtn").classList.toggle("hidden",!!dgSession);
+ $("accountBtn").classList.toggle("hidden",!dgSession);
+ $("adminNav").classList.toggle("hidden",!dgAdmin);
+ if(!dgSession){
+  $("profileName").textContent="Welcome to DireGebeya";
+  $("profileEmail").textContent="Sign in to manage your account.";
+  $("profileAvatar").textContent="D";
+  $("profileTelegram").innerHTML="";
+  $("profileEditBtn").textContent="Continue with Google";
+  $("profileEditBtn").onclick=openAuth;
+  return;
+ }
+ const name=dgProfile?.full_name||dgSession.user.user_metadata?.name||"Member";
+ $("profileName").textContent=name;
+ $("profileEmail").textContent=dgSession.user.email||"";
+ $("profileAvatar").textContent=name.charAt(0).toUpperCase();
+ $("profileTelegram").innerHTML=telegramHTML(dgProfile?.telegram_username);
+ $("publicName").value=name;
+ $("telegramUsername").value=dgProfile?.telegram_username||"";
+ $("profileEditBtn").textContent="Edit profile details below";
+ $("profileEditBtn").onclick=()=>$("publicProfileForm").scrollIntoView({behavior:"smooth"});
 }
-document.getElementById('profileSetupForm')?.addEventListener('submit',async e=>{
- e.preventDefault(); if(!dgSession||!dgSupabase){dgToast('Please sign in with Google first.');return;}
- const full_name=document.getElementById('setupName').value.trim(), rawPhone=document.getElementById('setupPhone').value.trim(), role=document.getElementById('setupRole').value;
- let phone_e164=rawPhone.replace(/[\s()-]/g,''); if(/^0[97]\d{8}$/.test(phone_e164)) phone_e164='+251'+phone_e164.slice(1);
- if(full_name.length<2||!/^\+[1-9]\d{7,14}$/.test(phone_e164)){dgToast('Enter a valid international phone number, for example +2519XXXXXXXX.');return;}
- const {error}=await dgSupabase.rpc('complete_my_profile',{p_full_name:full_name,p_phone_e164:phone_e164,p_role:role});
- if(error){dgToast('Profile could not be saved: '+error.message);return;}
- dgProfile={...(dgProfile||{}),id:dgSession.user.id,full_name,phone_e164};document.getElementById('profileSetupModal').classList.remove('open');dgUpdateAccountUI();dgToast('Your DireGebeya profile is ready.');
+$("profileSetupForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!dgSession)return;
+ const full_name=$("setupName").value.trim(),raw=$("setupPhone").value.trim();
+ let phone=raw.replace(/[\s()-]/g,"");if(/^0[97]\d{8}$/.test(phone))phone="+251"+phone.slice(1);
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){toast("Enter a valid phone number, e.g. +2519XXXXXXXX.");return}
+ const role=$("setupRole").value,telegram_username=normalizeTelegram($("setupTelegram").value)||null;
+ const {error}=await dgSupabase.rpc("complete_my_profile",{p_full_name:full_name,p_phone_e164:phone,p_role:role});
+ if(error){toast("Profile save failed: "+error.message);return}
+ const {error:telegramError}=await dgSupabase.from("profiles").update({telegram_username}).eq("id",dgSession.user.id);
+ if(telegramError){toast("Profile saved, but Telegram username could not be saved: "+telegramError.message);return}
+ dgProfile={...(dgProfile||{}),full_name,phone_e164:phone,telegram_username};
+ closeModal("profileSetupModal");updateAccountUI();toast("Profile completed.");
 });
-// Collect coarse, non-sensitive UX events only. No search text, phone, email, passwords or message contents.
-let dgLastEventAt=0;
-async function dgTrack(event_type, metadata={}){
- if(!dgSupabase)return; const now=Date.now(); if(now-dgLastEventAt<1200 && event_type==='page_view')return; dgLastEventAt=now;
- const safe={page:String(metadata.page||'').slice(0,40),source:String(metadata.source||'web').slice(0,20)};
- try{await dgSupabase.from('platform_activity_events').insert({user_id:dgSession?.user?.id||null,event_type,metadata:safe});}catch(err){console.debug('Activity telemetry unavailable',err.message);}
+$("publicProfileForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!dgSession){openAuth();return}
+ const full_name=$("publicName").value.trim(),telegram_username=normalizeTelegram($("telegramUsername").value)||null;
+ const {error}=await dgSupabase.from("profiles").update({full_name,telegram_username}).eq("id",dgSession.user.id);
+ if(error){toast("Could not update profile: "+error.message);return}
+ dgProfile={...dgProfile,full_name,telegram_username};updateAccountUI();toast("Profile updated.");
+});
+$("signOutBtn").addEventListener("click",async()=>{
+ if(!dgSupabase)return;await dgSupabase.auth.signOut();location.reload();
+});
+
+/* Product and shop registration */
+$("photoInput").addEventListener("change",e=>{
+ const n=e.target.files.length;
+ if(n>10){e.target.value="";$("photoHint").textContent="Maximum 10 photos.";return}
+ $("photoHint").textContent=n+" photo(s) selected.";
+});
+$("productForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!dgSession){openAuth();return}
+ toast("Product form is ready. Product publishing requires your products table insert and image-storage policies to be configured.");
+});
+
+/* Shop wizard: interface flow; final persistence depends on your shops table schema. */
+function openShopWizard(){
+ if(!dgSession){openAuth();return}
+ shopWizardStep=1;renderShopWizard();$("shopWizardModal").classList.add("open");
 }
-const dgOriginalNavigate=window.navigate;
-if(typeof dgOriginalNavigate==='function') window.navigate=function(page){dgOriginalNavigate(page);dgTrack('page_view',{page});};
-const dgOriginalShowProduct=window.showProduct;
-if(typeof dgOriginalShowProduct==='function') window.showProduct=function(id){dgTrack('product_opened',{source:'web'});return dgOriginalShowProduct(id);};
-document.getElementById('globalSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')dgTrack('search_used',{source:'header'});});
-document.getElementById('exploreSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')dgTrack('search_used',{source:'explore'});});
-['categoryFilter','conditionFilter','sortFilter'].forEach(id=>document.getElementById(id)?.addEventListener('change',()=>dgTrack('filter_used',{source:id})));
-async function dgLoadMarketplace(){
+function renderShopWizard(){
+ ["shopStep1","shopStep2","shopStep3"].forEach((id,i)=>$(id).classList.toggle("active",i<shopWizardStep));
+ $("shopStepLabel").textContent=`Step ${shopWizardStep} of 3 · ${["Shop identity","Location and contact","Review details"][shopWizardStep-1]}`;
+ const content=$("shopWizardContent");
+ if(shopWizardStep===1)content.innerHTML=`<div class="field"><label>Shop name *</label><input id="wizName" required placeholder="e.g. Dire Tech Store"></div><div class="field"><label>Shop category *</label><input id="wizCategory" required placeholder="e.g. Electronics"></div><div class="field"><label>Short description</label><textarea id="wizDescription" placeholder="Tell customers what makes your shop useful."></textarea></div>`;
+ if(shopWizardStep===2)content.innerHTML=`<div class="field"><label>City *</label><input id="wizCity" value="Dire Dawa" required></div><div class="field"><label>Neighborhood *</label><input id="wizArea" placeholder="e.g. Kezira, Sabian" required></div><div class="field"><label>Shop phone *</label><input id="wizPhone" placeholder="+251..." required></div>`;
+ if(shopWizardStep===3)content.innerHTML=`<div class="notice">Review your details before continuing. Shop publication will depend on administrator review and the configured shops database.</div><p><strong>Shop:</strong> ${escapeHtml($("wizName")?.value||"")}</p><p><strong>Category:</strong> ${escapeHtml($("wizCategory")?.value||"")}</p><p><strong>City:</strong> ${escapeHtml($("wizCity")?.value||"")}</p><p><strong>Neighborhood:</strong> ${escapeHtml($("wizArea")?.value||"")}</p>`;
+ $("shopPrev").style.visibility=shopWizardStep===1?"hidden":"visible";
+ $("shopNext").textContent=shopWizardStep===3?"Submit request":"Continue";
+}
+$("shopNext").addEventListener("click",()=>{
+ if(shopWizardStep===1&&(!$("wizName").value.trim()||!$("wizCategory").value.trim())){toast("Complete shop name and category.");return}
+ if(shopWizardStep===2&&(!$("wizArea").value.trim()||!$("wizPhone").value.trim())){toast("Complete your location and phone.");return}
+ if(shopWizardStep<3){shopWizardStep++;renderShopWizard();return}
+ toast("Shop request prepared. Connect your shops table to complete publication.");closeModal("shopWizardModal");
+});
+$("shopPrev").addEventListener("click",()=>{if(shopWizardStep>1){shopWizardStep--;renderShopWizard()}});
+
+$("businessRegisterForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!dgSession){openAuth();return}
+ toast("Business registration form completed. Connect your business directory table to publish it.");closeModal("businessRegisterModal");
+});
+
+/* Admin */
+function renderFeatureControls(){
+ $("featureControls").innerHTML=featureNames.map((name,i)=>`<label class="admin-control"><span><strong>${escapeHtml(name)}</strong><small>Feature availability</small></span><input type="checkbox" class="toggle" ${featureState[name]?"checked":""} onchange="featureState['${name}']=this.checked;toast('Local preview updated')"></label>`).join("");
+}
+async function loadAdminStats(){
+ if(!dgAdmin||!dgSupabase)return;
+ const targets=[["profiles","adminUsers"],["products","adminProducts"],["shops","adminShops"]];
+ for(const [table,id] of targets){
+  const {count,error}=await dgSupabase.from(table).select("*",{count:"exact",head:true});
+  if(!error)$(id).textContent=String(count??0);
+ }
+}
+$("dgRunAi").addEventListener("click",async()=>{
+ if(!dgAdmin||!dgSession){$("dgAiStatus").textContent="Administrator access required.";return}
+ $("dgAiStatus").textContent="Analyzing aggregated platform activity...";
+ const {data,error}=await dgSupabase.functions.invoke("ai-platform-monitor",{body:{task:"analyze_recent_activity"}});
+ if(error){$("dgAiStatus").textContent="AI analysis failed: "+error.message;return}
+ $("dgAiStatus").textContent=data?.message||"Analysis completed.";
+ loadAiRecommendations();
+});
+async function loadAiRecommendations(){
+ if(!dgAdmin)return;
+ const {data,error}=await dgSupabase.from("ai_recommendations").select("id,title,summary,priority,status,created_at").order("created_at",{ascending:false}).limit(10);
+ if(error){$("dgAiRecommendations").textContent="Could not load recommendations.";return}
+ $("dgAiRecommendations").innerHTML=(data||[]).map(x=>`<div class="request"><strong>${escapeHtml(x.title)}</strong><p>${escapeHtml(x.summary)}</p><small class="muted">${escapeHtml(x.priority)} · ${escapeHtml(x.status)}</small></div>`).join("")||'<p class="muted">No recommendations yet.</p>';
+}
+
+/* Marketplace loading */
+async function loadMarketplace(){
  if(!dgSupabase)return;
  try{
-  const [{data:rows,error},{data:cats}] = await Promise.all([
-   dgSupabase.from('products').select('id,title,price_etb,pricing_type,condition,availability,neighborhood,description,view_count,seller_id,shop_id,category_id,city_id,product_images(storage_path,display_order),categories(name),locations(city_name)').eq('listing_status','active').is('deleted_at',null).order('published_at',{ascending:false}).limit(60),
-   dgSupabase.from('categories').select('id,name,icon').eq('is_active',true).order('sort_order')
-  ]);
+  const {data,error}=await dgSupabase.from("products")
+   .select("id,title,price_etb,condition,availability,neighborhood,description,view_count,seller_id,product_images(storage_path,display_order),categories(name),locations(city_name)")
+   .eq("listing_status","active").order("published_at",{ascending:false}).limit(60);
   if(error)throw error;
-  if(Array.isArray(rows)){
-   products=rows.map(p=>({id:p.id,title:p.title,price:Number(p.price_etb),category:p.categories?.name||'Other',condition:p.condition.replace('_',' '),city:p.locations?.city_name||'Dire Dawa',area:p.neighborhood,seller:'Seller',emoji:'📦',views:Number(p.view_count||0),sponsored:false,description:p.description,imagePath:(p.product_images||[]).sort((a,b)=>a.display_order-b.display_order)[0]?.storage_path,availability:p.availability}));
-   renderHome();renderExplore();
-  }
-  await dgTrack('marketplace_loaded',{source:'web'});
- }catch(err){console.error('Marketplace load failed',err);dgToast('Live listings could not load. Check database policies and schema.');}
+  products=(data||[]).map(p=>({
+   id:p.id,title:p.title,price:Number(p.price_etb||0),
+   category:p.categories?.name||"Other Products",
+   condition:String(p.condition||"").replace(/_/g," "),
+   city:p.locations?.city_name||"Dire Dawa",area:p.neighborhood||"",
+   seller:"Seller",emoji:"📦",views:Number(p.view_count||0),
+   sponsored:false,description:p.description||"",availability:p.availability,
+   imageUrl:null
+  }));
+  renderHome();renderExplore();
+ }catch(error){console.error("Product loading:",error);toast("Live products could not load. Check your products schema and RLS policies.");}
 }
-dgSupabase?.auth.onAuthStateChange((_event,session)=>{dgSession=session;setTimeout(()=>dgLoadIdentity(),0);});
-if(dgSupabase){dgLoadIdentity().then(async()=>{await dgLoadMarketplace();dgTrack('page_view',{page:'home'});});}
 
-
-async function dgRefreshAiRecommendations(){
- if(!dgSupabase||!dgAdmin)return;
- const {data,error}=await dgSupabase.from('ai_recommendations').select('id,title,summary,priority,status,created_at').order('created_at',{ascending:false}).limit(10);
- const host=document.getElementById('dgAiRecommendations'); if(!host)return;
- if(error){host.innerHTML='<p class="hint">Could not load AI recommendations. Check admin RLS.</p>';return;}
- host.innerHTML=(data||[]).map(x=>`<div class="request"><div class="request-top"><strong>${escapeHtml(x.title)}</strong><span class="badge">${escapeHtml(x.priority)}</span></div><p>${escapeHtml(x.summary)}</p><small class="muted">${escapeHtml(x.status)} · ${new Date(x.created_at).toLocaleString()}</small></div>`).join('')||'<p class="muted">No AI recommendations yet.</p>';
-}
-document.getElementById('dgRunAi')?.addEventListener('click',async()=>{
- const status=document.getElementById('dgAiStatus');
- if(!dgSupabase||!dgSession){status.textContent='Sign in with the authorized admin Google account first.';return;}
- if(!dgAdmin){status.textContent='Your account is not authorized as an active administrator.';return;}
- status.textContent='Analyzing recent aggregated activity…';
- const {data,error}=await dgSupabase.functions.invoke('ai-platform-monitor',{body:{task:'analyze_recent_activity'}});
- if(error){status.textContent='AI analysis failed: '+error.message;return;}
- status.textContent=data?.message||'Analysis completed.'; await dgRefreshAiRecommendations();
+/* Search and filtering */
+$("globalSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){navigate("explore");$("exploreSearch").value=e.target.value;renderExplore()}
 });
-const dgAdminObserver=new MutationObserver(()=>{if(dgAdmin&&document.getElementById('adminPage')&&!document.getElementById('adminPage').classList.contains('hidden'))dgRefreshAiRecommendations();});
-dgAdminObserver.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+["exploreSearch","categoryFilter","conditionFilter","sortFilter"].forEach(id=>$(id).addEventListener("input",renderExplore));
+["shopSearch","shopCity"].forEach(id=>$(id).addEventListener("input",renderShops));
+["businessSearch","businessCategory"].forEach(id=>$(id).addEventListener("input",renderBusinesses));
+
+/* Modal closing */
+["authModal","businessRegisterModal","shopWizardModal","detailModal"].forEach(id=>{
+ $(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id)});
+});
+
+/* Initialize */
+renderCategories();
+renderHome();
+renderExplore();
+renderShops();
+renderBusinesses();
+renderFeatureControls();
+
+if(dgSupabase){
+ dgSupabase.auth.onAuthStateChange((_event,session)=>{
+  dgSession=session;
+  setTimeout(async()=>{await dgLoadIdentity();},0);
+ });
+ dgLoadIdentity().then(()=>loadMarketplace());
+}
 </script>
 </body>
 </html>
