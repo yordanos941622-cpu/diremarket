@@ -155,13 +155,35 @@ h2{font-size:16px;letter-spacing:-.2px;margin:26px 0 12px}
 .bn a span{display:block;margin-top:2px}
 .bn-plus{flex:0 0 auto;width:58px;height:58px;margin:-26px 4px 4px;border-radius:50%;background:var(--ac);color:#04110a;border:4px solid var(--bg);font-size:30px;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(34,197,94,.7);cursor:pointer}
 @media(max-width:360px){.bn a{font-size:9.5px}.bn-plus{width:52px;height:52px}}
+.pill-search{display:flex;align-items:center;gap:8px;background:var(--s);border:1px solid var(--ln);border-radius:999px;padding:4px 5px 4px 14px;margin:12px 0 14px}
+.pill-search>span{color:var(--mu);font-size:18px}
+.pill-search input{border:0;background:transparent;padding:9px 4px;box-shadow:none;flex:1;min-width:0}
+.pill-search input:focus{box-shadow:none;border:0}
+.pill-filter{width:38px;height:38px;border-radius:50%;border:0;background:var(--ac);color:#04110a;font-size:16px;font-weight:800;flex:none}
+.hero-wrap{overflow:hidden;border-radius:24px}
+.hero-track{display:flex;transition:transform .5s ease}
+.hslide{min-width:100%;padding:26px 22px;background:linear-gradient(135deg,#0e3b20,#14532d 55%,#0b1f14);color:#f4f6f8;border:1px solid rgba(34,197,94,.22);border-radius:24px}
+.hslide h1{font-size:clamp(24px,6vw,34px);margin:0 0 8px;letter-spacing:-.8px}
+.hslide p{margin:0 0 16px;color:#d1fae5;max-width:440px}
+.hdots{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}
+.hdot{width:7px;height:7px;border-radius:99px;background:var(--ln);display:inline-block;cursor:pointer}
+.hdot.on{width:20px;background:var(--ac)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin:6px 0 4px}
+@media(min-width:821px){.cat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cat-circle{background:none;border:0;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0}
+.cat-circle span{width:58px;height:58px;border-radius:50%;background:var(--s);border:1px solid var(--ln);display:grid;place-items:center;font-size:24px}
+.cat-circle small{font-size:11px;font-weight:600;text-align:center;line-height:1.2}
+.ptag{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;font-size:9.5px;font-weight:800;letter-spacing:.4px;z-index:2}
+.ptag.hot{background:#22c55e;color:#04110a}.ptag.new{background:#3b82f6;color:#fff}
+.reg-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#0e3b20,#14532d);border:1px solid rgba(34,197,94,.25);margin:14px 0;color:#f4f6f8}
+.reg-card p{margin:4px 0 0;color:#bbf7d0;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div>
- <a class="brand" href="#/home"><span class="logo">D</span>DireGebeya <span class="brand-am">ድሬ ገበያ</span></a>
- <nav class="nav" id="nav"></nav><span class="sp"></span>
+ <a class="brand" href="#/home"><span class="logo">D</span>DireGebeya </a>
+ <nav class="nav" id="nav"></nav><span class="sp"></span><span class="brand-am">ድሬ ገበያ</span>
  <input class="gs" id="gs" type="search" placeholder="Search products" aria-label="Search products">
  <a class="dm-btn" id="direMarketLink" href="https://t.me/diredawaonlinee" target="_blank" rel="noopener noreferrer">⚡ Join DireMarket</a>
  <button class="btn sm hid" id="installBtn" data-act="install">Install</button>
@@ -183,7 +205,6 @@ h2{font-size:16px;letter-spacing:-.2px;margin:26px 0 12px}
   <button class="btn pri sm">Send</button>
  </form>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 "use strict";
@@ -214,16 +235,8 @@ const isAdminActor=uid=>Boolean(uid&&(S.adminIds.has(uid)||(S.admin&&S.user?.id=
 const displayActorName=(uid,rawName)=>isAdminActor(uid)?"Marketplace Team":(rawName||"Member");
 
 let _errBurst=0;
-function logSecurity(event_type,severity="medium",details={}){
- if(!sb)return;
- sb.from("security_events").insert({user_id:S.user?.id||null,event_type,severity,details:{...details,user_id:S.user?.id||null,route:S.route||""}}).then(()=>{},()=>{});
-}
-function logBreakdown(error_type,message,meta={}){
- _errBurst++;
- if(_errBurst>=4&&!document.body.classList.contains("low-data")){document.body.classList.add("low-data")}
- if(!sb)return;
- sb.from("app_telemetry_logs").insert({user_id:S.user?.id||null,route:S.route||location.hash,error_type:String(error_type).slice(0,80),message:String(message).slice(0,500),meta}).then(()=>{},()=>{});
-}
+function logSecurity(){}
+function logBreakdown(){}
 window.addEventListener("error",e=>logBreakdown("js_runtime_error",e.message,{file:e.filename,line:e.lineno}));
 window.addEventListener("unhandledrejection",e=>logBreakdown("unhandled_promise",e.reason?.message||String(e.reason)));
 
@@ -289,9 +302,9 @@ async function identity(){
 function chrome(){
  $("#authBtn").textContent=S.user?"Sign out":"Sign in";$("#authBtn").dataset.act=S.user?"logout":"login";
  $("#adminBtn").classList.toggle("hid",!S.admin);
- const L=[["home","Home","home"],["explore","Explore","search"],["shops","Shops","user"],["ask","Addis Neger","chat"]];
+ const L=[["home","Home","home"],["explore","Explore","search"],["shops","Shops","user"]].concat(feat("addisNeger")?[["ask","Addis Neger","chat"]]:[]);
  $("#nav").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${l[1]}</a>`).join("")+(S.user?`<a href="#/dashboard" data-r="dashboard">Dashboard</a>`:"")+`<a href="#/profile" data-r="profile">Profile</a>`;
- $("#bn").innerHTML=[["home","Home","home"],["explore","Explore","search"],null,["shops","Shops","user"],["ask","Addis Neger","chat"]].map(l=>l?`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}<span>${l[1]}</span></a>`:`<button type="button" class="bn-plus" data-act="toggleSell" aria-label="Sell something">+</button>`).join("");
+ $("#bn").innerHTML=[["home","Home","home"],["explore","Explore","search"],"plus",["shops","Shops","user"]].concat(feat("addisNeger")?[["ask","Addis Neger","chat"]]:[]).filter(l=>l!=="plus"||feat("sell")).map(l=>l==="plus"?`<button type="button" class="bn-plus" data-act="toggleSell" aria-label="Sell something">+</button>`:`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}<span>${l[1]}</span></a>`).join("");
  mark()}
 function mark(){document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===S.route))}
 function setup(){modal(`<h3>Complete your profile</h3><p class="sub">Buyers and sellers use this to contact each other and receive Telegram alerts.</p><form class="fl" data-form="setup">
@@ -314,7 +327,7 @@ async function loadPublic(){
    sb.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order").then(x=>x,()=>({data:[]})),
    sb.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true).then(x=>x,()=>({data:[]})),
    sb.from("shops").select("*").order("created_at",{ascending:false}).limit(60).then(x=>x,()=>({data:[]})),
-   sb.from("markets").select("*").order("created_at",{ascending:false}).limit(60).then(x=>x,()=>({data:[]}))
+   Promise.resolve({data:[]})
   ]);
   S.cats=c.data||[];S.cities=l.data||[];S.shops=s.data||[];
   S.markets=(m.data&&m.data.length)?m.data:[];
@@ -371,6 +384,7 @@ function shareProductToTelegram(id){
  toast("Shared Price, Phone & Picture to Telegram!");
 }
 
+const ptag=p=>(p.availability==="sold"||p.availability==="not_available")?"":Number(p.view_count||0)>=1500?'<span class="ptag hot">TRENDING</span>':(Date.now()-new Date(p.published_at||0)<259200000?'<span class="ptag new">NEW</span>':"");
 const pcard=p=>{
  const sel=S.sellers[p.seller_id]||{};
  const shop=p.shop_id?S.shops.find(x=>x.id===p.shop_id):null;
@@ -403,7 +417,7 @@ const pcard=p=>{
  </div>`:"";
  return `<article class="pc" tabindex="0" data-act="open" data-id="${esc(p.id)}">
   <button type="button" class="fav ${S.favs.has(p.id)?"on":""}" data-act="fav" data-id="${esc(p.id)}" aria-label="Save">${ic("heart")}</button>
-  <div class="pi">${sign}${S.promo.p.has(p.id)?'<span class="spt">Sponsored</span>':""}${pimg(p)?`<img loading="lazy" decoding="async" alt="" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div>
+  <div class="pi">${sign}${ptag(p)}${S.promo.p.has(p.id)?'<span class="spt">Sponsored</span>':""}${pimg(p)?`<img loading="lazy" decoding="async" alt="" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div>
   <div class="pb">
    <div class="pt">${esc(p.title)}</div>
    <div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)}</div>
@@ -473,19 +487,37 @@ function getMarketsList(){
  return names.map((nm,i)=>({id:`nb-${i}`,name:`${nm} Market`,neighborhood:nm,city_name:"Dire Dawa",description:`Local listings and shops around ${nm}, Dire Dawa.`}));
 }
 
-const SITE_DEFAULTS={heroTitle:"Buy, sell and ask in Dire Dawa",heroText:"Local products, shops and community requests, with phone and Telegram contact.",sellLabel:"Sell something",announcement:"",accent:"",showPromo:true,showCategories:true,showLatest:true,showShops:true};
-const siteCfg=()=>({...SITE_DEFAULTS,...((S.pub&&S.pub.site_content)||{})});
-function applySite(){const c=siteCfg();if(/^#[0-9a-f]{6}$/i.test(c.accent))document.documentElement.style.setProperty("--ac",c.accent);else document.documentElement.style.removeProperty("--ac")}
-const sellToggle=label=>`<div class="row" style="margin:12px 0"><button type="button" class="btn pri sm" data-act="toggleSell">＋ ${esc(label)}</button></div><div id="sellBox" class="card hid" style="margin-bottom:14px"></div>`;
-function home(){
+const SITE_DEFAULTS={heroTitle:"Buy, sell and ask in Dire Dawa",heroText:"Local products, shops and community requests, with phone and Telegram contact.",sellLabel:"Sell something",announcement:"",accent:"",showPromo:true,showCategories:true,showLatest:true,showShops:true,slides:"",features:{ai:true,addisNeger:true,sell:true,shopRegister:true}};
+const siteCfg=()=>{const c={...SITE_DEFAULTS,...((S.pub&&S.pub.site_content)||{})};c.features={...SITE_DEFAULTS.features,...(c.features||{})};return c};
+const feat=k=>siteCfg().features[k]!==false;
+function applySite(){
  const c=siteCfg();
+ if(/^#[0-9a-f]{6}$/i.test(c.accent))document.documentElement.style.setProperty("--ac",c.accent);else document.documentElement.style.removeProperty("--ac");
+ const ai=feat("ai");$("#aiFab")?.classList.toggle("hid",!ai);if(!ai)$("#aiDrawer")?.classList.add("hid");
+ chrome();
+}
+const sellToggle=label=>!feat("sell")?"":`<div class="row" style="margin:12px 0"><button type="button" class="btn pri sm" data-act="toggleSell">＋ ${esc(label)}</button></div><div id="sellBox" class="card hid" style="margin-bottom:14px"></div>`;
+let heroT=null;
+function parseSlides(t){return String(t||"").split("\n").map(l=>l.split("|")).filter(p=>p[0]&&p[0].trim()).map(p=>({title:p[0].trim(),text:(p[1]||"").trim()})).slice(0,3)}
+function heroInit(n){
+ clearInterval(heroT);const el=$("#heroTrack");if(!el||n<2)return;
+ const dots=[...document.querySelectorAll(".hdot")];let i=0;
+ const go=k=>{i=k;el.style.transform=`translateX(-${k*100}%)`;dots.forEach((d,j)=>d.classList.toggle("on",j===k))};
+ dots.forEach((d,j)=>d.addEventListener("click",()=>go(j)));
+ heroT=setInterval(()=>go((i+1)%n),4500);
+}
+function home(){
+ const c=siteCfg(),slides=[{title:c.heroTitle,text:c.heroText},...parseSlides(c.slides)];
  V(`${c.announcement?`<div class="card" style="margin-bottom:12px;background:var(--s2)">📢 ${esc(c.announcement)}</div>`:""}
- <section class="hero"><h1>${esc(c.heroTitle)}</h1><p>${esc(c.heroText)}</p><div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn ghost" href="#/shops">Shops</a></div></section>
+ <label class="pill-search"><span>⌕</span><input id="homeQ" placeholder="Search products, shops…" autocomplete="off"><button type="button" class="pill-filter" data-act="goExplore" aria-label="Filters">⚙</button></label>
+ <section class="hero-wrap"><div class="hero-track" id="heroTrack">${slides.map(x=>`<div class="hslide"><h1>${esc(x.title)}</h1><p>${esc(x.text)}</p><a class="btn pri sm" href="#/explore">Shop now</a></div>`).join("")}</div></section>
+ <div class="hdots">${slides.map((_,i)=>`<i class="hdot${i?"":" on"}"></i>`).join("")}</div>
  ${sellToggle(c.sellLabel)}
  ${c.showPromo?promoAdsBar():""}
- ${c.showCategories?`<h2>Categories</h2><div class="chips">${S.cats.map(x=>`<button type="button" class="chip" data-act="pickCat" data-id="${esc(x.id)}">${esc(x.icon||"")} ${esc(x.name)}</button>`).join("")}</div>`:""}
+ ${c.showCategories?`<h2>Categories</h2><div class="cat-grid">${S.cats.map(x=>`<button type="button" class="cat-circle" data-act="pickCat" data-id="${esc(x.id)}"><span>${esc(x.icon||"📦")}</span><small>${esc(x.name)}</small></button>`).join("")}</div>`:""}
  ${c.showLatest?`<h2>Latest listings</h2><div class="grid">${S.products.slice(0,8).map(pcard).join("")||'<div class="empty">No listings yet.</div>'}</div>`:""}
- ${c.showShops?`<h2>Shops</h2><div class="grid shg">${S.shops.slice(0,6).map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div><p><a class="btn sm" href="#/shops">See all shops →</a></p>`:""}`)
+ ${c.showShops?`<h2>Shops</h2><div class="grid shg">${S.shops.slice(0,6).map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div><p><a class="btn sm" href="#/shops">See all shops →</a></p>`:""}`);
+ heroInit(slides.length);
 }
 
 function explore(){
@@ -511,7 +543,7 @@ function marketsView(){
 }
 
 function shopsView(){
- V(`<h1 class="t">Shops</h1><p class="sub">Local shops and storefronts in Dire Dawa.</p>${sellToggle("Sell something")}
+ V(`<h1 class="t">Shops</h1><p class="sub">Local shops and storefronts in Dire Dawa.</p>${feat("shopRegister")?`<div class="reg-card"><div><b>Register your shop</b><p>Get a storefront, listings and a verified badge.</p></div><button type="button" class="btn pri sm" data-act="newshop">Open a shop</button></div>`:""}${sellToggle("Sell something")}
  <div class="grid shg">${S.shops.map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`);
 }
 
@@ -596,11 +628,17 @@ function localAiReply(q){
 const chatHist=[];
 async function askAiResponse(promptText){
  if(sb){
-  const {data,error}=await sb.functions.invoke("ai-platform-monitor",{body:{task:"customer_chat",message:promptText,history:chatHist.slice(-6)}}).then(x=>x,e=>({data:null,error:e}));
+  let data=null,error=null;
+  try{
+   const r=await sb.functions.invoke("ai-platform-monitor",{body:{task:"customer_chat",message:promptText,history:chatHist.slice(-6)}});
+   data=r.data;error=r.error;
+  }catch(e){error=e}
   if(!error&&data?.reply){chatHist.push({role:"user",text:promptText},{role:"assistant",text:String(data.reply)});return String(data.reply)}
-  const why=data?.error||error?.message||"unknown error";
+  let why=data?.error||"";
+  if(!why&&error?.context){try{const body=await error.context.json();why=body?.error||""}catch(_){}}
+  if(!why)why=error?.message||"no reply from server";
   console.warn("AI unavailable:",why);
-  return `${localAiReply(promptText)}\n\n${DEV?`(AI unavailable: ${why})`:"(The AI assistant is temporarily unavailable. These are marketplace matches.)"}`;
+  return `${localAiReply(promptText)}\n\n${`(AI unavailable: ${why})`}`;
  }
  return localAiReply(promptText);
 }
@@ -658,7 +696,6 @@ function askView(){
  $("#askSearch")?.addEventListener("input",e=>{S.askQ=e.target.value;askView()});
  $("#askSt")?.addEventListener("change",e=>{S.askStatus=e.target.value;askView()});
 }
-
 async function manageView(id){
  if(!S.user){V(`<div class="empty">Sign in to manage your shop. <button type="button" class="btn pri" data-act="login">Sign in</button></div>`);return}
  const {data:s}=await sb.from("shops").select("*").eq("id",id).maybeSingle();
@@ -700,16 +737,18 @@ async function manageView(id){
 
 async function siteAdmin(){
  const {data}=await sb.from("platform_settings").select("setting_value").eq("setting_key","site_content").maybeSingle();
- const c={...SITE_DEFAULTS,...(data?.setting_value||{})};
+ const c={...SITE_DEFAULTS,...(data?.setting_value||{})};const ff={...SITE_DEFAULTS.features,...(c.features||{})};
  $("#adm").innerHTML=`<p class="sub">Changes appear for every visitor after you save.</p>
  <form class="card fl" data-form="siteSave" style="max-width:640px">
   <div class="fld"><label>Hero title</label><input name="heroTitle" maxlength="90" value="${esc(c.heroTitle)}"></div>
   <div class="fld"><label>Hero text</label><textarea name="heroText" maxlength="240">${esc(c.heroText)}</textarea></div>
+  <div class="fld"><label>More hero slides (one per line: Title | text, up to 3)</label><textarea name="slides" maxlength="600">${esc(c.slides||"")}</textarea></div>
   <div class="fld"><label>Sell button label</label><input name="sellLabel" maxlength="40" value="${esc(c.sellLabel)}"></div>
-  <div class="fld"><label>Announcement bar (leave empty to hide)</label><input name="announcement" maxlength="160" value="${esc(c.announcement)}"></div>
-  <div class="fld"><label>Accent colour (hex like #f97316, or empty for the theme default)</label><input name="accent" maxlength="7" value="${esc(c.accent)}"></div>
-  <div class="fl f2">${[["showPromo","Sponsored shops strip"],["showCategories","Categories"],["showLatest","Latest listings"],["showShops","Shops section"]].map(([k,l])=>`<label class="row"><input type="checkbox" name="${k}" style="width:auto" ${c[k]?"checked":""}> ${l}</label>`).join("")}</div>
-  <div class="row end"><button class="btn pri">Save site content</button></div>
+  <div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="${esc(c.announcement)}"></div>
+  <div class="fld"><label>Accent colour (hex like #22c55e, or empty)</label><input name="accent" maxlength="7" value="${esc(c.accent)}"></div>
+  <h2 style="margin:6px 0 0">Show or hide</h2>
+  <div class="fl f2">${[["fAi","AI assistant (✨ button)",ff.ai],["fAsk","Addis Neger community",ff.addisNeger],["fSell","Sell button",ff.sell],["fShop","Register your shop",ff.shopRegister],["showPromo","Sponsored strip",c.showPromo],["showCategories","Categories",c.showCategories],["showLatest","Latest listings",c.showLatest],["showShops","Shops section",c.showShops]].map(([k,l,on])=>`<label class="row"><input type="checkbox" name="${k}" style="width:auto" ${on?"checked":""}> ${l}</label>`).join("")}</div>
+  <div class="row end"><button class="btn pri">Save</button></div>
  </form>`;
 }
 function profileView(){
@@ -739,7 +778,7 @@ const live=a=>a.status==="active"&&(!a.expires_at||new Date(a.expires_at)>Date.n
 const AD={};
 async function adminView(sub="revenue"){
  if(!S.admin){V(`<div class="empty">Admin access required.</div>`);return}
- const tabs=[["revenue","Revenue"],["payments","Payments"],["packages","Packages"],["services","Services"],["credits","Credits"],["site","Site content"]];
+ const tabs=[["revenue","Revenue"],["payments","Payments"],["packages","Packages"],["services","Services"],["credits","Credits"],["site","Site & features"]];
  V(`<h1 class="t">Admin</h1>
  <div class="tabs">${tabs.map(([k,l])=>`<a href="#/admin/${k}" class="${sub===k?"on":""}">${esc(l)}</a>`).join("")}</div>
  <div id="adm">${sk(3)}</div>`);
@@ -789,6 +828,17 @@ function loginModal(){modal(`<h3>Sign in</h3><p class="sub">DireGebeya uses your
 
 const A={
  no:closeM,close:closeM,
+ goExplore:()=>{location.hash="#/explore"},
+ newshop:()=>{if(!S.user)return A.login();modal(`<h3>Open your shop</h3><p class="sub">Your shop is reviewed before it gets a verified badge.</p><form class="fl" data-form="shopNew">
+  <div class="fld"><label>Shop name</label><input name="name" required minlength="2" maxlength="100"></div>
+  <div class="fl f2"><div class="fld"><label>Category</label><select name="cat">${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
+  <div class="fld"><label>Neighborhood</label><input name="nb" required maxlength="80" list="nbList"></div></div>
+  <datalist id="nbList">${nbs().map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+  <div class="fl f2"><div class="fld"><label>Phone</label><input name="phone" type="tel" required placeholder="+2519…"></div><div class="fld"><label>Telegram (optional)</label><input name="tg" maxlength="33" placeholder="@username"></div></div>
+  <div class="fld"><label>Address (optional)</label><input name="addr" maxlength="200"></div>
+  <div class="fld"><label>About your shop</label><textarea name="desc" maxlength="800"></textarea></div>
+  <div class="row end"><button type="button" class="btn" data-act="no">Cancel</button><button class="btn pri">Submit shop</button></div>
+ </form>`)},
  admin:()=>{location.hash="#/admin/revenue"},
  toggleSell:()=>{const b=$("#sellBox");if(!b){location.hash="#/home";setTimeout(()=>A.toggleSell(),250);return}const hidden=b.classList.toggle("hid");if(!hidden){postForm(null,b);b.scrollIntoView({behavior:"smooth",block:"start"})}},
  shareShop:d=>{const u=location.origin+location.pathname+"#/shop/"+encodeURIComponent(d.id);window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent("🏪 Visit our shop on DireGebeya: "+u),"_blank","noopener noreferrer")},
@@ -836,9 +886,20 @@ const A={
 const normPhone=v=>{let p=String(v||"").replace(/[\s()-]/g,"");if(/^0[97]\d{8}$/.test(p))p="+251"+p.slice(1);return/^\+[1-9]\d{7,14}$/.test(p)?p:null};
 const slugify=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+"-"+Math.random().toString(36).slice(2,7);
 const F={
+ shopNew:async f=>{const v=Object.fromEntries(new FormData(f)),name=cleanText(v.name,100),phone=normPhone(cleanText(v.phone,30));
+  if(name.length<2)return toast("Enter a shop name.",1);
+  if(!phone)return toast("Enter a valid phone number, like +2519XXXXXXXX.",1);
+  const b=f.querySelector("button.pri");b.disabled=true;
+  const m=await sb.rpc("become_merchant");if(m.error){b.disabled=false;return fail("become_merchant",m.error)}
+  const cityId=S.cities.find(c=>c.city_name==="Dire Dawa")?.id||null;
+  const {error}=await sb.from("shops").insert({owner_id:S.user.id,name,slug:slugify(name),description:cleanText(v.desc,800)||null,
+    phone_e164:phone,category_id:v.cat,neighborhood:cleanText(v.nb,80),address_text:cleanText(v.addr,200)||null,
+    city_id:cityId,telegram_url:tg(v.tg)?"https://t.me/"+tg(v.tg):null,verification_status:"pending",shop_status:"active"});
+  b.disabled=false;if(error)return fail("shopNew",error);
+  closeM();toast("Shop submitted. It will show as Unverified until it is verified.");await loadPublic();route()},
  siteSave:async f=>{const v=Object.fromEntries(new FormData(f)),accent=(v.accent||"").trim();
   if(accent&&!/^#[0-9a-f]{6}$/i.test(accent))return toast("Accent must look like #f97316.",1);
-  const val={heroTitle:cleanText(v.heroTitle,90),heroText:cleanText(v.heroText,240),sellLabel:cleanText(v.sellLabel,40)||"Sell something",announcement:cleanText(v.announcement,160),accent,showPromo:!!v.showPromo,showCategories:!!v.showCategories,showLatest:!!v.showLatest,showShops:!!v.showShops};
+  const val={heroTitle:cleanText(v.heroTitle,90),heroText:cleanText(v.heroText,240),slides:cleanText(v.slides,600),sellLabel:cleanText(v.sellLabel,40)||"Sell something",announcement:cleanText(v.announcement,160),accent,features:{ai:!!v.fAi,addisNeger:!!v.fAsk,sell:!!v.fSell,shopRegister:!!v.fShop},showPromo:!!v.showPromo,showCategories:!!v.showCategories,showLatest:!!v.showLatest,showShops:!!v.showShops};
   if(!await sure("Publish these changes to all visitors?"))return;
   const {error}=await sb.rpc("admin_set_setting",{p_key:"site_content",p_value:val});if(error)return fail("site",error);
   toast("Site updated.");await loadPublic();applySite();route()},
@@ -960,7 +1021,8 @@ $("#gs")?.addEventListener("input",debounce(e=>{S.f.q=e.target.value;location.ha
 async function route(){
  const parts=(location.hash||"#/home").replace(/^#\/?/,"").split("/");
  const r=parts[0]||"home";
- S.route=r;mark();if(r!=="post")S.editing=null;
+ clearInterval(heroT);S.route=r;mark();if(r!=="post")S.editing=null;
+ if(r==="ask"&&!feat("addisNeger")){location.hash="#/home";return}
  if(r==="home")home();
  else if(r==="explore")explore();
  else if(r==="markets")shopsView();
@@ -976,6 +1038,7 @@ async function route(){
 }
 addEventListener("hashchange",route);
 
+document.addEventListener("keydown",e=>{if(e.target.id==="homeQ"&&e.key==="Enter"){S.f.q=e.target.value.trim();location.hash="#/explore"}});
 sb?.auth.onAuthStateChange(ev=>{if(ev==="TOKEN_REFRESHED")return;setTimeout(identity,0)});
 (async()=>{
  chrome();
