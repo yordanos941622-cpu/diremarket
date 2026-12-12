@@ -1,107 +1,126 @@
-
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f97316">
-<meta name="description" content="DireGebeya — discover products, shops and opportunities across Dire Dawa and Ethiopia.">
-<title>DireGebeya | Your City, Your Marketplace</title>
+<meta name="description" content="DireGebeya (ድሬ ገበያ) — discover products, shops and opportunities across Dire Dawa and Ethiopia.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://rcbwsmghwodmhdyskgwf.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://t.me; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://rcbwsmghwodmhdyskgwf.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://rcbwsmghwodmhdyskgwf.supabase.co wss://rcbwsmghwodmhdyskgwf.supabase.co https://cdn.jsdelivr.net; base-uri 'self';">
+<title>DireGebeya (ድሬ ገበያ) | Your City, Your Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f5;--surface:#fff;--surface2:#eaf0ed;--text:#14231f;--muted:#66766f;--line:#dce5e0;--orange:#f97316;--orange2:#ea580c;--green:#16834a;--red:#dc2626;--shadow:0 12px 35px #10251b12}
-[data-theme=dark]{--bg:#0c1512;--surface:#14201b;--surface2:#1c2b24;--text:#edf5ef;--muted:#9aaca1;--line:#293b31;--orange:#fb923c;--orange2:#f97316;--green:#4ade80;--red:#f87171;--shadow:0 12px 35px #0007}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}
-button,a{cursor:pointer}
+:root{--bg:#f4f6f5;--surface:#fff;--surface2:#eaf0ed;--text:#14231f;--muted:#66766f;--line:#dce5e0;--orange:#f97316;--orange2:#ea580c;--green:#16834a;--red:#dc2626;--shadow:0 12px 35px #10251b12;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme=dark]{--bg:#0a0f0d;--surface:#121b17;--surface2:#192520;--text:#edf5ef;--muted:#9aaca1;--line:#26362e;--orange:#fb923c;--orange2:#f97316;--green:#4ade80;--red:#f87171;--shadow:0 12px 35px #0009}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:pan-y;overscroll-behavior-y:contain}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Inter",system-ui,sans-serif;transition:background .22s var(--ease),color .22s var(--ease)}
+h1,h2,h3,.brand,.price{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;touch-action:manipulation}
 a{text-decoration:none;color:var(--orange)}
 button:disabled{opacity:.55;cursor:wait}
-input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);outline:none}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);outline:none;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
 input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f9731620}
 textarea{min-height:100px;resize:vertical}
 button{border:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-weight:700;color:var(--text);min-height:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-weight:700;color:var(--text);min-height:40px;transition:transform .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
+.btn:hover{border-color:var(--orange);color:var(--orange)}
+.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--orange);border-color:var(--orange);color:white}
+.btn.primary:hover{background:var(--orange2);border-color:var(--orange2);color:white}
 .btn.danger{color:var(--red)}
 .btn.small{padding:6px 10px;min-height:32px;font-size:12px}
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.header{max-width:1200px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:13px;min-height:64px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:19px;font-weight:800;white-space:nowrap}
-.logo{width:36px;height:36px;border-radius:11px;background:var(--orange);color:white;display:grid;place-items:center}
-nav.desktop{display:flex;gap:4px;margin-left:12px}
-nav a{padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:700}
+.header{max-width:1200px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:18px;font-weight:700;white-space:nowrap}
+.brand-am{font-size:13px;font-weight:700;color:var(--orange);margin-left:4px}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--orange);color:white;display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.brand:hover .logo{transform:rotate(-4deg) scale(1.04)}
+nav.desktop{display:flex;gap:4px;margin-left:10px}
+nav a{padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:700;transition:background .16s var(--ease),color .16s var(--ease)}
 nav a.active,nav a:hover{background:var(--surface2);color:var(--orange)}
 .spacer{flex:1}
-.container{max-width:1200px;margin:auto;padding:22px 16px 105px}
-h1{font-size:29px;line-height:1.2;margin:4px 0}
-h2{font-size:20px;margin:28px 0 12px}
-h3{font-size:17px;margin:8px 0}
+.container{max-width:1200px;margin:auto;padding:20px 16px 105px}
+.route-enter{animation:routeIn .22s var(--ease) both}
+@keyframes routeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:28px;line-height:1.2;margin:4px 0}
+h2{font-size:19px;margin:24px 0 11px}
+h3{font-size:16px;margin:8px 0}
 .sub,.muted{color:var(--muted)}
-.sub{margin:5px 0 18px}
-.hero{padding:42px 30px;border-radius:23px;color:white;background:linear-gradient(120deg,#c94b0c,#f97316 65%,#fb923c);box-shadow:var(--shadow)}
-.hero h1{font-size:clamp(30px,5vw,49px);max-width:650px}
-.hero p{max-width:540px}
+.sub{margin:4px 0 16px}
+.hero{position:relative;overflow:hidden;padding:22px 22px;border-radius:18px;color:white;background:linear-gradient(120deg,#c94b0c,#f97316 65%,#fb923c);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(23px,3.8vw,34px);max-width:620px;margin:0 0 6px}
+.hero p{max-width:520px;margin:0 0 12px;font-size:14px}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .shop-grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
 .product{padding:0;overflow:hidden;cursor:pointer;position:relative}
+.product:hover,.shop-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--orange)}
+.product:active,.shop-card:active{transform:scale(.985)}
 .product-image{aspect-ratio:1;background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-size:36px}
-.product-image img{width:100%;height:100%;object-fit:cover}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .28s var(--ease)}
+.product:hover .product-image img{transform:scale(1.04)}
 .product-info{padding:10px}
-.product-title{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price{font-weight:800;color:var(--orange);margin:3px 0}
-.fav{position:absolute;right:8px;top:8px;border-radius:50%;background:var(--surface);padding:7px;color:var(--red)}
-.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--surface2);font-size:11px;font-weight:800}
+.product-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-weight:700;color:var(--orange);margin:3px 0}
+.fav{position:absolute;right:8px;top:8px;border-radius:50%;background:var(--surface);padding:7px;color:var(--red);box-shadow:0 4px 12px #0002;transition:transform .18s var(--ease)}
+.fav:active{transform:scale(1.2)}
+.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--surface2);font-size:11px;font-weight:700}
 .pill.good{color:var(--green)}
-.pill.warn{color:#b7791f}
-.pill.bad{color:var(--red)}
-.form{display:grid;gap:12px}
-.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin-bottom:5px}
+.form{display:grid;gap:12px;animation:routeIn .18s var(--ease) both}
+.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:15px 0}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:15px 0}
 .shop-card{display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:46px;height:46px;flex:none;border-radius:13px;background:var(--surface2);display:grid;place-items:center;color:var(--orange);font-weight:800}
+.avatar{width:46px;height:46px;flex:none;border-radius:13px;background:var(--surface2);display:grid;place-items:center;color:var(--orange);font-weight:700}
 .post{margin:12px 0}
 .post-head{display:flex;gap:10px;align-items:center}
 .post-body{white-space:pre-wrap;margin:12px 0}
-.post-type{color:var(--orange);font-size:11px;font-weight:800;text-transform:uppercase}
+.post-type{color:var(--orange);font-size:11px;font-weight:700;text-transform:uppercase}
 .empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
-.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}
-.tabs a{white-space:nowrap;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0;padding-bottom:4px}
+.tabs a{white-space:nowrap;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;font-weight:700;color:var(--muted);transition:all .16s var(--ease)}
+.tabs a.active{background:var(--surface2);color:var(--orange);border-color:var(--orange)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);background:var(--surface2)}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
 .bottom{display:none}
-.modal{position:fixed;inset:0;background:#0009;z-index:60;display:none;align-items:center;justify-content:center;padding:15px}
-.modal.open{display:flex}
-.modal-content{width:min(550px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:19px;padding:20px}
-.toast{position:fixed;z-index:90;bottom:90px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--text);color:var(--bg);border-radius:12px;max-width:90%;box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;background:#0009;z-index:60;display:none;align-items:center;justify-content:center;padding:15px;opacity:0;transition:opacity .18s var(--ease)}
+.modal.open{display:flex;opacity:1}
+.modal-content{width:min(550px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:19px;padding:20px;transform:translateY(12px) scale(.98);transition:transform .22s var(--ease)}
+.modal.open .modal-content{transform:none}
+.toast{position:fixed;z-index:90;bottom:90px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--text);color:var(--bg);border-radius:12px;max-width:90%;box-shadow:var(--shadow);animation:toastIn .2s var(--ease) both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 .hidden{display:none!important}
 .loading{padding:35px;text-align:center;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 @media(max-width:800px){
  nav.desktop,.desktop-search{display:none}
+ .brand-am{display:none}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}
- .bottom a{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:800;color:var(--muted);padding:4px}
- .bottom a.active{color:var(--orange)}
+ .bottom a{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:var(--muted);padding:4px;transition:color .16s var(--ease),transform .16s var(--ease)}
+ .bottom a.active{color:var(--orange);transform:translateY(-1px)}
  .filters{grid-template-columns:1fr 1fr}
  .filters input{grid-column:1/-1}
  .two{grid-template-columns:1fr}
- .hero{padding:28px 20px}
+ .hero{padding:18px 16px}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="header">
-  <a class="brand" href="#/home"><span class="logo">D</span>DireGebeya</a>
+  <a class="brand" href="#/home"><span class="logo">D</span><span>DireGebeya<span class="brand-am">ድሬ ገበያ</span></span></a>
   <nav class="desktop" id="desktopNav"></nav>
   <span class="spacer"></span>
   <input class="desktop-search" id="globalSearch" type="search" placeholder="Search products">
-  <button class="btn small" id="themeButton">☾</button>
+  <button class="btn small" id="themeButton" aria-label="Toggle theme">☾</button>
   <button class="btn primary small" id="authButton">Sign in</button>
  </div>
 </header>
@@ -115,25 +134,39 @@ th{color:var(--muted);background:var(--surface2)}
 <script>
 "use strict";
 
-/* PUBLIC CLIENT CONFIGURATION — never put service-role keys here. */
 const CONFIG={
  url:"https://rcbwsmghwodmhdyskgwf.supabase.co",
  anonKey:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",
- bucket:"product-images"
+ bucket:"product-images",
+ cacheKey:"diregebeya-cache-v1",
+ communityTtlMs:60000,
+ netTimeoutMs:4500
 };
 
-const db=supabase.createClient(CONFIG.url,CONFIG.anonKey,{
+const NEIGHBORHOODS=[
+ "Kezira","Sabian","Ashewa","Kafira","Taiwan","Konel","Gendekore","Legehare","Megala","Biyo Awale"
+];
+
+const db=window.supabase?window.supabase.createClient(CONFIG.url,CONFIG.anonKey,{
  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-});
+}):null;
 
 const $=s=>document.querySelector(s);
 const app=$("#app");
 
+function withTimeout(promise,ms=CONFIG.netTimeoutMs){
+ return Promise.race([
+  promise,
+  new Promise(resolve=>setTimeout(()=>resolve({timedOut:true}),ms))
+ ]);
+}
+
 const state={
  user:null,profile:null,isAdmin:false,
  products:[],shops:[],categories:[],locations:[],
- favorites:new Set(),community:[],liked:new Set(),
- route:"home",theme:"light",adminReady:false
+ favorites:new Set(),community:[],communityAuthors:{},liked:new Set(),
+ communityLoadedAt:0,pendingOpenProduct:null,pendingOpenShop:null,
+ route:"home",theme:"light",communityComposerOpen:false,booted:false
 };
 
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
@@ -141,8 +174,19 @@ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
 }[c]));
 
 const money=value=>"ETB "+Number(value||0).toLocaleString("en-US");
-const date=value=>value?new Date(value).toLocaleDateString():"";
-const id=value=>String(value||"");
+const fmtDate=value=>value?new Date(value).toLocaleDateString():"";
+
+function safeUrl(raw,allowedPrefixes=[]){
+ const str=String(raw||"").trim();
+ if(!str)return "";
+ if(str.startsWith("#/"))return str;
+ try{
+  const u=new URL(str,location.origin);
+  if(u.protocol!=="https:"&&u.protocol!=="http:")return "";
+  if(allowedPrefixes.length&&!allowedPrefixes.some(p=>u.href.startsWith(p)))return "";
+  return u.href;
+ }catch(_){return "";}
+}
 
 function notify(message){
  const box=$("#toast");
@@ -152,11 +196,50 @@ function notify(message){
  notify.timer=setTimeout(()=>box.classList.add("hidden"),3500);
 }
 
+/* Forward market card ONLY: photo, name, price, address. Zero app or Supabase URLs. */
+async function forwardMarketCard(product){
+ if(!product)return;
+ const address=[product.neighborhood,cityName(product.city_id)].filter(Boolean).join(", ")||"Dire Dawa";
+ const priceText=product.pricing_type==="free"?"Free":money(product.price_etb);
+ const cardText=[
+  `Item: ${String(product.title||"").trim()}`,
+  `Price: ${priceText}`,
+  `Address: ${address}`
+ ].join("\n");
+
+ const imgUrl=productImage(product);
+ if(imgUrl&&navigator.share){
+  try{
+   const res=await withTimeout(fetch(imgUrl),3000);
+   if(res&&res.ok){
+    const blob=await res.blob();
+    const ext=blob.type.includes("png")?"png":blob.type.includes("webp")?"webp":"jpg";
+    const file=new File([blob],`item.${ext}`,{type:blob.type||"image/jpeg"});
+    if(navigator.canShare?.({files:[file],text:cardText})){
+     await navigator.share({files:[file],text:cardText});
+     notify("Market card forwarded.");
+     return;
+    }
+   }
+  }catch(_){}
+ }
+
+ try{
+  if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(cardText);
+   notify("Market card copied (name, price, address).");
+   return;
+  }
+ }catch(_){}
+ notify(cardText);
+}
+
 function fail(label,error){
+ if(!error||error.timedOut||error.name==="AbortError")return;
  console.error(label,error);
- if(error?.code==="42501") notify("You do not have permission to perform this action.");
- else if(error?.code==="23505") notify("This record already exists.");
- else if(error?.code==="23514") notify("One of the submitted values is not accepted.");
+ if(error?.code==="42501")notify("You do not have permission to perform this action.");
+ else if(error?.code==="23505")notify("This record already exists.");
+ else if(error?.code==="23514")notify("One of the submitted values is not accepted.");
  else notify("Something went wrong. Please try again.");
 }
 
@@ -184,6 +267,56 @@ function setTheme(theme){
 try{setTheme(localStorage.getItem("diregebeya-theme")||"light")}
 catch(_){setTheme("light")}
 
+function saveCache(){
+ try{
+  localStorage.setItem(CONFIG.cacheKey,JSON.stringify({
+   categories:state.categories,
+   locations:state.locations,
+   shops:state.shops,
+   products:state.products.slice(0,24)
+  }));
+ }catch(_){}
+}
+
+function restoreCache(){
+ try{
+  const raw=localStorage.getItem(CONFIG.cacheKey);
+  if(!raw)return false;
+  const parsed=JSON.parse(raw);
+  if(Array.isArray(parsed.categories))state.categories=parsed.categories;
+  if(Array.isArray(parsed.locations))state.locations=parsed.locations;
+  if(Array.isArray(parsed.shops))state.shops=parsed.shops;
+  if(Array.isArray(parsed.products))state.products=parsed.products;
+  return Boolean(state.products.length||state.shops.length||state.categories.length);
+ }catch(_){return false;}
+}
+
+async function compressImage(file){
+ const allowed=["image/jpeg","image/png","image/webp"];
+ if(!allowed.includes(file.type))throw new Error("Only JPG, PNG, or WebP images are allowed.");
+ if(file.size>8*1024*1024)throw new Error("Each photo must be under 8 MB before compression.");
+
+ const bitmap=await createImageBitmap(file);
+ const maxSide=1000;
+ const ratio=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+ const w=Math.max(1,Math.round(bitmap.width*ratio));
+ const h=Math.max(1,Math.round(bitmap.height*ratio));
+
+ const canvas=document.createElement("canvas");
+ canvas.width=w;
+ canvas.height=h;
+ const ctx=canvas.getContext("2d");
+ ctx.drawImage(bitmap,0,0,w,h);
+ bitmap.close();
+
+ const outType=file.type==="image/png"?"image/png":"image/webp";
+ const blob=await new Promise((resolve,reject)=>{
+  canvas.toBlob(b=>b?resolve(b):reject(new Error("Image processing failed.")),outType,0.8);
+ });
+ if(blob.size>5*1024*1024)throw new Error("Compressed photo still exceeds 5 MB.");
+ return {blob,type:outType,ext:outType==="image/png"?"png":"webp"};
+}
+
 const ROUTES=[
  ["home","Home","⌂"],
  ["shops","Shops","▦"],
@@ -193,11 +326,11 @@ const ROUTES=[
 
 function renderNavigation(){
  $("#desktopNav").innerHTML=ROUTES.map(([route,label])=>
-  `<a href="#/${route}" data-route="${route}">${label}</a>`
+  `<a href="#/${route}" data-route="${route}">${escapeHTML(label)}</a>`
  ).join("");
 
  $("#bottomNav").innerHTML=ROUTES.map(([route,label,icon])=>
-  `<a href="#/${route}" data-route="${route}"><span>${icon}</span>${label}</a>`
+  `<a href="#/${route}" data-route="${route}"><span>${escapeHTML(icon)}</span>${escapeHTML(label)}</a>`
  ).join("");
 
  document.querySelectorAll("[data-route]").forEach(link=>{
@@ -208,52 +341,58 @@ function renderNavigation(){
 }
 
 async function loadIdentity(){
- const {data:{session},error}=await db.auth.getSession();
- if(error)console.error(error);
+ if(!db)return;
+ const sessionRes=await withTimeout(db.auth.getSession());
+ if(sessionRes?.timedOut)return;
+ if(sessionRes?.error){console.error(sessionRes.error);return;}
 
- state.user=session?.user||null;
+ state.user=sessionRes?.data?.session?.user||null;
  state.profile=null;
  state.isAdmin=false;
  state.favorites.clear();
 
  if(state.user){
   const [profile,favorites,admin]=await Promise.all([
-   db.from("profiles").select("*").eq("id",state.user.id).maybeSingle(),
-   db.from("product_favorites").select("product_id").eq("user_id",state.user.id),
-   db.rpc("is_active_admin")
+   withTimeout(db.from("profiles").select("id,full_name,phone_e164,telegram_username,role").eq("id",state.user.id).maybeSingle()),
+   withTimeout(db.from("product_favorites").select("product_id").eq("user_id",state.user.id)),
+   withTimeout(db.rpc("is_active_admin"))
   ]);
 
-  if(profile.error)fail("Profile",profile.error);
-  else state.profile=profile.data;
+  if(profile?.error)fail("Profile",profile.error);
+  else if(profile?.data)state.profile=profile.data;
 
-  if(favorites.error)console.error("Favorites",favorites.error);
-  (favorites.data||[]).forEach(row=>state.favorites.add(row.product_id));
+  if(favorites?.error)console.error("Favorites",favorites.error);
+  (favorites?.data||[]).forEach(row=>state.favorites.add(row.product_id));
 
-  if(!admin.error)state.isAdmin=admin.data===true;
-  else console.error("Admin verification",admin.error);
+  if(!admin?.timedOut&&!admin?.error)state.isAdmin=admin?.data===true;
  }
  renderNavigation();
 }
 
 async function loadMarketplace(){
+ if(!db)return;
  const [categories,locations,shops,products]=await Promise.all([
-  db.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order"),
-  db.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true),
-  db.from("shops").select("*").order("created_at",{ascending:false}).limit(100),
-  db.from("products").select("*,product_images(storage_path,display_order)")
+  withTimeout(db.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order")),
+  withTimeout(db.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true)),
+  withTimeout(db.from("shops").select("id,owner_id,name,slug,category_id,phone_e164,telegram_url,neighborhood,description,verification_status,verified_until,shop_status,created_at").order("created_at",{ascending:false}).limit(60)),
+  withTimeout(db.from("products").select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,description,availability,published_at,product_images(storage_path,display_order)")
    .eq("listing_status","active").is("deleted_at",null)
-   .order("published_at",{ascending:false}).limit(100)
+   .order("published_at",{ascending:false}).limit(36))
  ]);
 
- if(categories.error)fail("Categories",categories.error);
- if(locations.error)fail("Locations",locations.error);
- if(shops.error)fail("Shops",shops.error);
- if(products.error)fail("Products",products.error);
+ if(categories?.error)fail("Categories",categories.error);
+ else if(!categories?.timedOut&&categories?.data)state.categories=categories.data;
 
- state.categories=categories.data||[];
- state.locations=locations.data||[];
- state.shops=shops.data||[];
- state.products=products.data||[];
+ if(locations?.error)fail("Locations",locations.error);
+ else if(!locations?.timedOut&&locations?.data)state.locations=locations.data;
+
+ if(shops?.error)fail("Shops",shops.error);
+ else if(!shops?.timedOut&&shops?.data)state.shops=shops.data;
+
+ if(products?.error)fail("Products",products.error);
+ else if(!products?.timedOut&&products?.data)state.products=products.data;
+
+ saveCache();
 }
 
 function categoryName(categoryId){
@@ -264,8 +403,9 @@ function cityName(cityId){
 }
 function productImage(product){
  const images=[...(product.product_images||[])].sort((a,b)=>a.display_order-b.display_order);
- if(!images.length)return "";
- return db.storage.from(CONFIG.bucket).getPublicUrl(images[0].storage_path).data.publicUrl;
+ if(!images.length||!db)return "";
+ const url=db.storage.from(CONFIG.bucket).getPublicUrl(images[0].storage_path).data.publicUrl;
+ return safeUrl(url,[CONFIG.url]);
 }
 function telegramLink(username){
  const clean=String(username||"").replace(/^@/,"").replace(/[^\w]/g,"");
@@ -278,14 +418,15 @@ function isVerified(shop){
 
 function productCard(product){
  const image=productImage(product);
+ const soldBadge=product.availability==="sold"?'<span class="pill">Sold</span>':"";
  return `
  <article class="card product" data-action="product" data-id="${escapeHTML(product.id)}">
   <button class="fav" data-action="favorite" data-id="${escapeHTML(product.id)}"
    aria-label="Save product">${state.favorites.has(product.id)?"♥":"♡"}</button>
-  <div class="product-image">${image?`<img loading="lazy" src="${escapeHTML(image)}" alt="">`:"📦"}</div>
+  <div class="product-image">${image?`<img loading="lazy" src="${escapeHTML(image)}" alt="${escapeHTML(product.title)}">`:escapeHTML("📦")}</div>
   <div class="product-info">
    <div class="product-title">${escapeHTML(product.title)}</div>
-   <div class="price">${product.pricing_type==="free"?"Free":money(product.price_etb)}</div>
+   <div class="price">${product.pricing_type==="free"?"Free":money(product.price_etb)} ${soldBadge}</div>
    <div class="muted">${escapeHTML(product.neighborhood||"")} · ${escapeHTML(cityName(product.city_id))}</div>
    <div class="muted">${escapeHTML(categoryName(product.category_id))}</div>
   </div>
@@ -305,6 +446,10 @@ function shopCard(shop){
  </article>`;
 }
 
+function neighborhoodOptions(){
+ return NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
+}
+
 /* HOME */
 function renderHome(){
  app.innerHTML=`
@@ -317,7 +462,7 @@ function renderHome(){
   </div>
  </section>
 
- <div class="card" style="margin-top:16px">
+ <div class="card" style="margin-top:14px">
   <div class="row">
    <div style="flex:1">
     <strong>DireGebeya Telegram Community</strong>
@@ -354,6 +499,7 @@ function renderExplore(){
   <select id="categoryFilter"><option value="">All categories</option>
    ${state.categories.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("")}
   </select>
+  <select id="neighborhoodFilter"><option value="">All neighborhoods</option>${neighborhoodOptions()}</select>
   <select id="productSort">
    <option value="new">Newest first</option>
    <option value="low">Lowest price</option>
@@ -364,15 +510,18 @@ function renderExplore(){
  `;
  filterProducts();
 }
+
 function filterProducts(){
  const host=$("#productGrid");
  if(!host)return;
  const q=($("#productSearch")?.value||"").toLowerCase();
  const cat=$("#categoryFilter")?.value||"";
+ const hood=($("#neighborhoodFilter")?.value||"").toLowerCase();
  const sort=$("#productSort")?.value||"new";
  let rows=state.products.filter(p=>
   (!cat||p.category_id===cat)&&
-  (!q||(p.title+" "+(p.description||"")).toLowerCase().includes(q))
+  (!hood||String(p.neighborhood||"").toLowerCase().includes(hood))&&
+  (!q||(p.title+" "+(p.description||"")+" "+(p.neighborhood||"")).toLowerCase().includes(q))
  );
  if(sort==="low")rows.sort((a,b)=>Number(a.price_etb)-Number(b.price_etb));
  if(sort==="high")rows.sort((a,b)=>Number(b.price_etb)-Number(a.price_etb));
@@ -381,14 +530,20 @@ function filterProducts(){
 
 /* PRODUCT DETAIL */
 async function openProduct(productId){
- const product=state.products.find(p=>p.id===productId);
+ let product=state.products.find(p=>p.id===productId);
+ if(!product&&db){
+  const res=await withTimeout(db.from("products")
+   .select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,description,availability,published_at,product_images(storage_path,display_order)")
+   .eq("id",productId).maybeSingle());
+  product=res?.data||null;
+ }
  if(!product)return;
 
  const images=[...(product.product_images||[])].sort((a,b)=>a.display_order-b.display_order);
  const gallery=images.map(image=>{
-  const url=db.storage.from(CONFIG.bucket).getPublicUrl(image.storage_path).data.publicUrl;
-  return `<img src="${escapeHTML(url)}" alt="" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:var(--surface2)">`;
- }).join("");
+  const safe=safeUrl(db.storage.from(CONFIG.bucket).getPublicUrl(image.storage_path).data.publicUrl,[CONFIG.url]);
+  return safe?`<img src="${escapeHTML(safe)}" alt="${escapeHTML(product.title)}" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:var(--surface2)">`:"";
+ }).filter(Boolean).join("");
 
  showModal(`
   <div class="row"><h2 style="flex:1">${escapeHTML(product.title)}</h2><button class="btn small" data-action="close">Close</button></div>
@@ -400,24 +555,27 @@ async function openProduct(productId){
   <div class="row" style="margin-top:15px">
    <button class="btn primary" data-action="request-order" data-id="${escapeHTML(product.id)}">Request this product</button>
    <button class="btn" data-action="favorite" data-id="${escapeHTML(product.id)}">Save</button>
+   <button class="btn" data-action="forward-card" data-id="${escapeHTML(product.id)}">Forward card</button>
   </div>
  `);
 
- db.rpc("record_view",{p_product:product.id,p_source:"web"}).then(()=>{}).catch(()=>{});
+ if(db)db.rpc("record_view",{p_product:product.id,p_source:"web"}).then(()=>{}).catch(()=>{});
 
- const {data:seller}=await db.from("profiles")
+ const sellerRes=db?await withTimeout(db.from("profiles")
   .select("full_name,phone_e164,telegram_username")
-  .eq("id",product.seller_id).maybeSingle();
+  .eq("id",product.seller_id).maybeSingle()):null;
+ const seller=sellerRes?.data;
 
  const host=$("#sellerContact");
  if(!host)return;
 
- const telegram=telegramLink(seller?.telegram_username);
+ const telegram=safeUrl(telegramLink(seller?.telegram_username),["https://t.me/"]);
+ const phoneDigits=String(seller?.phone_e164||"").replace(/[^\d+]/g,"");
  host.innerHTML=`
   <strong>Seller:</strong> ${escapeHTML(seller?.full_name||"Seller")}
   <div class="row" style="margin-top:9px">
-   ${telegram?`<a class="btn primary" href="${telegram}" target="_blank" rel="noopener">Telegram seller</a>`:""}
-   ${seller?.phone_e164?`<a class="btn" href="tel:${escapeHTML(seller.phone_e164)}">Call seller</a>`:""}
+   ${telegram?`<a class="btn primary" href="${escapeHTML(telegram)}" target="_blank" rel="noopener">Telegram seller</a>`:""}
+   ${phoneDigits?`<a class="btn" href="tel:${escapeHTML(phoneDigits)}">Call seller</a>`:""}
   </div>`;
 }
 
@@ -434,21 +592,27 @@ function renderShops(){
  <div class="grid shop-grid" id="shopGrid">${state.shops.map(shopCard).join("")||'<div class="empty">No shops found.</div>'}</div>
  `;
 }
+
 async function openShop(shopId){
- const shop=state.shops.find(s=>s.id===shopId);
- if(!shop)return;
+ let shop=state.shops.find(s=>s.id===shopId);
+ if(!shop&&db){
+  const res=await withTimeout(db.from("shops").select("*").eq("id",shopId).maybeSingle());
+  shop=res?.data||null;
+ }
+ if(!shop||!db)return;
 
  const [items,owner]=await Promise.all([
-  db.from("products").select("*,product_images(storage_path,display_order)")
+  withTimeout(db.from("products").select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,availability,product_images(storage_path,display_order)")
    .eq("shop_id",shop.id).eq("listing_status","active")
-   .is("deleted_at",null).order("published_at",{ascending:false}).limit(60),
-  db.from("profiles").select("full_name,phone_e164,telegram_username")
-   .eq("id",shop.owner_id).maybeSingle()
+   .is("deleted_at",null).order("published_at",{ascending:false}).limit(40)),
+  withTimeout(db.from("profiles").select("full_name,phone_e164,telegram_username")
+   .eq("id",shop.owner_id).maybeSingle())
  ]);
 
- const products=items.data||[];
- const telegram=telegramLink(owner.data?.telegram_username);
- const shopTelegram=String(shop.telegram_url||"");
+ const products=items?.data||[];
+ const telegram=safeUrl(telegramLink(owner?.data?.telegram_username),["https://t.me/"]);
+ const shopTelegram=safeUrl(shop.telegram_url,["https://t.me/"]);
+ const phoneDigits=String(owner?.data?.phone_e164||shop.phone_e164||"").replace(/[^\d+]/g,"");
 
  showModal(`
   <div class="row">
@@ -459,9 +623,9 @@ async function openShop(shopId){
   <p>${escapeHTML(shop.description||"")}</p>
   <p class="muted">${escapeHTML(shop.neighborhood||"Dire Dawa")} · ${escapeHTML(categoryName(shop.category_id))}</p>
   <div class="row">
-   ${shopTelegram.startsWith("https://t.me/")?`<a class="btn primary" href="${escapeHTML(shopTelegram)}" target="_blank" rel="noopener">Shop Telegram</a>`:""}
-   ${telegram?`<a class="btn primary" href="${telegram}" target="_blank" rel="noopener">Contact seller</a>`:""}
-   ${owner.data?.phone_e164?`<a class="btn" href="tel:${escapeHTML(owner.data.phone_e164)}">Call</a>`:""}
+   ${shopTelegram?`<a class="btn primary" href="${escapeHTML(shopTelegram)}" target="_blank" rel="noopener">Shop Telegram</a>`:""}
+   ${telegram?`<a class="btn primary" href="${escapeHTML(telegram)}" target="_blank" rel="noopener">Contact seller</a>`:""}
+   ${phoneDigits?`<a class="btn" href="tel:${escapeHTML(phoneDigits)}">Call</a>`:""}
   </div>
   <h3>Products in this shop</h3>
   <div class="grid">${products.map(productCard).join("")||'<div class="empty">This shop has no active products yet.</div>'}</div>
@@ -469,42 +633,52 @@ async function openShop(shopId){
 }
 
 /* ADDIS NEGER COMMUNITY */
-async function loadCommunity(compact=false){
+async function loadCommunity(compact=false,force=false){
  const host=$(compact?"#homeCommunity":"#communityFeed");
  if(!host)return;
-
- const {data,error}=await db.from("community_posts")
-  .select("id,author_id,post_type,content,job_title,location_text,contact_text,like_count,created_at,expires_at")
-  .eq("status","published")
-  .order("created_at",{ascending:false})
-  .limit(compact?5:80);
-
- if(error){
-  host.innerHTML='<div class="empty">Community feed is not available. Check that the database migration has been applied.</div>';
-  console.error(error);
+ if(!db){
+  host.innerHTML='<div class="empty">No community posts available right now.</div>';
   return;
  }
 
- state.community=data||[];
+ const fresh=Date.now()-state.communityLoadedAt<CONFIG.communityTtlMs&&state.community.length;
+ if(!force&&fresh){
+  renderCommunityFeed(compact);
+  return;
+ }
+
+ const res=await withTimeout(db.from("community_posts")
+  .select("id,author_id,post_type,content,job_title,location_text,contact_text,like_count,created_at,expires_at")
+  .eq("status","published")
+  .order("created_at",{ascending:false})
+  .limit(compact?5:60));
+
+ if(res?.timedOut||res?.error){
+  host.innerHTML='<div class="empty">Community feed is not available right now.</div>';
+  return;
+ }
+
+ state.community=res?.data||[];
+ state.communityLoadedAt=Date.now();
  const authors=[...new Set(state.community.map(p=>p.author_id))];
  state.communityAuthors={};
 
  if(authors.length){
-  const profiles=await db.from("profiles").select("id,full_name").in("id",authors);
-  (profiles.data||[]).forEach(p=>state.communityAuthors[p.id]=p.full_name);
+  const profiles=await withTimeout(db.from("profiles").select("id,full_name").in("id",authors));
+  (profiles?.data||[]).forEach(p=>state.communityAuthors[p.id]=p.full_name);
  }
 
  if(state.user&&state.community.length){
-  const likes=await db.from("community_post_likes").select("post_id")
+  const likes=await withTimeout(db.from("community_post_likes").select("post_id")
    .eq("user_id",state.user.id)
-   .in("post_id",state.community.map(p=>p.id));
-  state.liked=new Set((likes.data||[]).map(x=>x.post_id));
+   .in("post_id",state.community.map(p=>p.id)));
+  state.liked=new Set((likes?.data||[]).map(x=>x.post_id));
  }
 
- renderCommunity(compact);
+ renderCommunityFeed(compact);
 }
 
-function renderCommunity(compact=false){
+function renderCommunityFeed(compact=false){
  const host=$(compact?"#homeCommunity":"#communityFeed");
  if(!host)return;
 
@@ -512,27 +686,30 @@ function renderCommunity(compact=false){
  if(!compact){
   const q=($("#communitySearch")?.value||"").toLowerCase();
   const type=$("#communityType")?.value||"";
+  const hood=($("#communityHood")?.value||"").toLowerCase();
   if(type)rows=rows.filter(p=>p.post_type===type);
+  if(hood)rows=rows.filter(p=>String(p.location_text||"").toLowerCase().includes(hood));
   if(q)rows=rows.filter(p=>(p.content+" "+(p.job_title||"")+" "+(p.location_text||"")).toLowerCase().includes(q));
  }
 
  host.innerHTML=rows.map(post=>{
   const author=state.communityAuthors?.[post.author_id]||"Community member";
+  const liked=state.liked.has(post.id);
   return `
    <article class="card post">
     <div class="post-head">
      <div class="avatar">${escapeHTML(author.slice(0,1).toUpperCase())}</div>
      <div style="flex:1">
       <strong>${escapeHTML(author)}</strong>
-      <div class="muted">${date(post.created_at)} · ${escapeHTML(post.location_text||"Ethiopia")}</div>
+      <div class="muted">${escapeHTML(fmtDate(post.created_at))} · ${escapeHTML(post.location_text||"Ethiopia")}</div>
      </div>
-     <span class="post-type">${escapeHTML(post.post_type.replace(/_/g," "))}</span>
+     <span class="post-type">${escapeHTML(String(post.post_type||"general").replace(/_/g," "))}</span>
     </div>
     ${post.job_title?`<h3>${escapeHTML(post.job_title)}</h3>`:""}
     <div class="post-body">${escapeHTML(post.content)}</div>
     <div class="row">
      <span class="muted">♥ ${Number(post.like_count||0)}</span>
-     ${state.user?`<button class="btn small" data-action="like-post" data-id="${escapeHTML(post.id)}">${state.liked.has(post.id)?"Liked":"Like"}</button>`:""}
+     ${state.user?`<button class="btn small" data-action="like-post" data-id="${escapeHTML(post.id)}">${liked?"Liked":"Like"}</button>`:""}
      ${post.post_type==="job"&&state.user&&post.author_id!==state.user.id?`<button class="btn primary small" data-action="apply-job" data-id="${escapeHTML(post.id)}">Apply</button>`:""}
      ${post.contact_text?`<span class="muted">${escapeHTML(post.contact_text)}</span>`:""}
     </div>
@@ -540,17 +717,18 @@ function renderCommunity(compact=false){
  }).join("")||'<div class="empty">No posts yet. Share the first useful update.</div>';
 }
 
-function renderCommunity(){
+function renderCommunityPage(){
  app.innerHTML=`
  <div class="row">
   <div style="flex:1">
    <h1>Addis Neger</h1>
    <p class="sub">Offers, availability, requests, jobs, business opportunities and useful community posts.</p>
   </div>
+  <button class="btn primary small" type="button" data-action="toggle-community-composer">${state.communityComposerOpen?"Close post form":"+ Publish post"}</button>
   <a class="btn primary" href="https://t.me/diredawaonlinee" target="_blank" rel="noopener">Join Telegram</a>
  </div>
 
- <form class="card form" id="communityForm">
+ <form class="card form ${state.communityComposerOpen?"":"hidden"}" id="communityForm">
   <h3>Publish a community post</h3>
   <div class="field">
    <label>Post category</label>
@@ -567,7 +745,7 @@ function renderCommunity(){
   <div class="field"><label>Job title (only for vacancies)</label><input name="jobtitle" maxlength="120"></div>
   <div class="field"><label>Details</label><textarea name="body" required minlength="5" maxlength="2500" placeholder="Share useful details, price, requirements or availability…"></textarea></div>
   <div class="two">
-   <div class="field"><label>Location</label><input name="location" maxlength="120" placeholder="Area / city"></div>
+   <div class="field"><label>Location / Neighborhood</label><input name="location" maxlength="120" placeholder="Kezira, Sabian, Dire Dawa…"></div>
    <div class="field"><label>Contact information (optional)</label><input name="contact" maxlength="120" placeholder="Telegram username or phone"></div>
   </div>
   <button class="btn primary">Publish post</button>
@@ -584,6 +762,8 @@ function renderCommunity(){
    <option value="business_opportunity">Business opportunities</option>
    <option value="announcement">Announcements</option>
   </select>
+  <select id="communityHood"><option value="">All neighborhoods</option>${neighborhoodOptions()}</select>
+  <span></span>
  </div>
  <div id="communityFeed"><div class="loading">Loading posts…</div></div>
  `;
@@ -598,12 +778,12 @@ async function renderAccount(){
  }
 
  const [shops,products,applications,orders]=await Promise.all([
-  db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id),
-  db.from("products").select("id,title,listing_status,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(30),
-  db.from("job_applications").select("id,status,created_at").eq("applicant_id",state.user.id).order("created_at",{ascending:false}).limit(30),
-  db.from("order_requests").select("id,product_id,buyer_id,seller_id,quantity,status,created_at")
+  withTimeout(db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id)),
+  withTimeout(db.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(30)),
+  withTimeout(db.from("job_applications").select("id,status,created_at").eq("applicant_id",state.user.id).order("created_at",{ascending:false}).limit(30)),
+  withTimeout(db.from("order_requests").select("id,product_id,buyer_id,seller_id,quantity,status,created_at")
    .or(`buyer_id.eq.${state.user.id},seller_id.eq.${state.user.id}`)
-   .order("created_at",{ascending:false}).limit(50)
+   .order("created_at",{ascending:false}).limit(50))
  ]);
 
  app.innerHTML=`
@@ -620,7 +800,7 @@ async function renderAccount(){
 
  <h2>My shops</h2>
  <div class="grid shop-grid">
-  ${(shops.data||[]).map(s=>`
+  ${(shops?.data||[]).map(s=>`
    <div class="card">
     <strong>${escapeHTML(s.name)}</strong>
     <p>${escapeHTML(s.shop_status||"")}</p>
@@ -630,7 +810,7 @@ async function renderAccount(){
 
  <h2>My products</h2>
  <div class="card">
-  ${(products.data||[]).map(p=>`
+  ${(products?.data||[]).map(p=>`
    <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
     <span style="flex:1">${escapeHTML(p.title)}</span>
     <span class="pill">${escapeHTML(p.listing_status)}</span>
@@ -640,16 +820,16 @@ async function renderAccount(){
 
  <h2>Job applications</h2>
  <div class="card">
-  ${(applications.data||[]).map(a=>`
-   <div class="row"><span style="flex:1">Application · ${date(a.created_at)}</span><span class="pill">${escapeHTML(a.status)}</span></div>
+  ${(applications?.data||[]).map(a=>`
+   <div class="row"><span style="flex:1">Application · ${escapeHTML(fmtDate(a.created_at))}</span><span class="pill">${escapeHTML(a.status)}</span></div>
   `).join("")||'<p class="muted">No applications yet.</p>'}
  </div>
 
  <h2>Order requests</h2>
  <div class="card">
-  ${(orders.data||[]).map(o=>`
+  ${(orders?.data||[]).map(o=>`
    <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
-    <span style="flex:1">${Number(o.quantity)} item(s) · ${date(o.created_at)}</span>
+    <span style="flex:1">${Number(o.quantity)} item(s) · ${escapeHTML(fmtDate(o.created_at))}</span>
     <span class="pill">${escapeHTML(o.status)}</span>
     ${o.seller_id===state.user.id&&o.status==="requested"?`
      <button class="btn small" data-action="order-status" data-id="${escapeHTML(o.id)}" data-status="accepted">Accept</button>
@@ -683,14 +863,14 @@ async function renderPostForm(){
   app.innerHTML='<div class="empty">Sign in to publish products.<br><br><button class="btn primary" data-action="login">Sign in</button></div>';
   return;
  }
- const shops=await db.from("shops").select("id,name").eq("owner_id",state.user.id);
+ const shopsRes=await withTimeout(db.from("shops").select("id,name").eq("owner_id",state.user.id));
  app.innerHTML=`
  <h1>Publish a product</h1>
  <p class="sub">Add accurate details and clear product photos.</p>
  <form class="card form" id="productForm">
   <div class="field"><label>Publish as</label>
    <select name="shop"><option value="">Individual seller</option>
-    ${(shops.data||[]).map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("")}
+    ${(shopsRes?.data||[]).map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("")}
    </select>
   </div>
   <div class="field"><label>Product title</label><input name="title" required maxlength="100"></div>
@@ -708,12 +888,12 @@ async function renderPostForm(){
    <div class="field"><label>City</label><select name="city">
     ${[...new Map(state.locations.map(x=>[x.city_name,x])).values()].map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.city_name)}</option>`).join("")}
    </select></div>
-   <div class="field"><label>Neighborhood</label><input name="neighborhood" required maxlength="80"></div>
+   <div class="field"><label>Neighborhood</label><input name="neighborhood" list="hoodList" required maxlength="80" placeholder="Kezira, Sabian…"><datalist id="hoodList">${NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">`).join("")}</datalist></div>
   </div>
   <div class="field"><label>Description</label><textarea name="description" required maxlength="3000"></textarea></div>
   <div class="field"><label>Product photos (1–10)</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></div>
   <button class="btn primary">Publish product</button>
-  <p class="muted">Listings are subject to the platform's posting limits and database policies.</p>
+  <p class="muted">Photos are automatically resized and compressed before upload.</p>
  </form>`;
 }
 
@@ -733,7 +913,7 @@ function renderShopForm(){
   </select></div>
   <div class="field"><label>Shop phone number</label><input name="phone" required type="tel" placeholder="+2519XXXXXXXX"></div>
   <div class="field"><label>Shop Telegram username</label><input name="telegram" maxlength="33" placeholder="@yourshop"></div>
-  <div class="field"><label>Neighborhood</label><input name="neighborhood" required maxlength="80"></div>
+  <div class="field"><label>Neighborhood</label><input name="neighborhood" list="shopHoodList" required maxlength="80"><datalist id="shopHoodList">${NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">`).join("")}</datalist></div>
   <div class="field"><label>About your shop</label><textarea name="description" maxlength="1000"></textarea></div>
   <button class="btn primary">Submit shop</button>
  </form>`;
@@ -743,28 +923,41 @@ function renderShopForm(){
 async function renderDashboard(){
  if(!state.user)return renderAccount();
  const [products,shops]=await Promise.all([
-  db.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(100),
-  db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id)
+  withTimeout(db.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(100)),
+  withTimeout(db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id))
  ]);
  app.innerHTML=`
  <h1>Seller dashboard</h1>
- <p class="sub">Manage your products and storefronts.</p>
+ <p class="sub">Manage your products, availability and storefronts.</p>
  <div class="row"><a class="btn primary" href="#/post">Publish product</a><a class="btn" href="#/shop-register">Register shop</a></div>
  <h2>My products</h2>
- <div class="table-wrap"><table><thead><tr><th>Product</th><th>Status</th><th>Availability</th><th>Views</th></tr></thead><tbody>
- ${(products.data||[]).map(p=>`<tr><td>${escapeHTML(p.title)}</td><td>${escapeHTML(p.listing_status)}</td><td>${escapeHTML(p.availability||"")}</td><td>${Number(p.view_count||0)}</td></tr>`).join("")||'<tr><td colspan="4">No products yet.</td></tr>'}
+ <div class="table-wrap"><table><thead><tr><th>Product</th><th>Status</th><th>Availability</th><th>Views</th><th>Actions</th></tr></thead><tbody>
+ ${(products?.data||[]).map(p=>{
+  const nextAvail=p.availability==="sold"?"in_stock":"sold";
+  const nextLabel=p.availability==="sold"?"Mark in stock":"Mark sold";
+  return `<tr>
+   <td>${escapeHTML(p.title)}</td>
+   <td>${escapeHTML(p.listing_status)}</td>
+   <td>${escapeHTML(p.availability||"in_stock")}</td>
+   <td>${Number(p.view_count||0)}</td>
+   <td><div class="row">
+    <button class="btn small" data-action="seller-avail" data-id="${escapeHTML(p.id)}" data-avail="${nextAvail}">${nextLabel}</button>
+    <button class="btn small danger" data-action="seller-archive" data-id="${escapeHTML(p.id)}">Archive</button>
+   </div></td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="5">No products yet.</td></tr>'}
  </tbody></table></div>
  <h2>My shops</h2>
- <div class="grid shop-grid">${(shops.data||[]).map(shopCard).join("")||'<div class="empty">No shops yet.</div>'}</div>
+ <div class="grid shop-grid">${(shops?.data||[]).map(shopCard).join("")||'<div class="empty">No shops yet.</div>'}</div>
  `;
 }
 
 /* FAVORITES */
 async function renderFavorites(){
  if(!state.user)return renderAccount();
- const {data,error}=await db.from("product_favorites").select("product_id").eq("user_id",state.user.id);
- if(error)return fail("Favorites",error);
- const ids=(data||[]).map(x=>x.product_id);
+ const res=await withTimeout(db.from("product_favorites").select("product_id").eq("user_id",state.user.id));
+ if(res?.error)return fail("Favorites",res.error);
+ const ids=(res?.data||[]).map(x=>x.product_id);
  const products=state.products.filter(p=>ids.includes(p.id));
  app.innerHTML=`<h1>Saved products</h1><div class="grid">${products.map(productCard).join("")||'<div class="empty">No saved products yet.</div>'}</div>`;
 }
@@ -793,6 +986,7 @@ async function requestOrder(productId){
 
 /* GOOGLE AUTHENTICATION */
 async function signIn(){
+ if(!db)return;
  const {error}=await db.auth.signInWithOAuth({
   provider:"google",
   options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}
@@ -800,6 +994,7 @@ async function signIn(){
  if(error)fail("Google sign-in",error);
 }
 async function signOut(){
+ if(!db)return;
  const {error}=await db.auth.signOut();
  if(error)fail("Sign out",error);
  state.user=null;state.profile=null;state.isAdmin=false;
@@ -807,49 +1002,180 @@ async function signOut(){
 }
 
 /* ADMIN CENTER */
-async function renderAdmin(){
- if(!state.isAdmin){
-  app.innerHTML='<div class="empty">Administrator access is required.</div>';
-  return;
- }
+const ADMIN_TABS=[
+ ["admin","Overview"],
+ ["admin-users","Users"],
+ ["admin-products","Products"],
+ ["admin-shops","Shops"],
+ ["admin-community","Addis Neger"],
+ ["admin-orders","Order requests"],
+ ["admin-jobs","Job applications"]
+];
+
+function renderAdminShell(activeRoute){
  app.innerHTML=`
  <h1>Super Admin Center</h1>
  <p class="sub">Restricted platform administration.</p>
  <div class="tabs">
-  <a href="#/admin">Overview</a>
-  <a href="#/admin-users">Users</a>
-  <a href="#/admin-products">Products</a>
-  <a href="#/admin-shops">Shops</a>
-  <a href="#/admin-community">Addis Neger</a>
-  <a href="#/admin-orders">Order requests</a>
-  <a href="#/admin-jobs">Job applications</a>
+  ${ADMIN_TABS.map(([r,label])=>`<a href="#/${escapeHTML(r)}" class="${r===activeRoute?"active":""}">${escapeHTML(label)}</a>`).join("")}
  </div>
  <div id="adminContent" class="loading">Loading administration data…</div>
  `;
+}
 
- const {count:users}=await db.from("profiles").select("*",{count:"exact",head:true});
- const {count:products}=await db.from("products").select("*",{count:"exact",head:true});
- const {count:shops}=await db.from("shops").select("*",{count:"exact",head:true});
- $("#adminContent").innerHTML=`
-  <div class="grid">
-   <div class="card"><h2>${users??"—"}</h2><div class="muted">Profiles</div></div>
-   <div class="card"><h2>${products??"—"}</h2><div class="muted">Products</div></div>
-   <div class="card"><h2>${shops??"—"}</h2><div class="muted">Shops</div></div>
+function requireAdmin(){
+ if(!state.isAdmin){
+  app.innerHTML='<div class="empty">Administrator access is required.</div>';
+  return false;
+ }
+ return true;
+}
+
+async function renderAdmin(){
+ if(!requireAdmin())return;
+ renderAdminShell("admin");
+ const [usersRes,productsRes,shopsRes]=await Promise.all([
+  withTimeout(db.from("profiles").select("*",{count:"exact",head:true})),
+  withTimeout(db.from("products").select("*",{count:"exact",head:true})),
+  withTimeout(db.from("shops").select("*",{count:"exact",head:true}))
+ ]);
+ const host=$("#adminContent");
+ if(!host)return;
+ host.innerHTML=`
+  <div class="grid shop-grid">
+   <div class="card"><h2>${usersRes?.count??"—"}</h2><div class="muted">Profiles</div></div>
+   <div class="card"><h2>${productsRes?.count??"—"}</h2><div class="muted">Products</div></div>
+   <div class="card"><h2>${shopsRes?.count??"—"}</h2><div class="muted">Shops</div></div>
   </div>
   <p class="muted">Use the administration tabs to review records. Database RLS and server-side checks remain authoritative.</p>
  `;
 }
 
-async function renderAdminTable(table,columns,hostId){
- if(!state.isAdmin)return;
- const host=$(hostId);
+async function renderAdminTable({activeRoute,table,orderCol="created_at",columns,actions}){
+ if(!requireAdmin())return;
+ renderAdminShell(activeRoute);
+ const host=$("#adminContent");
  if(!host)return;
- const {data,error}=await db.from(table).select("*").order("created_at",{ascending:false}).limit(100);
- if(error){host.innerHTML='<div class="empty">Could not load records. Check administrator policies.</div>';return fail(table,error);}
+
+ const res=await withTimeout(db.from(table).select("*").order(orderCol,{ascending:false}).limit(100));
+ if(res?.error){
+  host.innerHTML='<div class="empty">Could not load records. Check administrator policies.</div>';
+  return fail(table,res.error);
+ }
+
+ const rows=res?.data||[];
+ const totalCols=columns.length+(actions?.length?1:0);
  host.innerHTML=`<div class="table-wrap"><table>
- <thead><tr>${columns.map(c=>`<th>${escapeHTML(c.label)}</th>`).join("")}</tr></thead>
- <tbody>${(data||[]).map(row=>`<tr>${columns.map(c=>`<td>${escapeHTML(row[c.key]??"")}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="8">No records.</td></tr>'}</tbody>
- </table></div>`;
+ <thead><tr>${columns.map(c=>`<th>${escapeHTML(c.label)}</th>`).join("")}${actions?.length?"<th>Actions</th>":""}</tr></thead>
+ <tbody>${rows.map(row=>`<tr>
+  ${columns.map(c=>`<td>${escapeHTML(c.format?c.format(row[c.key],row):(row[c.key]??""))}</td>`).join("")}
+  ${actions?.length?`<td><div class="row">${actions.map(act=>`
+   <button class="btn small ${act.danger?"danger":""}" data-action="admin-mutate" data-table="${escapeHTML(table)}" data-id="${escapeHTML(row.id)}" data-field="${escapeHTML(act.field)}" data-value="${escapeHTML(act.value)}" data-route="${escapeHTML(activeRoute)}">${escapeHTML(act.label)}</button>
+  `).join("")}</div></td>`:""}
+ </tr>`).join("")||`<tr><td colspan="${totalCols}">No records.</td></tr>`}
+ </tbody></table></div>`;
+}
+
+function renderAdminUsers(){
+ return renderAdminTable({
+  activeRoute:"admin-users",
+  table:"profiles",
+  orderCol:"updated_at",
+  columns:[
+   {key:"full_name",label:"Name"},
+   {key:"phone_e164",label:"Phone"},
+   {key:"telegram_username",label:"Telegram"},
+   {key:"role",label:"Role"},
+   {key:"updated_at",label:"Updated",format:fmtDate}
+  ]
+ });
+}
+
+function renderAdminProducts(){
+ return renderAdminTable({
+  activeRoute:"admin-products",
+  table:"products",
+  columns:[
+   {key:"title",label:"Title"},
+   {key:"price_etb",label:"Price",format:money},
+   {key:"listing_status",label:"Status"},
+   {key:"neighborhood",label:"Neighborhood"},
+   {key:"view_count",label:"Views"}
+  ],
+  actions:[
+   {label:"Activate",field:"listing_status",value:"active"},
+   {label:"Hide",field:"listing_status",value:"archived",danger:true}
+  ]
+ });
+}
+
+function renderAdminShops(){
+ return renderAdminTable({
+  activeRoute:"admin-shops",
+  table:"shops",
+  columns:[
+   {key:"name",label:"Shop"},
+   {key:"neighborhood",label:"Neighborhood"},
+   {key:"verification_status",label:"Verification"},
+   {key:"shop_status",label:"Status"},
+   {key:"created_at",label:"Created",format:fmtDate}
+  ],
+  actions:[
+   {label:"Verify",field:"verification_status",value:"verified"},
+   {label:"Unverify",field:"verification_status",value:"unverified",danger:true}
+  ]
+ });
+}
+
+function renderAdminCommunity(){
+ return renderAdminTable({
+  activeRoute:"admin-community",
+  table:"community_posts",
+  columns:[
+   {key:"post_type",label:"Type"},
+   {key:"job_title",label:"Job Title"},
+   {key:"location_text",label:"Location"},
+   {key:"status",label:"Status"},
+   {key:"like_count",label:"Likes"}
+  ],
+  actions:[
+   {label:"Publish",field:"status",value:"published"},
+   {label:"Archive",field:"status",value:"archived",danger:true}
+  ]
+ });
+}
+
+function renderAdminOrders(){
+ return renderAdminTable({
+  activeRoute:"admin-orders",
+  table:"order_requests",
+  columns:[
+   {key:"quantity",label:"Qty"},
+   {key:"status",label:"Status"},
+   {key:"message",label:"Message"},
+   {key:"created_at",label:"Created",format:fmtDate}
+  ],
+  actions:[
+   {label:"Complete",field:"status",value:"completed"},
+   {label:"Cancel",field:"status",value:"cancelled",danger:true}
+  ]
+ });
+}
+
+function renderAdminJobs(){
+ return renderAdminTable({
+  activeRoute:"admin-jobs",
+  table:"job_applications",
+  columns:[
+   {key:"status",label:"Status"},
+   {key:"message",label:"Note"},
+   {key:"created_at",label:"Applied",format:fmtDate}
+  ],
+  actions:[
+   {label:"Shortlist",field:"status",value:"shortlisted"},
+   {label:"Reject",field:"status",value:"rejected",danger:true}
+  ]
+ });
 }
 
 /* ROUTING */
@@ -857,26 +1183,56 @@ const pages={
  home:renderHome,
  explore:renderExplore,
  shops:renderShops,
- community:renderCommunity,
+ community:renderCommunityPage,
  account:renderAccount,
  profile:renderProfile,
  post:renderPostForm,
  "shop-register":renderShopForm,
  dashboard:renderDashboard,
  favorites:renderFavorites,
- admin:renderAdmin
+ admin:renderAdmin,
+ "admin-users":renderAdminUsers,
+ "admin-products":renderAdminProducts,
+ "admin-shops":renderAdminShops,
+ "admin-community":renderAdminCommunity,
+ "admin-orders":renderAdminOrders,
+ "admin-jobs":renderAdminJobs
 };
+
+function animateRoute(){
+ app.classList.remove("route-enter");
+ void app.offsetWidth;
+ app.classList.add("route-enter");
+}
 
 async function navigate(route){
  state.route=route;
  renderNavigation();
+ animateRoute();
  const page=pages[route]||renderHome;
  await page();
  renderNavigation();
+
+ if(state.pendingOpenProduct){
+  const pid=state.pendingOpenProduct;
+  state.pendingOpenProduct=null;
+  openProduct(pid);
+ }else if(state.pendingOpenShop){
+  const sid=state.pendingOpenShop;
+  state.pendingOpenShop=null;
+  openShop(sid);
+ }
 }
 
 function routeFromHash(){
- const route=(location.hash.replace(/^#\/?/,"").split("/")[0]||"home");
+ const raw=location.hash.replace(/^#\/?/,"");
+ const [pathPart,queryPart]=raw.split("?");
+ const route=(pathPart.split("/")[0]||"home");
+ if(queryPart){
+  const params=new URLSearchParams(queryPart);
+  if(params.get("product"))state.pendingOpenProduct=params.get("product");
+  if(params.get("shop"))state.pendingOpenShop=params.get("shop");
+ }
  navigate(route);
 }
 window.addEventListener("hashchange",routeFromHash);
@@ -895,13 +1251,24 @@ document.addEventListener("click",async event=>{
  if(action==="open-shop")return openShop(recordId);
  if(action==="register-shop"){location.hash="#/shop-register";return;}
  if(action==="request-order")return requestOrder(recordId);
+ if(action==="forward-card"){
+  const prod=state.products.find(p=>p.id===recordId);
+  return forwardMarketCard(prod);
+ }
+ if(action==="toggle-community-composer"){
+  state.communityComposerOpen=!state.communityComposerOpen;
+  const form=$("#communityForm");
+  if(form)form.classList.toggle("hidden",!state.communityComposerOpen);
+  target.textContent=state.communityComposerOpen?"Close post form":"+ Publish post";
+  return;
+ }
 
  if(action==="category"){
   location.hash="#/explore";
   setTimeout(()=>{
    const filter=$("#categoryFilter");
    if(filter){filter.value=recordId;filterProducts();}
-  },100);
+  },80);
   return;
  }
 
@@ -910,23 +1277,61 @@ document.addEventListener("click",async event=>{
   event.stopPropagation();
   if(!state.user)return signIn();
   const already=state.favorites.has(recordId);
+  already?state.favorites.delete(recordId):state.favorites.add(recordId);
+  target.textContent=already?"♡":"♥";
   const result=already
    ?await db.from("product_favorites").delete().eq("user_id",state.user.id).eq("product_id",recordId)
    :await db.from("product_favorites").insert({user_id:state.user.id,product_id:recordId});
-  if(result.error)return fail("Favorite",result.error);
-  already?state.favorites.delete(recordId):state.favorites.add(recordId);
-  target.textContent=already?"♡":"♥";
+  if(result.error){
+   already?state.favorites.add(recordId):state.favorites.delete(recordId);
+   target.textContent=already?"♥":"♡";
+   return fail("Favorite",result.error);
+  }
   return;
  }
 
  if(action==="like-post"){
   if(!state.user)return signIn();
-  const {error}=await db.from("community_post_likes")
-   .upsert({post_id:recordId,user_id:state.user.id},{onConflict:"post_id,user_id"});
-  if(error)return fail("Like",error);
-  notify("Post liked.");
-  await loadCommunity(state.route==="home");
+  const wasLiked=state.liked.has(recordId);
+  const post=state.community.find(p=>p.id===recordId);
+  const prevCount=post?Number(post.like_count||0):0;
+  if(post)post.like_count=Math.max(0,prevCount+(wasLiked?-1:1));
+  wasLiked?state.liked.delete(recordId):state.liked.add(recordId);
+  renderCommunityFeed(state.route==="home");
+
+  const res=wasLiked
+   ?await db.from("community_post_likes").delete().eq("post_id",recordId).eq("user_id",state.user.id)
+   :await db.from("community_post_likes").upsert({post_id:recordId,user_id:state.user.id},{onConflict:"post_id,user_id"});
+  if(res.error){
+   if(post)post.like_count=prevCount;
+   wasLiked?state.liked.add(recordId):state.liked.delete(recordId);
+   renderCommunityFeed(state.route==="home");
+   return fail("Like",res.error);
+  }
+  if(post){
+   await db.from("community_posts").update({like_count:post.like_count}).eq("id",recordId);
+  }
   return;
+ }
+
+ if(action==="seller-avail"){
+  if(!state.user)return signIn();
+  const avail=target.dataset.avail;
+  if(!["in_stock","sold"].includes(avail))return;
+  const {error}=await db.from("products").update({availability:avail}).eq("id",recordId).eq("seller_id",state.user.id);
+  if(error)return fail("Availability",error);
+  notify("Availability updated.");
+  await loadMarketplace();
+  return renderDashboard();
+ }
+
+ if(action==="seller-archive"){
+  if(!state.user)return signIn();
+  const {error}=await db.from("products").update({listing_status:"archived"}).eq("id",recordId).eq("seller_id",state.user.id);
+  if(error)return fail("Archive product",error);
+  notify("Product archived.");
+  await loadMarketplace();
+  return renderDashboard();
  }
 
  if(action==="apply-job"){
@@ -952,6 +1357,20 @@ document.addEventListener("click",async event=>{
   notify("Request status updated.");
   renderAccount();
   return;
+ }
+
+ if(action==="admin-mutate"){
+  if(!requireAdmin())return;
+  const table=target.dataset.table;
+  const field=target.dataset.field;
+  const value=target.dataset.value;
+  const backRoute=target.dataset.route||"admin";
+  if(!["products","shops","community_posts","order_requests","job_applications"].includes(table))return;
+  const {error}=await db.from(table).update({[field]:value}).eq("id",recordId);
+  if(error)return fail("Admin update",error);
+  notify("Record updated.");
+  if(table==="products"||table==="shops")await loadMarketplace();
+  return navigate(backRoute);
  }
 });
 
@@ -1033,7 +1452,11 @@ document.addEventListener("submit",async event=>{
   if(error)return fail("Community post",error);
   notify("Your post has been published.");
   form.reset();
-  return loadCommunity(false);
+  state.communityComposerOpen=false;
+  form.classList.add("hidden");
+  const toggleBtn=$('[data-action="toggle-community-composer"]');
+  if(toggleBtn)toggleBtn.textContent="+ Publish post";
+  return loadCommunity(false,true);
  }
 
  if(form.id==="orderForm"){
@@ -1061,15 +1484,16 @@ document.addEventListener("submit",async event=>{
   const values=new FormData(form);
   const files=[...(form.querySelector('[name="photos"]').files||[])];
   if(files.length<1||files.length>10)return notify("Add between 1 and 10 photos.");
-  const allowed=["image/jpeg","image/png","image/webp"];
-  if(files.some(f=>!allowed.includes(f.type)||f.size>5*1024*1024))
-   return notify("Photos must be JPG, PNG or WebP and under 5 MB each.");
 
   const button=form.querySelector("button[type=submit],button:not([type])");
   button.disabled=true;
 
   try{
-   /* Server-side function must enforce role, ownership and posting limits. */
+   const compressed=[];
+   for(const f of files){
+    compressed.push(await compressImage(f));
+   }
+
    const productPayload={
     title:String(values.get("title")||"").trim(),
     price_etb:values.get("pricing")==="free"?0:Number(values.get("price")||0),
@@ -1089,11 +1513,11 @@ document.addEventListener("submit",async event=>{
    const productId=created?.product_id||created?.id;
    if(!productId)throw new Error("The product service did not return a product ID.");
 
-   for(let index=0;index<files.length;index++){
-    const file=files[index];
-    const path=`${state.user.id}/${productId}/${crypto.randomUUID()}.${file.type.split("/")[1]}`;
-    const upload=await db.storage.from(CONFIG.bucket).upload(path,file,{
-     contentType:file.type,upsert:false
+   for(let index=0;index<compressed.length;index++){
+    const item=compressed[index];
+    const path=`${state.user.id}/${productId}/${crypto.randomUUID()}.${item.ext}`;
+    const upload=await db.storage.from(CONFIG.bucket).upload(path,item.blob,{
+     contentType:item.type,upsert:false
     });
     if(upload.error)throw upload.error;
 
@@ -1125,15 +1549,15 @@ document.addEventListener("input",event=>{
   const q=event.target.value.toLowerCase();
   const host=$("#shopGrid");
   if(host)host.innerHTML=state.shops.filter(s=>
-   (s.name+" "+(s.description||"")).toLowerCase().includes(q)
+   (s.name+" "+(s.description||"")+" "+(s.neighborhood||"")).toLowerCase().includes(q)
   ).map(shopCard).join("")||'<div class="empty">No matching shops.</div>';
  }
 
- if(event.target.id==="communitySearch")renderCommunity(false);
+ if(event.target.id==="communitySearch")renderCommunityFeed(false);
 });
 document.addEventListener("change",event=>{
- if(event.target.id==="categoryFilter"||event.target.id==="productSort")filterProducts();
- if(event.target.id==="communityType")renderCommunity(false);
+ if(["categoryFilter","neighborhoodFilter","productSort"].includes(event.target.id))filterProducts();
+ if(["communityType","communityHood"].includes(event.target.id))renderCommunityFeed(false);
 });
 
 $("#globalSearch").addEventListener("keydown",event=>{
@@ -1142,7 +1566,7 @@ $("#globalSearch").addEventListener("keydown",event=>{
   setTimeout(()=>{
    const search=$("#productSearch");
    if(search){search.value=event.target.value;filterProducts();}
-  },100);
+  },80);
  }
 });
 
@@ -1154,21 +1578,29 @@ $("#authButton").addEventListener("click",()=>{
 });
 
 /* AUTH STATE */
-db.auth.onAuthStateChange((event)=>{
- if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
-  setTimeout(async()=>{
-   await loadIdentity();
-   if(event!=="TOKEN_REFRESHED")routeFromHash();
-  },0);
- }
-});
+if(db){
+ db.auth.onAuthStateChange((event)=>{
+  if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
+   setTimeout(async()=>{
+    await loadIdentity();
+    if(event!=="TOKEN_REFRESHED")routeFromHash();
+   },0);
+  }
+ });
+}
 
 /* START */
 (async function start(){
  renderNavigation();
- await loadIdentity();
- await loadMarketplace();
+ restoreCache();
  routeFromHash();
+
+ await Promise.allSettled([
+  loadIdentity(),
+  loadMarketplace()
+ ]);
+
+ await navigate(state.route);
 })();
 </script>
 </body>
