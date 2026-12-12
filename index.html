@@ -1,1607 +1,962 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f97316">
-<meta name="description" content="DireGebeya (ድሬ ገበያ) — discover products, shops and opportunities across Dire Dawa and Ethiopia.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://rcbwsmghwodmhdyskgwf.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://t.me; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://rcbwsmghwodmhdyskgwf.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://rcbwsmghwodmhdyskgwf.supabase.co wss://rcbwsmghwodmhdyskgwf.supabase.co https://cdn.jsdelivr.net; base-uri 'self';">
-<title>DireGebeya (ድሬ ገበያ) | Your City, Your Marketplace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>DireGebeya — Buy, sell and ask in Dire Dawa</title>
+<meta name="description" content="Local products, shops and community requests in Dire Dawa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f5;--surface:#fff;--surface2:#eaf0ed;--text:#14231f;--muted:#66766f;--line:#dce5e0;--orange:#f97316;--orange2:#ea580c;--green:#16834a;--red:#dc2626;--shadow:0 12px 35px #10251b12;--ease:cubic-bezier(.22,1,.36,1)}
-[data-theme=dark]{--bg:#0a0f0d;--surface:#121b17;--surface2:#192520;--text:#edf5ef;--muted:#9aaca1;--line:#26362e;--orange:#fb923c;--orange2:#f97316;--green:#4ade80;--red:#f87171;--shadow:0 12px 35px #0009}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{touch-action:pan-y;overscroll-behavior-y:contain}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Inter",system-ui,sans-serif;transition:background .22s var(--ease),color .22s var(--ease)}
-h1,h2,h3,.brand,.price{font-family:"Space Grotesk","Inter",sans-serif;font-variant-numeric:tabular-nums}
-button,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}
-button,a{cursor:pointer;touch-action:manipulation}
-a{text-decoration:none;color:var(--orange)}
-button:disabled{opacity:.55;cursor:wait}
-input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);outline:none;transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
-input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f9731620}
-textarea{min-height:100px;resize:vertical}
-button{border:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-weight:700;color:var(--text);min-height:40px;transition:transform .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
-.btn:hover{border-color:var(--orange);color:var(--orange)}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:white}
-.btn.primary:hover{background:var(--orange2);border-color:var(--orange2);color:white}
-.btn.danger{color:var(--red)}
-.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
-header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.header{max-width:1200px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;min-height:64px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:18px;font-weight:700;white-space:nowrap}
-.brand-am{font-size:13px;font-weight:700;color:var(--orange);margin-left:4px}
-.logo{width:36px;height:36px;border-radius:11px;background:var(--orange);color:white;display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
-.brand:hover .logo{transform:rotate(-4deg) scale(1.04)}
-nav.desktop{display:flex;gap:4px;margin-left:10px}
-nav a{padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:700;transition:background .16s var(--ease),color .16s var(--ease)}
-nav a.active,nav a:hover{background:var(--surface2);color:var(--orange)}
-.spacer{flex:1}
-.container{max-width:1200px;margin:auto;padding:20px 16px 105px}
-.route-enter{animation:routeIn .22s var(--ease) both}
-@keyframes routeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:28px;line-height:1.2;margin:4px 0}
-h2{font-size:19px;margin:24px 0 11px}
-h3{font-size:16px;margin:8px 0}
-.sub,.muted{color:var(--muted)}
-.sub{margin:4px 0 16px}
-.hero{position:relative;overflow:hidden;padding:22px 22px;border-radius:18px;color:white;background:linear-gradient(120deg,#c94b0c,#f97316 65%,#fb923c);box-shadow:var(--shadow)}
-.hero h1{font-size:clamp(23px,3.8vw,34px);max-width:620px;margin:0 0 6px}
-.hero p{max-width:520px;margin:0 0 12px;font-size:14px}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.shop-grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
-.product{padding:0;overflow:hidden;cursor:pointer;position:relative}
-.product:hover,.shop-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--orange)}
-.product:active,.shop-card:active{transform:scale(.985)}
-.product-image{aspect-ratio:1;background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-size:36px}
-.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .28s var(--ease)}
-.product:hover .product-image img{transform:scale(1.04)}
-.product-info{padding:10px}
-.product-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price{font-weight:700;color:var(--orange);margin:3px 0}
-.fav{position:absolute;right:8px;top:8px;border-radius:50%;background:var(--surface);padding:7px;color:var(--red);box-shadow:0 4px 12px #0002;transition:transform .18s var(--ease)}
-.fav:active{transform:scale(1.2)}
-.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--surface2);font-size:11px;font-weight:700}
-.pill.good{color:var(--green)}
-.form{display:grid;gap:12px;animation:routeIn .18s var(--ease) both}
-.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:15px 0}
-.shop-card{display:flex;gap:12px;align-items:center;cursor:pointer}
-.avatar{width:46px;height:46px;flex:none;border-radius:13px;background:var(--surface2);display:grid;place-items:center;color:var(--orange);font-weight:700}
-.post{margin:12px 0}
-.post-head{display:flex;gap:10px;align-items:center}
-.post-body{white-space:pre-wrap;margin:12px 0}
-.post-type{color:var(--orange);font-size:11px;font-weight:700;text-transform:uppercase}
-.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
-.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0;padding-bottom:4px}
-.tabs a{white-space:nowrap;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;font-weight:700;color:var(--muted);transition:all .16s var(--ease)}
-.tabs a.active{background:var(--surface2);color:var(--orange);border-color:var(--orange)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);background:var(--surface2)}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
-.bottom{display:none}
-.modal{position:fixed;inset:0;background:#0009;z-index:60;display:none;align-items:center;justify-content:center;padding:15px;opacity:0;transition:opacity .18s var(--ease)}
-.modal.open{display:flex;opacity:1}
-.modal-content{width:min(550px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:19px;padding:20px;transform:translateY(12px) scale(.98);transition:transform .22s var(--ease)}
-.modal.open .modal-content{transform:none}
-.toast{position:fixed;z-index:90;bottom:90px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--text);color:var(--bg);border-radius:12px;max-width:90%;box-shadow:var(--shadow);animation:toastIn .2s var(--ease) both}
-@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-.hidden{display:none!important}
-.loading{padding:35px;text-align:center;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+:root{--bg:#f2f5f4;--s:#fff;--s2:#e8eeec;--tx:#10211f;--mu:#5d6f6c;--ln:#dbe4e1;--ac:#0f766e;--ac2:#0b5f58;--on:#fff;--sun:#f59e0b;--ok:#15803d;--bad:#dc2626;--sh:0 1px 2px rgba(16,33,31,.06),0 12px 32px -12px rgba(16,33,31,.14);color-scheme:light}
+[data-theme=dark]{--bg:#0b1311;--s:#121c1a;--s2:#1b2926;--tx:#e9f3f0;--mu:#93a8a3;--ln:#25352f;--ac:#2dd4bf;--ac2:#14b8a6;--on:#04201c;--sh:0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}
+[data-theme=blue]{--bg:#050912;--s:#0b1426;--s2:#13203a;--tx:#e8f0ff;--mu:#8fa3c4;--ln:#1e3052;--ac:#3b82f6;--ac2:#2563eb;--on:#fff;--sh:0 12px 32px -12px rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ac);text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hid{display:none!important}
+.ic{width:20px;height:20px;flex:none}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+.top>div{max-width:1180px;margin:auto;height:62px;display:flex;align-items:center;gap:14px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--tx);letter-spacing:-.3px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:800}
+.nav{display:flex;gap:2px;margin-left:10px}
+.nav a{padding:8px 12px;border-radius:9px;color:var(--mu);font-weight:600}
+.nav a:hover,.nav a.on{color:var(--tx);background:var(--s2)}
+.sp{flex:1}
+.gs{max-width:300px;width:100%}
+input,select,textarea{background:var(--s);border:1px solid var(--ln);border-radius:11px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+textarea{min-height:90px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--ln);background:var(--s);border-radius:11px;padding:9px 15px;font-weight:700;min-height:40px;transition:.15s}
+.btn:hover{background:var(--s2)}
+.btn.pri{background:var(--ac);color:var(--on);border-color:transparent}
+.btn.pri:hover{background:var(--ac2)}
+.btn.sm{min-height:32px;padding:4px 11px;font-size:13px}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 110px}
+h1.t{font-size:28px;letter-spacing:-.6px;margin:2px 0 4px}
+h2{font-size:19px;margin:30px 0 12px;letter-spacing:-.3px}
+p.sub{color:var(--mu);margin:0 0 18px}
+.hero{border-radius:24px;padding:44px 36px;background:radial-gradient(900px 300px at 90% -10%,color-mix(in srgb,var(--sun) 35%,transparent),transparent),linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);box-shadow:var(--sh)}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-1.6px;margin:0 0 12px;max-width:620px}
+.hero p{max-width:480px;opacity:.9;margin:0 0 22px}
+.hero .btn{border-color:transparent}
+.hero .pri{background:#fff;color:#0b3b37}
+.hero .ghost{background:rgba(255,255,255,.16);color:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.end{justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ln);background:var(--s);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:600}
+.chip:hover,.chip.on{border-color:var(--ac);color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.grid.shg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{background:var(--s);border:1px solid var(--ln);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;transition:.16s}
+.pc:hover,.pc:focus-visible{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln))}
+.pi{position:relative;aspect-ratio:1/1;background:var(--s2);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:cover}
+.pb{padding:8px 10px 10px}
+.pt{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp{font-weight:800;color:var(--ac);font-size:13.5px;margin:2px 0}
+.pm{font-size:11.5px;color:var(--mu)}
+.fav{position:absolute;top:6px;right:6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:color-mix(in srgb,var(--s) 90%,transparent);display:grid;place-items:center;color:var(--mu)}
+.fav.on{color:var(--bad)}
+.fav.on .ic{fill:currentColor}
+.fav .ic{width:14px;height:14px}
+.spt{position:absolute;left:6px;bottom:6px;background:var(--sun);color:#3b2400;font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;z-index:1}
+.vt{display:inline-flex;align-items:center;background:var(--ac);color:var(--on);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
+.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--s2)}
+.bd.un{background:var(--s2);color:var(--mu);font-size:11px}
+.bd.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.bd.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.bd.wn{background:color-mix(in srgb,var(--sun) 24%,transparent);color:#a16207}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.shop{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:13px;background:var(--s2);display:grid;place-items:center;font-weight:800;color:var(--ac);flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start}
+.ask{padding:16px;border-bottom:1px solid var(--ln)}
+.ask:last-child{border:0}
+.ask p{margin:6px 0;white-space:pre-wrap}
+.fl{display:grid;gap:12px}
+.f2{grid-template-columns:1fr 1fr}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin-bottom:5px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0 18px}
+.empty{text-align:center;color:var(--mu);padding:38px 16px;border:1px dashed var(--ln);border-radius:16px;grid-column:1/-1}
+.skel{height:92px;border-radius:14px;background:linear-gradient(90deg,var(--s2),var(--s),var(--s2));background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin:12px 0 18px;scrollbar-width:none}
+.tabs a{padding:10px 14px;color:var(--mu);font-weight:700;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a.on{color:var(--ac);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.stat{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:28px;letter-spacing:-1px}
+.stat span{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--s)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mu);font-size:12.5px;background:var(--s2)}
+tr:last-child td{border:0}
+.mb{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.mb.open{display:flex}
+.md{width:min(100%,540px);max-height:90vh;overflow:auto;background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:var(--sh);animation:pop .18s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.md h3{margin:0 0 12px;font-size:20px}
+.dimg{aspect-ratio:4/3;border-radius:14px;background:var(--s2);overflow:hidden;display:grid;place-items:center;font-size:70px;margin-bottom:14px}
+.dimg img{width:100%;height:100%;object-fit:contain}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 17px;border-radius:12px;z-index:90;font-weight:600;font-size:14px;max-width:92vw;box-shadow:var(--sh)}
+.toast.err{background:var(--bad);color:#fff}
+.bn{display:none}
+@media(max-width:820px){
+  .nav,.gs{display:none}
+  .cols{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters input{grid-column:1/-1}
+  .hero{padding:30px 22px}
+  .f2{grid-template-columns:1fr}
+  .bn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--s);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+  .bn a{display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mu);font-size:11px;font-weight:700;padding:4px 10px}
+  .bn a.on{color:var(--ac)}
 }
-@media(max-width:800px){
- nav.desktop,.desktop-search{display:none}
- .brand-am{display:none}
- .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}
- .bottom a{display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:var(--muted);padding:4px;transition:color .16s var(--ease),transform .16s var(--ease)}
- .bottom a.active{color:var(--orange);transform:translateY(-1px)}
- .filters{grid-template-columns:1fr 1fr}
- .filters input{grid-column:1/-1}
- .two{grid-template-columns:1fr}
- .hero{padding:18px 16px}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div class="header">
-  <a class="brand" href="#/home"><span class="logo">D</span><span>DireGebeya<span class="brand-am">ድሬ ገበያ</span></span></a>
-  <nav class="desktop" id="desktopNav"></nav>
-  <span class="spacer"></span>
-  <input class="desktop-search" id="globalSearch" type="search" placeholder="Search products">
-  <button class="btn small" id="themeButton" aria-label="Toggle theme">☾</button>
-  <button class="btn primary small" id="authButton">Sign in</button>
- </div>
-</header>
-
-<main class="container" id="app"><div class="loading">Loading DireGebeya…</div></main>
-<nav class="bottom" id="bottomNav"></nav>
-<div class="modal" id="modal"><div class="modal-content" id="modalContent"></div></div>
-<div id="toast" class="toast hidden" role="status"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<header class="top"><div>
+  <a class="brand" href="#/home"><span class="logo">D</span>DireGebeya</a>
+  <nav class="nav" id="nav"></nav><span class="sp"></span>
+  <input class="gs" id="gs" type="search" placeholder="Search products" aria-label="Search products">
+  <button class="btn sm hid" id="adminBtn" data-act="admin">Admin</button>
+  <button class="btn sm" data-act="theme" id="themeBtn" aria-label="Change theme"></button>
+  <button class="btn pri sm" id="authBtn" data-act="login">Sign in</button>
+</div></header>
+<main class="wrap" id="v"></main>
+<nav class="bn" id="bn"></nav>
+<div class="mb" id="mb"><div class="md" id="md"></div></div>
+<div class="toast hid" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 "use strict";
-
-const CONFIG={
- url:"https://rcbwsmghwodmhdyskgwf.supabase.co",
- anonKey:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",
- bucket:"product-images",
- cacheKey:"diregebeya-cache-v1",
- communityTtlMs:60000,
- netTimeoutMs:4500
-};
-
-const NEIGHBORHOODS=[
- "Kezira","Sabian","Ashewa","Kafira","Taiwan","Konel","Gendekore","Legehare","Megala","Biyo Awale"
-];
-
-const db=window.supabase?window.supabase.createClient(CONFIG.url,CONFIG.anonKey,{
- auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-}):null;
-
+const CFG={url:"https://rcbwsmghwodmhdyskgwf.supabase.co",key:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",bucket:"product-images"};
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=s=>document.querySelector(s);
-const app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"ETB "+Number(n||0).toLocaleString("en-US");
+const date=d=>d?new Date(d).toLocaleDateString():"—";
+const V=h=>{$("#v").innerHTML=h};
+const sk=n=>'<div class="skel"></div>'.repeat(n);
+const DEV=["localhost","127.0.0.1"].includes(location.hostname)||/[?&]debug/.test(location.search);
 
-function withTimeout(promise,ms=CONFIG.netTimeoutMs){
- return Promise.race([
-  promise,
-  new Promise(resolve=>setTimeout(()=>resolve({timedOut:true}),ms))
- ]);
-}
-
-const state={
- user:null,profile:null,isAdmin:false,
- products:[],shops:[],categories:[],locations:[],
- favorites:new Set(),community:[],communityAuthors:{},liked:new Set(),
- communityLoadedAt:0,pendingOpenProduct:null,pendingOpenShop:null,
- route:"home",theme:"light",communityComposerOpen:false,booted:false
+const S={
+  user:null,profile:null,admin:false,ready:false,route:"home",
+  cats:[],cities:[],products:[],shops:[],
+  favs:new Set(),sv:new Set(),seen:new Set(),
+  pub:{},promo:{p:new Set(),s:new Set()},pk:{},
+  f:{q:"",cat:"",sort:"new"},
+  ad:{page:0,q:"",kind:"dashboard",pst:"pending",svc:"promotion"},
+  asks:[],cm:{},nm:{}
 };
 
-const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
-const money=value=>"ETB "+Number(value||0).toLocaleString("en-US");
-const fmtDate=value=>value?new Date(value).toLocaleDateString():"";
-
-function safeUrl(raw,allowedPrefixes=[]){
- const str=String(raw||"").trim();
- if(!str)return "";
- if(str.startsWith("#/"))return str;
- try{
-  const u=new URL(str,location.origin);
-  if(u.protocol!=="https:"&&u.protocol!=="http:")return "";
-  if(allowedPrefixes.length&&!allowedPrefixes.some(p=>u.href.startsWith(p)))return "";
-  return u.href;
- }catch(_){return "";}
-}
-
-function notify(message){
- const box=$("#toast");
- box.textContent=message;
- box.classList.remove("hidden");
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>box.classList.add("hidden"),3500);
-}
-
-/* Forward market card ONLY: photo, name, price, address. Zero app or Supabase URLs. */
-async function forwardMarketCard(product){
- if(!product)return;
- const address=[product.neighborhood,cityName(product.city_id)].filter(Boolean).join(", ")||"Dire Dawa";
- const priceText=product.pricing_type==="free"?"Free":money(product.price_etb);
- const cardText=[
-  `Item: ${String(product.title||"").trim()}`,
-  `Price: ${priceText}`,
-  `Address: ${address}`
- ].join("\n");
-
- const imgUrl=productImage(product);
- if(imgUrl&&navigator.share){
-  try{
-   const res=await withTimeout(fetch(imgUrl),3000);
-   if(res&&res.ok){
-    const blob=await res.blob();
-    const ext=blob.type.includes("png")?"png":blob.type.includes("webp")?"webp":"jpg";
-    const file=new File([blob],`item.${ext}`,{type:blob.type||"image/jpeg"});
-    if(navigator.canShare?.({files:[file],text:cardText})){
-     await navigator.share({files:[file],text:cardText});
-     notify("Market card forwarded.");
-     return;
-    }
-   }
-  }catch(_){}
- }
-
- try{
-  if(navigator.clipboard?.writeText){
-   await navigator.clipboard.writeText(cardText);
-   notify("Market card copied (name, price, address).");
-   return;
+let confirmResolver=null;
+const IC={
+  home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4",
+  plus:"M12 5v14M5 12h14",
+  chat:"M4 5h16v11H9l-5 4z",
+  user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  heart:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const badge=s=>`<span class="bd ${/active|verified|approved|resolved|open/i.test(s)?"ok":/pending|new/i.test(s)?"wn":"bad"}">${esc(s||"—")}</span>`;
+const btn=(l,a,d={},c="")=>`<button class="btn sm ${c}" data-act="${a}" ${Object.entries(d).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${l}</button>`;
+const tg=u=>String(u||"").replace(/^@/,"").replace(/[^\w]/g,"").slice(0,32);
+const num=v=>{
+  let x=String(v||"").replace(/[^\d.,]/g,"").replace(/,/g,"");
+  if((x.match(/\./g)||[]).length>1)x=x.replace(/\./g,"");
+  const n=parseFloat(x);
+  return Number.isNaN(n)?null:n;
+};
+const vt=ok=>ok?'<span class="vt">✓ Verified</span>':'<span class="bd un">Unverified</span>';
+const isV=x=>x.verification_status==="verified"&&(!x.verified_until||new Date(x.verified_until)>Date.now());
+const shrink=f=>new Promise(r=>{
+  const i=new Image(),u=URL.createObjectURL(f);
+  i.onload=()=>{
+    const k=Math.min(1,1600/Math.max(i.width,i.height));
+    const c=document.createElement("canvas");
+    c.width=Math.round(i.width*k);
+    c.height=Math.round(i.height*k);
+    c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);
+    c.toBlob(b=>r(b||f),"image/jpeg",.82);
+  };
+  i.onerror=()=>{URL.revokeObjectURL(u);r(f)};
+  i.src=u;
+});
+document.addEventListener("focusout",e=>{
+  if(e.target.name==="price"){
+    const n=num(e.target.value);
+    if(n!==null)e.target.value=n.toLocaleString("en-US",{maximumFractionDigits:2});
   }
- }catch(_){}
- notify(cardText);
-}
-
-function fail(label,error){
- if(!error||error.timedOut||error.name==="AbortError")return;
- console.error(label,error);
- if(error?.code==="42501")notify("You do not have permission to perform this action.");
- else if(error?.code==="23505")notify("This record already exists.");
- else if(error?.code==="23514")notify("One of the submitted values is not accepted.");
- else notify("Something went wrong. Please try again.");
-}
-
-function showModal(html){
- $("#modalContent").innerHTML=html;
- $("#modal").classList.add("open");
-}
-function closeModal(){
- $("#modal").classList.remove("open");
- $("#modalContent").innerHTML="";
-}
-$("#modal").addEventListener("click",e=>{
- if(e.target.id==="modal")closeModal();
 });
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
+const tgl=u=>tg(u)?`<a target="_blank" rel="noopener" href="https://t.me/${tg(u)}">@${tg(u)}</a>`:"";
+
+let tt;
+function toast(m,e=false){
+  const t=$("#toast");
+  t.textContent=m;
+  t.className="toast"+(e?" err":"");
+  clearTimeout(tt);
+  tt=setTimeout(()=>t.classList.add("hid"),3600);
+}
+function fail(l,e){
+  console.error(l,e?.code,e?.message,e?.details,e?.hint);
+  const msg=e?.message||"";
+  toast((e?.code==="42501"?"You don't have permission to do that."
+    :e?.code==="23505"?"That record already exists."
+    :e?.code==="23514"?"One of the values is not accepted by the database."
+    :e?.code==="23502"?"A required field is missing."
+    :/JWT|expired/i.test(msg)?"Your session expired. Please sign in again."
+    :"That didn't work. Please try again.")+(DEV?` [${e?.code||""}] ${msg}`:""),true);
+}
+function modal(h){$("#md").innerHTML=h;$("#mb").classList.add("open")}
+function closeM(){
+  $("#mb").classList.remove("open");
+  if(confirmResolver){const r=confirmResolver;confirmResolver=null;r(false)}
+}
+const sure=m=>new Promise(r=>{
+  confirmResolver=r;
+  modal(`<h3>Please confirm</h3><p>${esc(m)}</p><div class="row end"><button class="btn" data-act="no">Cancel</button><button class="btn pri" data-act="yes">Confirm</button></div>`);
 });
+$("#mb").addEventListener("click",e=>{if(e.target.id==="mb")closeM()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
-function setTheme(theme){
- state.theme=theme==="dark"?"dark":"light";
- document.documentElement.dataset.theme=state.theme;
- $("#themeButton").textContent=state.theme==="dark"?"☀":"☾";
- try{localStorage.setItem("diregebeya-theme",state.theme)}catch(_){}
+/* theme */
+const TH=["light","dark","blue"],TI={light:"☀",dark:"☾",blue:"◈"};
+function theme(t){
+  if(!TH.includes(t))t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=t;
+  $("#themeBtn").textContent=TI[t];
+  try{localStorage.setItem("dg-theme",t)}catch(_){}
 }
-try{setTheme(localStorage.getItem("diregebeya-theme")||"light")}
-catch(_){setTheme("light")}
+let st=null;try{st=localStorage.getItem("dg-theme")}catch(_){}theme(st);
 
-function saveCache(){
- try{
-  localStorage.setItem(CONFIG.cacheKey,JSON.stringify({
-   categories:state.categories,
-   locations:state.locations,
-   shops:state.shops,
-   products:state.products.slice(0,24)
-  }));
- }catch(_){}
+/* identity */
+let run=0,prev="";
+async function identity(){
+  const r=++run;let pe=null;
+  const {data:{session}}=await sb.auth.getSession();
+  if(r!==run)return;
+  S.user=session?.user||null;S.profile=null;S.admin=false;S.favs=new Set();
+  if(S.user){
+    const [a,p,f]=await Promise.all([
+      sb.rpc("is_active_admin"),
+      sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle(),
+      sb.from("product_favorites").select("product_id").eq("user_id",S.user.id)
+    ]);
+    if(r!==run)return;
+    if(a.error){
+      console.error("is_active_admin",a.error.code,a.error.message);
+      const x=await sb.from("admin_users").select("user_id").eq("user_id",S.user.id).eq("is_active",true).maybeSingle();
+      S.admin=!x.error&&!!x.data;
+    }else S.admin=a.data===true;
+    pe=p.error;if(pe)fail("profiles",pe);else S.profile=p.data;
+    (f.data||[]).forEach(x=>S.favs.add(x.product_id));
+  }
+  S.ready=true;chrome();
+  if(S.user&&!pe&&(!S.profile||!S.profile.phone_e164))setup();
+  const key=(S.user?.id||"")+S.admin;
+  if(key!==prev){prev=key;route()}
 }
-
-function restoreCache(){
- try{
-  const raw=localStorage.getItem(CONFIG.cacheKey);
-  if(!raw)return false;
-  const parsed=JSON.parse(raw);
-  if(Array.isArray(parsed.categories))state.categories=parsed.categories;
-  if(Array.isArray(parsed.locations))state.locations=parsed.locations;
-  if(Array.isArray(parsed.shops))state.shops=parsed.shops;
-  if(Array.isArray(parsed.products))state.products=parsed.products;
-  return Boolean(state.products.length||state.shops.length||state.categories.length);
- }catch(_){return false;}
+function chrome(){
+  $("#authBtn").textContent=S.user?"Sign out":"Sign in";
+  $("#authBtn").dataset.act=S.user?"logout":"login";
+  $("#adminBtn").classList.toggle("hid",!S.admin);
+  const L=[["home","Home","home"],["explore","Explore","search"],["post","Sell","plus"],["shops","Shops","user"],["ask","Ask","chat"]];
+  $("#nav").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${l[1]}</a>`).join("")+(S.user?`<a href="#/dashboard" data-r="dashboard">Dashboard</a>`:"")+`<a href="#/profile" data-r="profile">Profile</a>`;
+  $("#bn").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}${l[1]}</a>`).join("");
+  mark();
 }
-
-async function compressImage(file){
- const allowed=["image/jpeg","image/png","image/webp"];
- if(!allowed.includes(file.type))throw new Error("Only JPG, PNG, or WebP images are allowed.");
- if(file.size>8*1024*1024)throw new Error("Each photo must be under 8 MB before compression.");
-
- const bitmap=await createImageBitmap(file);
- const maxSide=1000;
- const ratio=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
- const w=Math.max(1,Math.round(bitmap.width*ratio));
- const h=Math.max(1,Math.round(bitmap.height*ratio));
-
- const canvas=document.createElement("canvas");
- canvas.width=w;
- canvas.height=h;
- const ctx=canvas.getContext("2d");
- ctx.drawImage(bitmap,0,0,w,h);
- bitmap.close();
-
- const outType=file.type==="image/png"?"image/png":"image/webp";
- const blob=await new Promise((resolve,reject)=>{
-  canvas.toBlob(b=>b?resolve(b):reject(new Error("Image processing failed.")),outType,0.8);
- });
- if(blob.size>5*1024*1024)throw new Error("Compressed photo still exceeds 5 MB.");
- return {blob,type:outType,ext:outType==="image/png"?"png":"webp"};
-}
-
-const ROUTES=[
- ["home","Home","⌂"],
- ["shops","Shops","▦"],
- ["community","Addis Neger","◉"],
- ["account","My Account","●"]
-];
-
-function renderNavigation(){
- $("#desktopNav").innerHTML=ROUTES.map(([route,label])=>
-  `<a href="#/${route}" data-route="${route}">${escapeHTML(label)}</a>`
- ).join("");
-
- $("#bottomNav").innerHTML=ROUTES.map(([route,label,icon])=>
-  `<a href="#/${route}" data-route="${route}"><span>${escapeHTML(icon)}</span>${escapeHTML(label)}</a>`
- ).join("");
-
- document.querySelectorAll("[data-route]").forEach(link=>{
-  link.classList.toggle("active",link.dataset.route===state.route);
- });
-
- $("#authButton").textContent=state.user?"Sign out":"Sign in";
+function mark(){document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===S.route))}
+function setup(){
+  modal(`<h3>Complete your profile</h3><p class="sub">Buyers and sellers use this to contact each other.</p><form class="fl" data-form="setup">
+  <div class="fld"><label>Full name</label><input name="n" required minlength="2" maxlength="100" value="${esc(S.profile?.full_name||S.user.user_metadata?.full_name||"")}"></div>
+  <div class="fld"><label>Phone number</label><input name="p" required type="tel" placeholder="+2519…"></div>
+  <div class="fld"><label>I want to</label><select name="r"><option value="buyer">Buy</option><option value="individual_seller">Sell as an individual</option><option value="merchant">Sell as a merchant</option></select></div>
+  <div class="fld"><label>Telegram username (optional)</label><input name="t" maxlength="33"></div>
+  <button class="btn pri">Save profile</button></form>`);
 }
 
-async function loadIdentity(){
- if(!db)return;
- const sessionRes=await withTimeout(db.auth.getSession());
- if(sessionRes?.timedOut)return;
- if(sessionRes?.error){console.error(sessionRes.error);return;}
-
- state.user=sessionRes?.data?.session?.user||null;
- state.profile=null;
- state.isAdmin=false;
- state.favorites.clear();
-
- if(state.user){
-  const [profile,favorites,admin]=await Promise.all([
-   withTimeout(db.from("profiles").select("id,full_name,phone_e164,telegram_username,role").eq("id",state.user.id).maybeSingle()),
-   withTimeout(db.from("product_favorites").select("product_id").eq("user_id",state.user.id)),
-   withTimeout(db.rpc("is_active_admin"))
+/* public data */
+async function loadPublic(){
+  const [c,l,s]=await Promise.all([
+    sb.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order"),
+    sb.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true),
+    sb.from("shops").select("*").order("created_at",{ascending:false}).limit(60)
   ]);
+  if(c.error)fail("categories",c.error);
+  if(l.error)fail("locations",l.error);
+  if(s.error)fail("shops",s.error);
+  S.cats=c.data||[];S.cities=l.data||[];S.shops=s.data||[];
 
-  if(profile?.error)fail("Profile",profile.error);
-  else if(profile?.data)state.profile=profile.data;
+  const sv=await sb.from("seller_verifications").select("user_id,verified_until");
+  S.sv=new Set((sv.data||[]).filter(x=>!x.verified_until||new Date(x.verified_until)>Date.now()).map(x=>x.user_id));
 
-  if(favorites?.error)console.error("Favorites",favorites.error);
-  (favorites?.data||[]).forEach(row=>state.favorites.add(row.product_id));
+  const [ps,ap]=await Promise.all([sb.rpc("public_settings"),sb.rpc("active_promotions")]);
+  S.pub=ps.data||{};
+  const pa=ap.data||[];
+  S.promo={
+    p:new Set(pa.filter(x=>x.product_id).map(x=>x.product_id)),
+    s:new Set(pa.filter(x=>!x.product_id&&x.shop_id).map(x=>x.shop_id))
+  };
+  S.shops.sort((a,b)=>(S.promo.s.has(b.id)?1:0)-(S.promo.s.has(a.id)?1:0));
 
-  if(!admin?.timedOut&&!admin?.error)state.isAdmin=admin?.data===true;
- }
- renderNavigation();
+  let p=await sb.from("products").select("*,product_images(storage_path,display_order)").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80);
+  if(p.error){
+    console.error("products+images",p.error.code,p.error.message);
+    p=await sb.from("products").select("*").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80);
+  }
+  if(p.error)fail("products",p.error);
+  S.products=p.data||[];
 }
+const cat=id=>S.cats.find(c=>c.id===id);
+const city=id=>S.cities.find(c=>c.id===id)?.city_name||"Dire Dawa";
+const pimg=p=>{
+  const f=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order)[0];
+  return f?sb.storage.from(CFG.bucket).getPublicUrl(f.storage_path).data.publicUrl:"";
+};
+const pcard=p=>`<article class="pc" tabindex="0" data-act="open" data-id="${esc(p.id)}">
+  <button class="fav ${S.favs.has(p.id)?"on":""}" data-act="fav" data-id="${esc(p.id)}" aria-label="Save">${ic("heart")}</button>
+  <div class="pi">${S.promo.p.has(p.id)?'<span class="spt">Sponsored</span>':""}${pimg(p)?`<img loading="lazy" alt="${esc(p.title)}" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div>
+  <div class="pb"><div class="pt">${esc(p.title)}</div><div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)}</div><div class="pm">${esc(p.neighborhood)}, ${esc(city(p.city_id))}</div></div>
+</article>`;
+const scard=s=>`<div class="card shop"><div class="av">${esc((s.name||"?").charAt(0).toUpperCase())}</div><div><b>${esc(s.name)}</b> ${vt(isV(s))}${S.promo.s.has(s.id)?' <span class="bd wn">Featured</span>':""}<div class="pm">${esc(s.neighborhood||"Dire Dawa")} · ${esc(cat(s.category_id)?.name||"Local shop")}</div></div></div>`;
 
-async function loadMarketplace(){
- if(!db)return;
- const [categories,locations,shops,products]=await Promise.all([
-  withTimeout(db.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order")),
-  withTimeout(db.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true)),
-  withTimeout(db.from("shops").select("id,owner_id,name,slug,category_id,phone_e164,telegram_url,neighborhood,description,verification_status,verified_until,shop_status,created_at").order("created_at",{ascending:false}).limit(60)),
-  withTimeout(db.from("products").select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,description,availability,published_at,product_images(storage_path,display_order)")
-   .eq("listing_status","active").is("deleted_at",null)
-   .order("published_at",{ascending:false}).limit(36))
- ]);
-
- if(categories?.error)fail("Categories",categories.error);
- else if(!categories?.timedOut&&categories?.data)state.categories=categories.data;
-
- if(locations?.error)fail("Locations",locations.error);
- else if(!locations?.timedOut&&locations?.data)state.locations=locations.data;
-
- if(shops?.error)fail("Shops",shops.error);
- else if(!shops?.timedOut&&shops?.data)state.shops=shops.data;
-
- if(products?.error)fail("Products",products.error);
- else if(!products?.timedOut&&products?.data)state.products=products.data;
-
- saveCache();
+/* router */
+const R={};
+async function route(){
+  const [p,sub]=(location.hash.slice(2)||"home").split("/");
+  const n=R[p]?p:"home";
+  if(n==="admin"&&!S.admin){
+    if(!S.ready){V(sk(3));return}
+    toast("Administrator access required.",true);
+    location.hash="#/home";
+    return;
+  }
+  S.route=n;mark();scrollTo(0,0);await R[n](sub);
 }
-
-function categoryName(categoryId){
- return state.categories.find(x=>x.id===categoryId)?.name||"Other";
-}
-function cityName(cityId){
- return state.locations.find(x=>x.id===cityId)?.city_name||"Dire Dawa";
-}
-function productImage(product){
- const images=[...(product.product_images||[])].sort((a,b)=>a.display_order-b.display_order);
- if(!images.length||!db)return "";
- const url=db.storage.from(CONFIG.bucket).getPublicUrl(images[0].storage_path).data.publicUrl;
- return safeUrl(url,[CONFIG.url]);
-}
-function telegramLink(username){
- const clean=String(username||"").replace(/^@/,"").replace(/[^\w]/g,"");
- return clean?`https://t.me/${clean}`:"";
-}
-function isVerified(shop){
- return shop?.verification_status==="verified" &&
-  (!shop.verified_until||new Date(shop.verified_until)>Date.now());
-}
-
-function productCard(product){
- const image=productImage(product);
- const soldBadge=product.availability==="sold"?'<span class="pill">Sold</span>':"";
- return `
- <article class="card product" data-action="product" data-id="${escapeHTML(product.id)}">
-  <button class="fav" data-action="favorite" data-id="${escapeHTML(product.id)}"
-   aria-label="Save product">${state.favorites.has(product.id)?"♥":"♡"}</button>
-  <div class="product-image">${image?`<img loading="lazy" src="${escapeHTML(image)}" alt="${escapeHTML(product.title)}">`:escapeHTML("📦")}</div>
-  <div class="product-info">
-   <div class="product-title">${escapeHTML(product.title)}</div>
-   <div class="price">${product.pricing_type==="free"?"Free":money(product.price_etb)} ${soldBadge}</div>
-   <div class="muted">${escapeHTML(product.neighborhood||"")} · ${escapeHTML(cityName(product.city_id))}</div>
-   <div class="muted">${escapeHTML(categoryName(product.category_id))}</div>
-  </div>
- </article>`;
-}
-
-function shopCard(shop){
- return `
- <article class="card shop-card" data-action="open-shop" data-id="${escapeHTML(shop.id)}">
-  <div class="avatar">${escapeHTML((shop.name||"S").slice(0,1).toUpperCase())}</div>
-  <div>
-   <strong>${escapeHTML(shop.name)}</strong>
-   ${isVerified(shop)?'<span class="pill good">Verified</span>':'<span class="pill">Unverified</span>'}
-   <div class="muted">${escapeHTML(shop.neighborhood||"Dire Dawa")}</div>
-   <div class="muted">${escapeHTML(shop.description||"Local business")}</div>
-  </div>
- </article>`;
-}
-
-function neighborhoodOptions(){
- return NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
-}
-
-/* HOME */
-function renderHome(){
- app.innerHTML=`
- <section class="hero">
-  <h1>Your city. Your marketplace.</h1>
-  <p>Discover products, open local shops, share opportunities and connect directly with people across Dire Dawa and Ethiopia.</p>
-  <div class="row">
-   <a class="btn primary" href="#/explore">Explore products</a>
-   <a class="btn" href="#/community">Open Addis Neger</a>
-  </div>
- </section>
-
- <div class="card" style="margin-top:14px">
-  <div class="row">
-   <div style="flex:1">
-    <strong>DireGebeya Telegram Community</strong>
-    <div class="muted">Free local trading, shop opening and business connection group.</div>
-   </div>
-   <a class="btn primary" href="https://t.me/diredawaonlinee" target="_blank" rel="noopener">Join Telegram</a>
-  </div>
- </div>
-
- <h2>Categories</h2>
- <div class="row">${state.categories.map(c=>
-  `<button class="btn small" data-action="category" data-id="${escapeHTML(c.id)}">${escapeHTML(c.icon||"📦")} ${escapeHTML(c.name)}</button>`
- ).join("")}</div>
-
- <div class="row"><h2 style="flex:1">Latest products</h2><a href="#/explore">See all</a></div>
- <div class="grid">${state.products.slice(0,12).map(productCard).join("")||'<div class="empty">No products have been published yet.</div>'}</div>
-
- <div class="row"><h2 style="flex:1">Local shops</h2><a href="#/shops">Browse shops</a></div>
- <div class="grid shop-grid">${state.shops.slice(0,6).map(shopCard).join("")||'<div class="empty">No shops registered yet.</div>'}</div>
-
- <div class="row"><h2 style="flex:1">From Addis Neger</h2><a href="#/community">See all posts</a></div>
- <div id="homeCommunity"><div class="loading">Loading community posts…</div></div>
- `;
- loadCommunity(true);
-}
-
-/* PRODUCT DISCOVERY */
-function renderExplore(){
- app.innerHTML=`
- <h1>Explore products</h1>
- <p class="sub">Search products and listings from local sellers.</p>
- <div class="filters">
-  <input id="productSearch" type="search" placeholder="Search products">
-  <select id="categoryFilter"><option value="">All categories</option>
-   ${state.categories.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("")}
-  </select>
-  <select id="neighborhoodFilter"><option value="">All neighborhoods</option>${neighborhoodOptions()}</select>
-  <select id="productSort">
-   <option value="new">Newest first</option>
-   <option value="low">Lowest price</option>
-   <option value="high">Highest price</option>
-  </select>
- </div>
- <div id="productGrid" class="grid"></div>
- `;
- filterProducts();
-}
-
-function filterProducts(){
- const host=$("#productGrid");
- if(!host)return;
- const q=($("#productSearch")?.value||"").toLowerCase();
- const cat=$("#categoryFilter")?.value||"";
- const hood=($("#neighborhoodFilter")?.value||"").toLowerCase();
- const sort=$("#productSort")?.value||"new";
- let rows=state.products.filter(p=>
-  (!cat||p.category_id===cat)&&
-  (!hood||String(p.neighborhood||"").toLowerCase().includes(hood))&&
-  (!q||(p.title+" "+(p.description||"")+" "+(p.neighborhood||"")).toLowerCase().includes(q))
- );
- if(sort==="low")rows.sort((a,b)=>Number(a.price_etb)-Number(b.price_etb));
- if(sort==="high")rows.sort((a,b)=>Number(b.price_etb)-Number(a.price_etb));
- host.innerHTML=rows.map(productCard).join("")||'<div class="empty">No matching products found.</div>';
-}
-
-/* PRODUCT DETAIL */
-async function openProduct(productId){
- let product=state.products.find(p=>p.id===productId);
- if(!product&&db){
-  const res=await withTimeout(db.from("products")
-   .select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,description,availability,published_at,product_images(storage_path,display_order)")
-   .eq("id",productId).maybeSingle());
-  product=res?.data||null;
- }
- if(!product)return;
-
- const images=[...(product.product_images||[])].sort((a,b)=>a.display_order-b.display_order);
- const gallery=images.map(image=>{
-  const safe=safeUrl(db.storage.from(CONFIG.bucket).getPublicUrl(image.storage_path).data.publicUrl,[CONFIG.url]);
-  return safe?`<img src="${escapeHTML(safe)}" alt="${escapeHTML(product.title)}" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:var(--surface2)">`:"";
- }).filter(Boolean).join("");
-
- showModal(`
-  <div class="row"><h2 style="flex:1">${escapeHTML(product.title)}</h2><button class="btn small" data-action="close">Close</button></div>
-  ${gallery||'<div class="product-image">📦</div>'}
-  <h2 class="price">${product.pricing_type==="free"?"Free":money(product.price_etb)}</h2>
-  <p>${escapeHTML(product.description||"")}</p>
-  <p class="muted">${escapeHTML(categoryName(product.category_id))} · ${escapeHTML(product.neighborhood||"")} · ${escapeHTML(cityName(product.city_id))}</p>
-  <div id="sellerContact" class="muted">Loading seller contact…</div>
-  <div class="row" style="margin-top:15px">
-   <button class="btn primary" data-action="request-order" data-id="${escapeHTML(product.id)}">Request this product</button>
-   <button class="btn" data-action="favorite" data-id="${escapeHTML(product.id)}">Save</button>
-   <button class="btn" data-action="forward-card" data-id="${escapeHTML(product.id)}">Forward card</button>
-  </div>
- `);
-
- if(db)db.rpc("record_view",{p_product:product.id,p_source:"web"}).then(()=>{}).catch(()=>{});
-
- const sellerRes=db?await withTimeout(db.from("profiles")
-  .select("full_name,phone_e164,telegram_username")
-  .eq("id",product.seller_id).maybeSingle()):null;
- const seller=sellerRes?.data;
-
- const host=$("#sellerContact");
- if(!host)return;
-
- const telegram=safeUrl(telegramLink(seller?.telegram_username),["https://t.me/"]);
- const phoneDigits=String(seller?.phone_e164||"").replace(/[^\d+]/g,"");
- host.innerHTML=`
-  <strong>Seller:</strong> ${escapeHTML(seller?.full_name||"Seller")}
-  <div class="row" style="margin-top:9px">
-   ${telegram?`<a class="btn primary" href="${escapeHTML(telegram)}" target="_blank" rel="noopener">Telegram seller</a>`:""}
-   ${phoneDigits?`<a class="btn" href="tel:${escapeHTML(phoneDigits)}">Call seller</a>`:""}
-  </div>`;
-}
-
-/* SHOPS DIRECTORY AND STOREFRONTS */
-function renderShops(){
- app.innerHTML=`
- <h1>Shops and businesses</h1>
- <p class="sub">Discover storefronts and contact sellers directly.</p>
- <div class="row">
-  <input id="shopSearch" type="search" placeholder="Search shops">
-  <button class="btn primary" data-action="register-shop">Register a shop</button>
- </div>
- <h2>All shops</h2>
- <div class="grid shop-grid" id="shopGrid">${state.shops.map(shopCard).join("")||'<div class="empty">No shops found.</div>'}</div>
- `;
-}
-
-async function openShop(shopId){
- let shop=state.shops.find(s=>s.id===shopId);
- if(!shop&&db){
-  const res=await withTimeout(db.from("shops").select("*").eq("id",shopId).maybeSingle());
-  shop=res?.data||null;
- }
- if(!shop||!db)return;
-
- const [items,owner]=await Promise.all([
-  withTimeout(db.from("products").select("id,seller_id,shop_id,title,price_etb,pricing_type,category_id,city_id,neighborhood,availability,product_images(storage_path,display_order)")
-   .eq("shop_id",shop.id).eq("listing_status","active")
-   .is("deleted_at",null).order("published_at",{ascending:false}).limit(40)),
-  withTimeout(db.from("profiles").select("full_name,phone_e164,telegram_username")
-   .eq("id",shop.owner_id).maybeSingle())
- ]);
-
- const products=items?.data||[];
- const telegram=safeUrl(telegramLink(owner?.data?.telegram_username),["https://t.me/"]);
- const shopTelegram=safeUrl(shop.telegram_url,["https://t.me/"]);
- const phoneDigits=String(owner?.data?.phone_e164||shop.phone_e164||"").replace(/[^\d+]/g,"");
-
- showModal(`
-  <div class="row">
-   <h2 style="flex:1">${escapeHTML(shop.name)}</h2>
-   ${isVerified(shop)?'<span class="pill good">Verified shop</span>':'<span class="pill">Unverified</span>'}
-   <button class="btn small" data-action="close">Close</button>
-  </div>
-  <p>${escapeHTML(shop.description||"")}</p>
-  <p class="muted">${escapeHTML(shop.neighborhood||"Dire Dawa")} · ${escapeHTML(categoryName(shop.category_id))}</p>
-  <div class="row">
-   ${shopTelegram?`<a class="btn primary" href="${escapeHTML(shopTelegram)}" target="_blank" rel="noopener">Shop Telegram</a>`:""}
-   ${telegram?`<a class="btn primary" href="${escapeHTML(telegram)}" target="_blank" rel="noopener">Contact seller</a>`:""}
-   ${phoneDigits?`<a class="btn" href="tel:${escapeHTML(phoneDigits)}">Call</a>`:""}
-  </div>
-  <h3>Products in this shop</h3>
-  <div class="grid">${products.map(productCard).join("")||'<div class="empty">This shop has no active products yet.</div>'}</div>
- `);
-}
-
-/* ADDIS NEGER COMMUNITY */
-async function loadCommunity(compact=false,force=false){
- const host=$(compact?"#homeCommunity":"#communityFeed");
- if(!host)return;
- if(!db){
-  host.innerHTML='<div class="empty">No community posts available right now.</div>';
-  return;
- }
-
- const fresh=Date.now()-state.communityLoadedAt<CONFIG.communityTtlMs&&state.community.length;
- if(!force&&fresh){
-  renderCommunityFeed(compact);
-  return;
- }
-
- const res=await withTimeout(db.from("community_posts")
-  .select("id,author_id,post_type,content,job_title,location_text,contact_text,like_count,created_at,expires_at")
-  .eq("status","published")
-  .order("created_at",{ascending:false})
-  .limit(compact?5:60));
-
- if(res?.timedOut||res?.error){
-  host.innerHTML='<div class="empty">Community feed is not available right now.</div>';
-  return;
- }
-
- state.community=res?.data||[];
- state.communityLoadedAt=Date.now();
- const authors=[...new Set(state.community.map(p=>p.author_id))];
- state.communityAuthors={};
-
- if(authors.length){
-  const profiles=await withTimeout(db.from("profiles").select("id,full_name").in("id",authors));
-  (profiles?.data||[]).forEach(p=>state.communityAuthors[p.id]=p.full_name);
- }
-
- if(state.user&&state.community.length){
-  const likes=await withTimeout(db.from("community_post_likes").select("post_id")
-   .eq("user_id",state.user.id)
-   .in("post_id",state.community.map(p=>p.id)));
-  state.liked=new Set((likes?.data||[]).map(x=>x.post_id));
- }
-
- renderCommunityFeed(compact);
-}
-
-function renderCommunityFeed(compact=false){
- const host=$(compact?"#homeCommunity":"#communityFeed");
- if(!host)return;
-
- let rows=state.community||[];
- if(!compact){
-  const q=($("#communitySearch")?.value||"").toLowerCase();
-  const type=$("#communityType")?.value||"";
-  const hood=($("#communityHood")?.value||"").toLowerCase();
-  if(type)rows=rows.filter(p=>p.post_type===type);
-  if(hood)rows=rows.filter(p=>String(p.location_text||"").toLowerCase().includes(hood));
-  if(q)rows=rows.filter(p=>(p.content+" "+(p.job_title||"")+" "+(p.location_text||"")).toLowerCase().includes(q));
- }
-
- host.innerHTML=rows.map(post=>{
-  const author=state.communityAuthors?.[post.author_id]||"Community member";
-  const liked=state.liked.has(post.id);
-  return `
-   <article class="card post">
-    <div class="post-head">
-     <div class="avatar">${escapeHTML(author.slice(0,1).toUpperCase())}</div>
-     <div style="flex:1">
-      <strong>${escapeHTML(author)}</strong>
-      <div class="muted">${escapeHTML(fmtDate(post.created_at))} · ${escapeHTML(post.location_text||"Ethiopia")}</div>
-     </div>
-     <span class="post-type">${escapeHTML(String(post.post_type||"general").replace(/_/g," "))}</span>
-    </div>
-    ${post.job_title?`<h3>${escapeHTML(post.job_title)}</h3>`:""}
-    <div class="post-body">${escapeHTML(post.content)}</div>
-    <div class="row">
-     <span class="muted">♥ ${Number(post.like_count||0)}</span>
-     ${state.user?`<button class="btn small" data-action="like-post" data-id="${escapeHTML(post.id)}">${liked?"Liked":"Like"}</button>`:""}
-     ${post.post_type==="job"&&state.user&&post.author_id!==state.user.id?`<button class="btn primary small" data-action="apply-job" data-id="${escapeHTML(post.id)}">Apply</button>`:""}
-     ${post.contact_text?`<span class="muted">${escapeHTML(post.contact_text)}</span>`:""}
-    </div>
-   </article>`;
- }).join("")||'<div class="empty">No posts yet. Share the first useful update.</div>';
-}
-
-function renderCommunityPage(){
- app.innerHTML=`
- <div class="row">
-  <div style="flex:1">
-   <h1>Addis Neger</h1>
-   <p class="sub">Offers, availability, requests, jobs, business opportunities and useful community posts.</p>
-  </div>
-  <button class="btn primary small" type="button" data-action="toggle-community-composer">${state.communityComposerOpen?"Close post form":"+ Publish post"}</button>
-  <a class="btn primary" href="https://t.me/diredawaonlinee" target="_blank" rel="noopener">Join Telegram</a>
- </div>
-
- <form class="card form ${state.communityComposerOpen?"":"hidden"}" id="communityForm">
-  <h3>Publish a community post</h3>
-  <div class="field">
-   <label>Post category</label>
-   <select name="kind" required>
-    <option value="promotion">Discount / promotion</option>
-    <option value="availability">Product or service availability</option>
-    <option value="looking_for">Looking for / request</option>
-    <option value="job">Job vacancy</option>
-    <option value="business_opportunity">Business opportunity</option>
-    <option value="announcement">Community announcement</option>
-    <option value="general">General post</option>
-   </select>
-  </div>
-  <div class="field"><label>Job title (only for vacancies)</label><input name="jobtitle" maxlength="120"></div>
-  <div class="field"><label>Details</label><textarea name="body" required minlength="5" maxlength="2500" placeholder="Share useful details, price, requirements or availability…"></textarea></div>
-  <div class="two">
-   <div class="field"><label>Location / Neighborhood</label><input name="location" maxlength="120" placeholder="Kezira, Sabian, Dire Dawa…"></div>
-   <div class="field"><label>Contact information (optional)</label><input name="contact" maxlength="120" placeholder="Telegram username or phone"></div>
-  </div>
-  <button class="btn primary">Publish post</button>
- </form>
-
- <div class="filters">
-  <input id="communitySearch" type="search" placeholder="Search posts">
-  <select id="communityType">
-   <option value="">All categories</option>
-   <option value="promotion">Promotions</option>
-   <option value="availability">Availability</option>
-   <option value="looking_for">Looking for</option>
-   <option value="job">Jobs</option>
-   <option value="business_opportunity">Business opportunities</option>
-   <option value="announcement">Announcements</option>
-  </select>
-  <select id="communityHood"><option value="">All neighborhoods</option>${neighborhoodOptions()}</select>
-  <span></span>
- </div>
- <div id="communityFeed"><div class="loading">Loading posts…</div></div>
- `;
- loadCommunity(false);
-}
-
-/* MY ACCOUNT */
-async function renderAccount(){
- if(!state.user){
-  app.innerHTML='<div class="empty">Sign in with Google to access your account.<br><br><button class="btn primary" data-action="login">Sign in</button></div>';
-  return;
- }
-
- const [shops,products,applications,orders]=await Promise.all([
-  withTimeout(db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id)),
-  withTimeout(db.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(30)),
-  withTimeout(db.from("job_applications").select("id,status,created_at").eq("applicant_id",state.user.id).order("created_at",{ascending:false}).limit(30)),
-  withTimeout(db.from("order_requests").select("id,product_id,buyer_id,seller_id,quantity,status,created_at")
-   .or(`buyer_id.eq.${state.user.id},seller_id.eq.${state.user.id}`)
-   .order("created_at",{ascending:false}).limit(50))
- ]);
-
- app.innerHTML=`
- <h1>My Account</h1>
- <p class="sub">${escapeHTML(state.profile?.full_name||state.user.email||"Account")}</p>
-
- <div class="row">
-  <a class="btn" href="#/profile">Edit profile</a>
-  <a class="btn" href="#/post">Post product</a>
-  <a class="btn" href="#/dashboard">Seller dashboard</a>
-  <a class="btn" href="#/favorites">Saved products</a>
-  ${state.isAdmin?'<a class="btn primary" href="#/admin">Super Admin Center</a>':""}
- </div>
-
- <h2>My shops</h2>
- <div class="grid shop-grid">
-  ${(shops?.data||[]).map(s=>`
-   <div class="card">
-    <strong>${escapeHTML(s.name)}</strong>
-    <p>${escapeHTML(s.shop_status||"")}</p>
-    <button class="btn small" data-action="open-shop" data-id="${escapeHTML(s.id)}">Open shop</button>
-   </div>`).join("")||'<div class="empty">You have not registered a shop.</div>'}
- </div>
-
- <h2>My products</h2>
- <div class="card">
-  ${(products?.data||[]).map(p=>`
-   <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
-    <span style="flex:1">${escapeHTML(p.title)}</span>
-    <span class="pill">${escapeHTML(p.listing_status)}</span>
-    <span class="muted">${Number(p.view_count||0)} views</span>
-   </div>`).join("")||'<p class="muted">No products published.</p>'}
- </div>
-
- <h2>Job applications</h2>
- <div class="card">
-  ${(applications?.data||[]).map(a=>`
-   <div class="row"><span style="flex:1">Application · ${escapeHTML(fmtDate(a.created_at))}</span><span class="pill">${escapeHTML(a.status)}</span></div>
-  `).join("")||'<p class="muted">No applications yet.</p>'}
- </div>
-
- <h2>Order requests</h2>
- <div class="card">
-  ${(orders?.data||[]).map(o=>`
-   <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
-    <span style="flex:1">${Number(o.quantity)} item(s) · ${escapeHTML(fmtDate(o.created_at))}</span>
-    <span class="pill">${escapeHTML(o.status)}</span>
-    ${o.seller_id===state.user.id&&o.status==="requested"?`
-     <button class="btn small" data-action="order-status" data-id="${escapeHTML(o.id)}" data-status="accepted">Accept</button>
-     <button class="btn small danger" data-action="order-status" data-id="${escapeHTML(o.id)}" data-status="declined">Decline</button>`:""}
-    ${o.seller_id===state.user.id&&o.status==="accepted"?`
-     <button class="btn small" data-action="order-status" data-id="${escapeHTML(o.id)}" data-status="completed">Complete</button>`:""}
-   </div>
-  `).join("")||'<p class="muted">No order requests yet.</p>'}
- </div>
- `;
-}
-
-/* PROFILE */
-function renderProfile(){
- if(!state.user)return renderAccount();
- const p=state.profile||{};
- app.innerHTML=`
- <h1>My profile</h1>
- <p class="sub">${escapeHTML(state.user.email||"")}</p>
- <form class="card form" id="profileForm">
-  <div class="field"><label>Full name</label><input name="name" required maxlength="100" value="${escapeHTML(p.full_name||"")}"></div>
-  <div class="field"><label>Phone number</label><input name="phone" required type="tel" value="${escapeHTML(p.phone_e164||"")}" placeholder="+2519XXXXXXXX"></div>
-  <div class="field"><label>Telegram username</label><input name="telegram" maxlength="33" value="${escapeHTML(p.telegram_username||"")}"></div>
-  <button class="btn primary">Save profile</button>
- </form>`;
-}
-
-/* PRODUCT PUBLISHING */
-async function renderPostForm(){
- if(!state.user){
-  app.innerHTML='<div class="empty">Sign in to publish products.<br><br><button class="btn primary" data-action="login">Sign in</button></div>';
-  return;
- }
- const shopsRes=await withTimeout(db.from("shops").select("id,name").eq("owner_id",state.user.id));
- app.innerHTML=`
- <h1>Publish a product</h1>
- <p class="sub">Add accurate details and clear product photos.</p>
- <form class="card form" id="productForm">
-  <div class="field"><label>Publish as</label>
-   <select name="shop"><option value="">Individual seller</option>
-    ${(shopsRes?.data||[]).map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("")}
-   </select>
-  </div>
-  <div class="field"><label>Product title</label><input name="title" required maxlength="100"></div>
-  <div class="two">
-   <div class="field"><label>Price (ETB)</label><input name="price" type="number" min="0" step="0.01"></div>
-   <div class="field"><label>Pricing type</label><select name="pricing"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div>
-  </div>
-  <div class="two">
-   <div class="field"><label>Category</label><select name="category" required><option value="">Choose category</option>
-    ${state.categories.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("")}
-   </select></div>
-   <div class="field"><label>Condition</label><select name="condition"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div>
-  </div>
-  <div class="two">
-   <div class="field"><label>City</label><select name="city">
-    ${[...new Map(state.locations.map(x=>[x.city_name,x])).values()].map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.city_name)}</option>`).join("")}
-   </select></div>
-   <div class="field"><label>Neighborhood</label><input name="neighborhood" list="hoodList" required maxlength="80" placeholder="Kezira, Sabian…"><datalist id="hoodList">${NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">`).join("")}</datalist></div>
-  </div>
-  <div class="field"><label>Description</label><textarea name="description" required maxlength="3000"></textarea></div>
-  <div class="field"><label>Product photos (1–10)</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></div>
-  <button class="btn primary">Publish product</button>
-  <p class="muted">Photos are automatically resized and compressed before upload.</p>
- </form>`;
-}
-
-/* SHOP REGISTRATION */
-function renderShopForm(){
- if(!state.user){
-  app.innerHTML='<div class="empty">Sign in to register a shop.</div>';
-  return;
- }
- app.innerHTML=`
- <h1>Register your shop</h1>
- <p class="sub">Create your storefront. Verification is handled by the platform administrator.</p>
- <form class="card form" id="shopForm">
-  <div class="field"><label>Shop name</label><input name="name" required maxlength="100"></div>
-  <div class="field"><label>Category</label><select name="category" required>
-   ${state.categories.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)}</option>`).join("")}
-  </select></div>
-  <div class="field"><label>Shop phone number</label><input name="phone" required type="tel" placeholder="+2519XXXXXXXX"></div>
-  <div class="field"><label>Shop Telegram username</label><input name="telegram" maxlength="33" placeholder="@yourshop"></div>
-  <div class="field"><label>Neighborhood</label><input name="neighborhood" list="shopHoodList" required maxlength="80"><datalist id="shopHoodList">${NEIGHBORHOODS.map(n=>`<option value="${escapeHTML(n)}">`).join("")}</datalist></div>
-  <div class="field"><label>About your shop</label><textarea name="description" maxlength="1000"></textarea></div>
-  <button class="btn primary">Submit shop</button>
- </form>`;
-}
-
-/* SELLER DASHBOARD */
-async function renderDashboard(){
- if(!state.user)return renderAccount();
- const [products,shops]=await Promise.all([
-  withTimeout(db.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",state.user.id).is("deleted_at",null).order("created_at",{ascending:false}).limit(100)),
-  withTimeout(db.from("shops").select("id,name,shop_status").eq("owner_id",state.user.id))
- ]);
- app.innerHTML=`
- <h1>Seller dashboard</h1>
- <p class="sub">Manage your products, availability and storefronts.</p>
- <div class="row"><a class="btn primary" href="#/post">Publish product</a><a class="btn" href="#/shop-register">Register shop</a></div>
- <h2>My products</h2>
- <div class="table-wrap"><table><thead><tr><th>Product</th><th>Status</th><th>Availability</th><th>Views</th><th>Actions</th></tr></thead><tbody>
- ${(products?.data||[]).map(p=>{
-  const nextAvail=p.availability==="sold"?"in_stock":"sold";
-  const nextLabel=p.availability==="sold"?"Mark in stock":"Mark sold";
-  return `<tr>
-   <td>${escapeHTML(p.title)}</td>
-   <td>${escapeHTML(p.listing_status)}</td>
-   <td>${escapeHTML(p.availability||"in_stock")}</td>
-   <td>${Number(p.view_count||0)}</td>
-   <td><div class="row">
-    <button class="btn small" data-action="seller-avail" data-id="${escapeHTML(p.id)}" data-avail="${nextAvail}">${nextLabel}</button>
-    <button class="btn small danger" data-action="seller-archive" data-id="${escapeHTML(p.id)}">Archive</button>
-   </div></td>
-  </tr>`;
- }).join("")||'<tr><td colspan="5">No products yet.</td></tr>'}
- </tbody></table></div>
- <h2>My shops</h2>
- <div class="grid shop-grid">${(shops?.data||[]).map(shopCard).join("")||'<div class="empty">No shops yet.</div>'}</div>
- `;
-}
-
-/* FAVORITES */
-async function renderFavorites(){
- if(!state.user)return renderAccount();
- const res=await withTimeout(db.from("product_favorites").select("product_id").eq("user_id",state.user.id));
- if(res?.error)return fail("Favorites",res.error);
- const ids=(res?.data||[]).map(x=>x.product_id);
- const products=state.products.filter(p=>ids.includes(p.id));
- app.innerHTML=`<h1>Saved products</h1><div class="grid">${products.map(productCard).join("")||'<div class="empty">No saved products yet.</div>'}</div>`;
-}
-
-/* ORDER REQUEST */
-async function requestOrder(productId){
- if(!state.user)return signIn();
- const product=state.products.find(p=>p.id===productId);
- if(!product)return notify("Product is no longer available.");
- if(product.seller_id===state.user.id)return notify("You cannot request your own product.");
-
- showModal(`
-  <h2>Request product</h2>
-  <p><strong>${escapeHTML(product.title)}</strong></p>
-  <p class="muted">${money(product.price_etb)}</p>
-  <form id="orderForm" class="form">
-   <input type="hidden" name="product" value="${escapeHTML(product.id)}">
-   <input type="hidden" name="seller" value="${escapeHTML(product.seller_id)}">
-   <div class="field"><label>Quantity</label><input name="quantity" type="number" min="1" max="999" value="1" required></div>
-   <div class="field"><label>Message to seller</label><textarea name="message" maxlength="1000" placeholder="Please contact me about this product."></textarea></div>
-   <button class="btn primary">Send request</button>
-  </form>
-  <p class="muted">This is a direct request only. DireGebeya does not collect payment or arrange delivery.</p>
- `);
-}
-
-/* GOOGLE AUTHENTICATION */
-async function signIn(){
- if(!db)return;
- const {error}=await db.auth.signInWithOAuth({
-  provider:"google",
-  options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}
- });
- if(error)fail("Google sign-in",error);
-}
-async function signOut(){
- if(!db)return;
- const {error}=await db.auth.signOut();
- if(error)fail("Sign out",error);
- state.user=null;state.profile=null;state.isAdmin=false;
- await loadIdentity();navigate("home");
-}
-
-/* ADMIN CENTER */
-const ADMIN_TABS=[
- ["admin","Overview"],
- ["admin-users","Users"],
- ["admin-products","Products"],
- ["admin-shops","Shops"],
- ["admin-community","Addis Neger"],
- ["admin-orders","Order requests"],
- ["admin-jobs","Job applications"]
-];
-
-function renderAdminShell(activeRoute){
- app.innerHTML=`
- <h1>Super Admin Center</h1>
- <p class="sub">Restricted platform administration.</p>
- <div class="tabs">
-  ${ADMIN_TABS.map(([r,label])=>`<a href="#/${escapeHTML(r)}" class="${r===activeRoute?"active":""}">${escapeHTML(label)}</a>`).join("")}
- </div>
- <div id="adminContent" class="loading">Loading administration data…</div>
- `;
-}
-
-function requireAdmin(){
- if(!state.isAdmin){
-  app.innerHTML='<div class="empty">Administrator access is required.</div>';
-  return false;
- }
- return true;
-}
-
-async function renderAdmin(){
- if(!requireAdmin())return;
- renderAdminShell("admin");
- const [usersRes,productsRes,shopsRes]=await Promise.all([
-  withTimeout(db.from("profiles").select("*",{count:"exact",head:true})),
-  withTimeout(db.from("products").select("*",{count:"exact",head:true})),
-  withTimeout(db.from("shops").select("*",{count:"exact",head:true}))
- ]);
- const host=$("#adminContent");
- if(!host)return;
- host.innerHTML=`
-  <div class="grid shop-grid">
-   <div class="card"><h2>${usersRes?.count??"—"}</h2><div class="muted">Profiles</div></div>
-   <div class="card"><h2>${productsRes?.count??"—"}</h2><div class="muted">Products</div></div>
-   <div class="card"><h2>${shopsRes?.count??"—"}</h2><div class="muted">Shops</div></div>
-  </div>
-  <p class="muted">Use the administration tabs to review records. Database RLS and server-side checks remain authoritative.</p>
- `;
-}
-
-async function renderAdminTable({activeRoute,table,orderCol="created_at",columns,actions}){
- if(!requireAdmin())return;
- renderAdminShell(activeRoute);
- const host=$("#adminContent");
- if(!host)return;
-
- const res=await withTimeout(db.from(table).select("*").order(orderCol,{ascending:false}).limit(100));
- if(res?.error){
-  host.innerHTML='<div class="empty">Could not load records. Check administrator policies.</div>';
-  return fail(table,res.error);
- }
-
- const rows=res?.data||[];
- const totalCols=columns.length+(actions?.length?1:0);
- host.innerHTML=`<div class="table-wrap"><table>
- <thead><tr>${columns.map(c=>`<th>${escapeHTML(c.label)}</th>`).join("")}${actions?.length?"<th>Actions</th>":""}</tr></thead>
- <tbody>${rows.map(row=>`<tr>
-  ${columns.map(c=>`<td>${escapeHTML(c.format?c.format(row[c.key],row):(row[c.key]??""))}</td>`).join("")}
-  ${actions?.length?`<td><div class="row">${actions.map(act=>`
-   <button class="btn small ${act.danger?"danger":""}" data-action="admin-mutate" data-table="${escapeHTML(table)}" data-id="${escapeHTML(row.id)}" data-field="${escapeHTML(act.field)}" data-value="${escapeHTML(act.value)}" data-route="${escapeHTML(activeRoute)}">${escapeHTML(act.label)}</button>
-  `).join("")}</div></td>`:""}
- </tr>`).join("")||`<tr><td colspan="${totalCols}">No records.</td></tr>`}
- </tbody></table></div>`;
-}
-
-function renderAdminUsers(){
- return renderAdminTable({
-  activeRoute:"admin-users",
-  table:"profiles",
-  orderCol:"updated_at",
-  columns:[
-   {key:"full_name",label:"Name"},
-   {key:"phone_e164",label:"Phone"},
-   {key:"telegram_username",label:"Telegram"},
-   {key:"role",label:"Role"},
-   {key:"updated_at",label:"Updated",format:fmtDate}
-  ]
- });
-}
-
-function renderAdminProducts(){
- return renderAdminTable({
-  activeRoute:"admin-products",
-  table:"products",
-  columns:[
-   {key:"title",label:"Title"},
-   {key:"price_etb",label:"Price",format:money},
-   {key:"listing_status",label:"Status"},
-   {key:"neighborhood",label:"Neighborhood"},
-   {key:"view_count",label:"Views"}
-  ],
-  actions:[
-   {label:"Activate",field:"listing_status",value:"active"},
-   {label:"Hide",field:"listing_status",value:"archived",danger:true}
-  ]
- });
-}
-
-function renderAdminShops(){
- return renderAdminTable({
-  activeRoute:"admin-shops",
-  table:"shops",
-  columns:[
-   {key:"name",label:"Shop"},
-   {key:"neighborhood",label:"Neighborhood"},
-   {key:"verification_status",label:"Verification"},
-   {key:"shop_status",label:"Status"},
-   {key:"created_at",label:"Created",format:fmtDate}
-  ],
-  actions:[
-   {label:"Verify",field:"verification_status",value:"verified"},
-   {label:"Unverify",field:"verification_status",value:"unverified",danger:true}
-  ]
- });
-}
-
-function renderAdminCommunity(){
- return renderAdminTable({
-  activeRoute:"admin-community",
-  table:"community_posts",
-  columns:[
-   {key:"post_type",label:"Type"},
-   {key:"job_title",label:"Job Title"},
-   {key:"location_text",label:"Location"},
-   {key:"status",label:"Status"},
-   {key:"like_count",label:"Likes"}
-  ],
-  actions:[
-   {label:"Publish",field:"status",value:"published"},
-   {label:"Archive",field:"status",value:"archived",danger:true}
-  ]
- });
-}
-
-function renderAdminOrders(){
- return renderAdminTable({
-  activeRoute:"admin-orders",
-  table:"order_requests",
-  columns:[
-   {key:"quantity",label:"Qty"},
-   {key:"status",label:"Status"},
-   {key:"message",label:"Message"},
-   {key:"created_at",label:"Created",format:fmtDate}
-  ],
-  actions:[
-   {label:"Complete",field:"status",value:"completed"},
-   {label:"Cancel",field:"status",value:"cancelled",danger:true}
-  ]
- });
-}
-
-function renderAdminJobs(){
- return renderAdminTable({
-  activeRoute:"admin-jobs",
-  table:"job_applications",
-  columns:[
-   {key:"status",label:"Status"},
-   {key:"message",label:"Note"},
-   {key:"created_at",label:"Applied",format:fmtDate}
-  ],
-  actions:[
-   {label:"Shortlist",field:"status",value:"shortlisted"},
-   {label:"Reject",field:"status",value:"rejected",danger:true}
-  ]
- });
-}
-
-/* ROUTING */
-const pages={
- home:renderHome,
- explore:renderExplore,
- shops:renderShops,
- community:renderCommunityPage,
- account:renderAccount,
- profile:renderProfile,
- post:renderPostForm,
- "shop-register":renderShopForm,
- dashboard:renderDashboard,
- favorites:renderFavorites,
- admin:renderAdmin,
- "admin-users":renderAdminUsers,
- "admin-products":renderAdminProducts,
- "admin-shops":renderAdminShops,
- "admin-community":renderAdminCommunity,
- "admin-orders":renderAdminOrders,
- "admin-jobs":renderAdminJobs
+addEventListener("hashchange",route);
+
+const spons=()=>{
+  const seen=new Set(),l=[];
+  for(const p of S.products){
+    if(S.promo.p.has(p.id)&&!seen.has(p.seller_id)&&l.length<6){seen.add(p.seller_id);l.push(p)}
+  }
+  return l.length?`<h2>Sponsored</h2><div class="grid">${l.map(pcard).join("")}</div>`:"";
+};
+const limitModal=sh=>modal(`<h3>Free listings used</h3><p>You have used all your free listings. Buy additional posts to publish more.</p><div class="row end"><button class="btn" data-act="no">Not now</button><button class="btn pri" data-act="buy" data-kind="publishing" data-shop="${esc(sh||"")}">Buy more posts</button></div>`);
+
+R.home=()=>{
+  V(`<section class="hero"><h1>Find it. Sell it. Right here in Dire Dawa.</h1><p>Local products, trusted shops and neighbors who can help.</p><div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn ghost" href="#/post">Sell something</a></div></section>
+  <h2>Categories</h2><div class="chips">${S.cats.map(c=>`<button class="chip" data-act="cat" data-id="${esc(c.id)}">${esc(c.icon||"📦")} ${esc(c.name)}</button>`).join("")}</div>
+  ${spons()}
+  <h2>Latest listings</h2><div class="grid">${S.products.slice(0,8).map(pcard).join("")||'<div class="empty">No listings yet. Be the first to sell something.</div>'}</div>
+  <h2>Shops</h2><div class="grid shg">${S.shops.slice(0,6).map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`);
 };
 
-function animateRoute(){
- app.classList.remove("route-enter");
- void app.offsetWidth;
- app.classList.add("route-enter");
+R.explore=()=>{
+  const f=S.f;
+  V(`<h1 class="t">Explore</h1><p class="sub">Products from sellers across Dire Dawa.</p>
+  <div class="filters">
+    <input data-f="q" type="search" placeholder="Search products" value="${esc(f.q)}">
+    <select data-f="cat"><option value="">All categories</option>${S.cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+    <select data-f="sort"><option value="new">Newest</option><option value="low" ${f.sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${f.sort==="high"?"selected":""}>Price: high to low</option></select>
+  </div>
+  <div class="grid" id="grid"></div>`);
+  grid();
+};
+function grid(){
+  const g=$("#grid");if(!g)return;
+  const f=S.f,q=f.q.trim().toLowerCase();
+  let l=S.products.filter(p=>(!f.cat||p.category_id===f.cat)&&(!q||`${p.title||""} ${p.description||""} ${p.neighborhood||""}`.toLowerCase().includes(q)));
+  if(f.sort==="low")l.sort((a,b)=>Number(a.price_etb||0)-Number(b.price_etb||0));
+  if(f.sort==="high")l.sort((a,b)=>Number(b.price_etb||0)-Number(a.price_etb||0));
+  if(f.sort==="new"){
+    const pr=[],seen=new Set();
+    for(const p of l){if(S.promo.p.has(p.id)&&!seen.has(p.seller_id)&&pr.length<4){pr.push(p);seen.add(p.seller_id)}}
+    l=[...pr,...l.filter(p=>!pr.includes(p))];
+  }
+  g.innerHTML=l.map(pcard).join("")||'<div class="empty">No products match. Try a different search or category.</div>';
+}
+document.addEventListener("input",e=>{
+  const k=e.target.dataset?.f;
+  if(k){S.f[k]=e.target.value;grid()}
+  if(e.target.dataset?.s){
+    const q=e.target.value.trim().toLowerCase(),sg=$("#sg");
+    if(sg)sg.innerHTML=S.shops.filter(s=>(s.name||"").toLowerCase().includes(q)||(s.neighborhood||"").toLowerCase().includes(q)).map(scard).join("")||'<div class="empty">No shops match.</div>';
+  }
+});
+$("#gs").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){S.f.q=e.target.value;location.hash!=="#/explore"?location.hash="#/explore":route()}
+});
+
+R.post=async()=>{
+  if(!S.user){V(`<div class="empty">Sign in to post a listing.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
+  const ms=(await sb.from("shops").select("id,name").eq("owner_id",S.user.id)).data||[];
+  const cities=[...new Map(S.cities.map(c=>[c.city_name,c])).values()];
+  V(`<h1 class="t">Post a product</h1><p class="sub">Clear photos and an honest description sell faster.</p>
+  <form class="card fl" data-form="post">
+    <div class="fld"><label>Post as</label><select name="shop" data-ps="1"><option value="">Myself (individual seller)</option>${ms.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select><div class="pm" id="pstat"></div></div>
+    <div class="fld"><label>Title</label><input name="title" required maxlength="100"></div>
+    <div class="fl f2">
+      <div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,500.50"></div>
+      <div class="fld"><label>Pricing</label><select name="pt"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div>
+      <div class="fld"><label>Category</label><select name="cat" required><option value="">Choose</option>${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
+      <div class="fld"><label>Condition</label><select name="cond"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div>
+      <div class="fld"><label>City</label><select name="city">${cities.map(c=>`<option value="${esc(c.id)}">${esc(c.city_name)}</option>`).join("")}</select></div>
+      <div class="fld"><label>Neighborhood</label><input name="nb" required maxlength="80"></div>
+    </div>
+    <div class="fld"><label>Description</label><textarea name="d" required maxlength="3000"></textarea></div>
+    <div class="fld"><label>Photos (up to 10)</label><input name="img" type="file" accept="image/*" multiple></div>
+    <button class="btn pri">Publish listing</button>
+  </form>`);
+  pstat();
+};
+async function pstat(){
+  const el=$("#pstat"),sel=document.querySelector("[name=shop]");
+  if(!el||!sel)return;
+  const {data}=await sb.rpc("my_posting_status",{p_shop:sel.value||null});
+  if(!data){el.textContent="";return}
+  el.innerHTML=`Free posts used: <b>${data.free_used} of ${data.free_limit}</b>${data.credits>0?` · Paid posts left: <b>${data.credits}</b>`:""}${data.free_used>=data.free_limit&&data.credits<=0?` · <a href="#" data-act="buy" data-kind="publishing" data-shop="${esc(sel.value)}">Buy more posts</a>`:""}`;
+}
+document.addEventListener("change",e=>{if(e.target.dataset?.ps)pstat()});
+
+R.shops=async()=>{
+  let mine=[];
+  if(S.user){const m=await sb.from("shops").select("*").eq("owner_id",S.user.id);mine=m.data||[]}
+  V(`<div class="row"><div class="sp"><h1 class="t">Shops &amp; businesses</h1><p class="sub">Verified shops are checked by our team. All others are shown as unverified.</p></div><button class="btn pri" data-act="newshop">Register a shop</button></div>
+  ${mine.length?`<h2>Your shops</h2><div class="grid shg">${mine.map(x=>`<div>${scard(x)}${isV(x)?"":`<div style="margin-top:6px">${btn("Request verification","reqv",{id:x.id})}</div>`}</div>`).join("")}</div>`:""}
+  <div class="filters" style="grid-template-columns:1fr"><input data-s="1" type="search" placeholder="Search shops"></div>
+  <div class="grid shg" id="sg">${S.shops.map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`);
+};
+
+const aq=p=>({t:String(p.content||"").replace(/\s+/g," ").slice(0,70)});
+R.ask=async()=>{
+  V(`<h1 class="t">Ask DireDawa</h1><p class="sub">Looking for something? Ask your neighbors.</p>
+  <div class="cols">
+    <div class="card" id="al">${sk(3)}</div>
+    <form class="card fl" data-form="ask"><h3 style="margin:0">Write a post</h3><div class="fld"><textarea name="t" required maxlength="2000" placeholder="Looking for something? Write it here."></textarea></div><button class="btn pri">${S.user?"Post":"Sign in to post"}</button></form>
+  </div>`);
+  await asks();
+};
+async function asks(){
+  const al=$("#al");if(!al)return;
+  const {data,error}=await sb.from("looking_for_posts").select("*").order("created_at",{ascending:false}).limit(50);
+  if(error){
+    console.error("looking_for_posts",error.code,error.message,error.details,error.hint);
+    al.innerHTML=`<div class="empty">We couldn't load requests. Please try again.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;
+    return;
+  }
+  const now=Date.now();
+  S.asks=(data||[]).filter(r=>S.admin||(!r.deleted_at&&new Date(r.expires_at)>now));
+  S.cm={};S.nm={};
+  if(S.asks.length){
+    const c=await sb.from("post_comments").select("id,post_id,user_id,content,created_at").in("post_id",S.asks.map(r=>r.id)).is("deleted_at",null).order("created_at");
+    (c.data||[]).forEach(x=>(S.cm[x.post_id]=S.cm[x.post_id]||[]).push(x));
+    const u=[...new Set([...S.asks.map(r=>r.author_id),...(c.data||[]).map(x=>x.user_id)])];
+    const p=await sb.from("profiles").select("id,full_name,telegram_username").in("id",u);
+    (p.data||[]).forEach(x=>S.nm[x.id]=x);
+  }
+  al.innerHTML=S.asks.map(r=>{
+    const o=S.nm[r.author_id]||{};
+    return `<div class="ask">${r.deleted_at?badge("removed"):""}<p>${esc(r.content)}</p>
+      <div class="pm">${esc(o.full_name||"Member")} ${vt(S.sv.has(r.author_id))} ${tgl(o.telegram_username)} · ${date(r.created_at)}</div>
+      ${(S.cm[r.id]||[]).map(c=>`<div class="pm" style="margin-top:8px"><b>${esc((S.nm[c.user_id]||{}).full_name||"Member")}</b>: ${esc(c.content)}</div>`).join("")}
+      <form class="row" style="margin-top:10px" data-form="reply" data-id="${esc(r.id)}"><input name="c" required maxlength="500" placeholder="Reply" style="flex:1"><button class="btn sm">Reply</button>${S.admin?btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger"):""}</form>
+    </div>`;
+  }).join("")||'<div class="empty">No requests yet. Post the first one.</div>';
 }
 
-async function navigate(route){
- state.route=route;
- renderNavigation();
- animateRoute();
- const page=pages[route]||renderHome;
- await page();
- renderNavigation();
+R.profile=()=>{
+  if(!S.user){V(`<div class="empty">Sign in to manage your profile.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
+  const p=S.profile||{};
+  V(`<h1 class="t">Profile</h1><p class="sub">${esc(S.user.email||"")} ${S.admin?badge("administrator"):""}</p>
+  <p><a class="btn pri" href="#/dashboard">Open dashboard</a></p>
+  <form class="card fl" style="max-width:520px" data-form="prof">
+    <div class="fld"><label>Display name</label><input name="n" required value="${esc(p.full_name||"")}"></div>
+    <div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(p.telegram_username||"")}"></div>
+    <button class="btn pri">Save changes</button>
+  </form>`);
+};
 
- if(state.pendingOpenProduct){
-  const pid=state.pendingOpenProduct;
-  state.pendingOpenProduct=null;
-  openProduct(pid);
- }else if(state.pendingOpenShop){
-  const sid=state.pendingOpenShop;
-  state.pendingOpenShop=null;
-  openShop(sid);
- }
+/* product detail */
+async function openP(id){
+  const p=S.products.find(x=>x.id===id);if(!p)return;
+  if(!S.seen.has(id)){S.seen.add(id);sb.rpc("record_view",{p_product:id,p_source:"web"}).then(()=>{},()=>{})}
+  const imgs=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order).map(i=>sb.storage.from(CFG.bucket).getPublicUrl(i.storage_path).data.publicUrl);
+  modal(`<div class="dimg">${imgs[0]?`<img alt="${esc(p.title)}" src="${esc(imgs[0])}">`:esc(cat(p.category_id)?.icon||"📦")}</div>
+  <h3>${esc(p.title)}</h3>
+  <div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)} ${badge(p.availability)}</div>
+  <p>${esc(p.description)}</p>
+  <p class="pm">${esc(cat(p.category_id)?.name||"")} · ${esc(String(p.condition||"").replace(/_/g," "))} · ${esc(p.neighborhood)}, ${esc(city(p.city_id))}</p>
+  <div id="sl" class="pm">Loading seller…</div>
+  <div class="row end"><button class="btn" data-act="share" data-id="${esc(id)}">Share</button><button class="btn" data-act="no">Close</button></div>`);
+  const {data}=await sb.from("profiles").select("full_name,telegram_username,phone_e164").eq("id",p.seller_id).maybeSingle();
+  if($("#sl")&&data){
+    $("#sl").innerHTML=`Seller: <b>${esc(data.full_name)}</b> ${vt(S.sv.has(p.seller_id))} ${tgl(data.telegram_username)} ${S.user&&data.phone_e164?`· <a href="tel:${esc(data.phone_e164)}">Call</a>`:S.user?"":"· Sign in to see contact options"}`;
+  }
 }
 
-function routeFromHash(){
- const raw=location.hash.replace(/^#\/?/,"");
- const [pathPart,queryPart]=raw.split("?");
- const route=(pathPart.split("/")[0]||"home");
- if(queryPart){
-  const params=new URLSearchParams(queryPart);
-  if(params.get("product"))state.pendingOpenProduct=params.get("product");
-  if(params.get("shop"))state.pendingOpenShop=params.get("shop");
- }
- navigate(route);
-}
-window.addEventListener("hashchange",routeFromHash);
-
-/* GLOBAL CLICK ACTIONS */
-document.addEventListener("click",async event=>{
- const target=event.target.closest("[data-action]");
- if(!target)return;
-
- const action=target.dataset.action;
- const recordId=target.dataset.id;
-
- if(action==="close")return closeModal();
- if(action==="login")return signIn();
- if(action==="product")return openProduct(recordId);
- if(action==="open-shop")return openShop(recordId);
- if(action==="register-shop"){location.hash="#/shop-register";return;}
- if(action==="request-order")return requestOrder(recordId);
- if(action==="forward-card"){
-  const prod=state.products.find(p=>p.id===recordId);
-  return forwardMarketCard(prod);
- }
- if(action==="toggle-community-composer"){
-  state.communityComposerOpen=!state.communityComposerOpen;
-  const form=$("#communityForm");
-  if(form)form.classList.toggle("hidden",!state.communityComposerOpen);
-  target.textContent=state.communityComposerOpen?"Close post form":"+ Publish post";
-  return;
- }
-
- if(action==="category"){
-  location.hash="#/explore";
-  setTimeout(()=>{
-   const filter=$("#categoryFilter");
-   if(filter){filter.value=recordId;filterProducts();}
-  },80);
-  return;
- }
-
- if(action==="favorite"){
-  event.preventDefault();
-  event.stopPropagation();
-  if(!state.user)return signIn();
-  const already=state.favorites.has(recordId);
-  already?state.favorites.delete(recordId):state.favorites.add(recordId);
-  target.textContent=already?"♡":"♥";
-  const result=already
-   ?await db.from("product_favorites").delete().eq("user_id",state.user.id).eq("product_id",recordId)
-   :await db.from("product_favorites").insert({user_id:state.user.id,product_id:recordId});
-  if(result.error){
-   already?state.favorites.add(recordId):state.favorites.delete(recordId);
-   target.textContent=already?"♥":"♡";
-   return fail("Favorite",result.error);
-  }
-  return;
- }
-
- if(action==="like-post"){
-  if(!state.user)return signIn();
-  const wasLiked=state.liked.has(recordId);
-  const post=state.community.find(p=>p.id===recordId);
-  const prevCount=post?Number(post.like_count||0):0;
-  if(post)post.like_count=Math.max(0,prevCount+(wasLiked?-1:1));
-  wasLiked?state.liked.delete(recordId):state.liked.add(recordId);
-  renderCommunityFeed(state.route==="home");
-
-  const res=wasLiked
-   ?await db.from("community_post_likes").delete().eq("post_id",recordId).eq("user_id",state.user.id)
-   :await db.from("community_post_likes").upsert({post_id:recordId,user_id:state.user.id},{onConflict:"post_id,user_id"});
-  if(res.error){
-   if(post)post.like_count=prevCount;
-   wasLiked?state.liked.add(recordId):state.liked.delete(recordId);
-   renderCommunityFeed(state.route==="home");
-   return fail("Like",res.error);
-  }
-  if(post){
-   await db.from("community_posts").update({like_count:post.like_count}).eq("id",recordId);
-  }
-  return;
- }
-
- if(action==="seller-avail"){
-  if(!state.user)return signIn();
-  const avail=target.dataset.avail;
-  if(!["in_stock","sold"].includes(avail))return;
-  const {error}=await db.from("products").update({availability:avail}).eq("id",recordId).eq("seller_id",state.user.id);
-  if(error)return fail("Availability",error);
-  notify("Availability updated.");
-  await loadMarketplace();
-  return renderDashboard();
- }
-
- if(action==="seller-archive"){
-  if(!state.user)return signIn();
-  const {error}=await db.from("products").update({listing_status:"archived"}).eq("id",recordId).eq("seller_id",state.user.id);
-  if(error)return fail("Archive product",error);
-  notify("Product archived.");
-  await loadMarketplace();
-  return renderDashboard();
- }
-
- if(action==="apply-job"){
-  if(!state.user)return signIn();
-  const {error}=await db.from("job_applications").insert({
-   post_id:recordId,
-   applicant_id:state.user.id,
-   message:"I am interested in this vacancy."
-  });
-  if(error)return fail("Job application",error);
-  notify("Your application has been submitted.");
-  return;
- }
-
- if(action==="order-status"){
-  if(!state.user)return signIn();
-  const status=target.dataset.status;
-  if(!["accepted","declined","completed","cancelled"].includes(status))return;
-  const {error}=await db.from("order_requests").update({
-   status,updated_at:new Date().toISOString()
-  }).eq("id",recordId).eq("seller_id",state.user.id);
-  if(error)return fail("Order request",error);
-  notify("Request status updated.");
-  renderAccount();
-  return;
- }
-
- if(action==="admin-mutate"){
-  if(!requireAdmin())return;
-  const table=target.dataset.table;
-  const field=target.dataset.field;
-  const value=target.dataset.value;
-  const backRoute=target.dataset.route||"admin";
-  if(!["products","shops","community_posts","order_requests","job_applications"].includes(table))return;
-  const {error}=await db.from(table).update({[field]:value}).eq("id",recordId);
-  if(error)return fail("Admin update",error);
-  notify("Record updated.");
-  if(table==="products"||table==="shops")await loadMarketplace();
-  return navigate(backRoute);
- }
+/* actions */
+const A={
+  login:async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)fail("oauth",error)},
+  logout:async()=>{await sb.auth.signOut();S.user=null;S.admin=false;S.profile=null;prev="";await identity()},
+  theme:()=>theme(TH[(TH.indexOf(document.documentElement.dataset.theme)+1)%3]),
+  admin:()=>{location.hash="#/admin/dashboard"},
+  no:()=>closeM(),
+  yes:()=>{const r=confirmResolver;confirmResolver=null;$("#mb").classList.remove("open");r&&r(true)},
+  cat:d=>{S.f.cat=d.id;location.hash!=="#/explore"?location.hash="#/explore":route()},
+  open:d=>openP(d.id),
+  fav:async(d,t,e)=>{
+    e.stopPropagation();
+    if(!S.user)return toast("Sign in to save favorites.");
+    const on=S.favs.has(d.id);
+    const {error}=on
+      ?await sb.from("product_favorites").delete().eq("user_id",S.user.id).eq("product_id",d.id)
+      :await sb.from("product_favorites").insert({user_id:S.user.id,product_id:d.id});
+    if(error)return fail("favorite",error);
+    on?S.favs.delete(d.id):S.favs.add(d.id);
+    t.classList.toggle("on",!on);
+  },
+  newshop:async()=>{
+    if(!S.user)return A.login();
+    const {error}=await sb.rpc("become_merchant");
+    if(error)return fail("become_merchant",error);
+    modal(`<h3>Register your shop</h3><p class="sub">Shops are reviewed before they receive a verified badge.</p><form class="fl" data-form="shop">
+    <div class="fld"><label>Shop name</label><input name="n" required maxlength="100"></div>
+    <div class="fld"><label>Category</label><select name="c">${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
+    <div class="fld"><label>Phone</label><input name="p" type="tel" required placeholder="+2519…"></div>
+    <div class="fld"><label>Neighborhood</label><input name="nb" required></div>
+    <div class="fld"><label>About</label><textarea name="d" maxlength="800"></textarea></div>
+    <button class="btn pri">Submit for review</button></form>`);
+  },
+  apost:async d=>{
+    const rm=d.rm==="true";
+    if(!await sure(rm?"Remove this request?":"Restore this request?"))return;
+    const {error}=await sb.rpc("admin_set_post_removed",{p_id:d.id,p_removed:rm});
+    if(error)return fail("admin_set_post_removed",error);
+    toast(rm?"Request removed.":"Request restored.");
+    R[S.route]===R.ask?asks():adminTable();
+  },
+  aprod:async d=>{
+    if(!await sure(`Set listing to "${d.s}"?`))return;
+    const {error}=await sb.rpc("admin_set_product_status",{p_id:d.id,p_status:d.s});
+    if(error)return fail("admin_set_product_status",error);
+    toast("Listing updated.");adminTable();
+  },
+  ashop:async d=>{
+    if(!await sure(`Apply "${d.v||d.s}" to this shop?`))return;
+    const {error}=await sb.rpc("admin_set_shop_status",{p_id:d.id,p_shop_status:d.s||null,p_verification_status:d.v||null});
+    if(error)return fail("admin_set_shop_status",error);
+    toast("Shop updated.");adminTable();
+  },
+  auser:async d=>{
+    if(!await sure(`Set this account to "${d.s}"?`))return;
+    const {error}=await sb.rpc("admin_set_account_status",{p_user:d.id,p_status:d.s});
+    if(error)return fail("admin_set_account_status",error);
+    toast("Account updated.");adminTable();
+  },
+  arep:async d=>{
+    if(!await sure(`Mark this report as ${d.s}?`))return;
+    const {error}=await sb.rpc("admin_resolve_report",{p_id:d.id,p_status:d.s});
+    if(error)return fail("admin_resolve_report",error);
+    toast("Report "+d.s+".");adminTable();
+  },
+  aai:async d=>{
+    if(!await sure(`${d.s==="approved"?"Approve":"Dismiss"} this recommendation? Approval records your decision only; nothing runs automatically.`))return;
+    const {error}=await sb.from("ai_recommendations").update({status:d.s,reviewed_by:S.user.id,reviewed_at:new Date().toISOString()}).eq("id",d.id);
+    if(error)return fail("ai_recommendations",error);
+    toast("Decision saved.");ai();
+  },
+  airun:async()=>{
+    toast("Analyzing aggregated activity…");
+    const {data,error}=await sb.functions.invoke("ai-platform-monitor",{body:{task:"analyze_recent_activity"}});
+    if(error)return fail("ai-platform-monitor",error);
+    toast(data?.message||"Analysis complete.");ai();
+  },
+  reqv:async d=>{
+    if(!await sure("Send a verification request for this shop? An administrator will review it. Any fee is arranged directly with the administrator, outside this app."))return;
+    const {error}=await sb.from("shop_verifications").insert({shop_id:d.id,submitted_by:S.user.id,status:"pending"});
+    if(error)return fail("shop_verifications",error);
+    toast("Verification requested.");
+  },
+  agrant:d=>modal(`<h3>Grant verified badge</h3><p class="sub">Use this after payment is confirmed outside the platform.</p><form class="fl" data-form="grant" data-id="${esc(d.id)}" data-kind="${esc(d.kind)}">
+  <div class="fld"><label>Duration in days (blank = no expiry)</label><input name="d" inputmode="numeric" value="365"></div>
+  <div class="fld"><label>Note (e.g. payment reference)</label><input name="n" maxlength="200"></div>
+  <button class="btn pri">Grant verified badge</button></form>`),
+  arevoke:async d=>{
+    if(!await sure("Remove the verified badge?"))return;
+    const {error}=await sb.rpc(d.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:d.id,p_revoke:true});
+    if(error)return fail("revoke verification",error);
+    toast("Badge removed.");await loadPublic();adminTable();
+  },
+  apg:d=>{S.ad.page=Math.max(0,S.ad.page+Number(d.d));adminTable()}
+};
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");
+  if(t&&A[t.dataset.act]){if(t.tagName==="A")e.preventDefault();A[t.dataset.act](t.dataset,t,e)}
 });
 
-/* FORM SUBMISSIONS */
-document.addEventListener("submit",async event=>{
- const form=event.target;
- if(!(form instanceof HTMLFormElement))return;
- event.preventDefault();
+const phone=v=>{
+  let p=String(v||"").replace(/[\s()-]/g,"");
+  if(/^0[97]\d{8}$/.test(p))p="+251"+p.slice(1);
+  return /^\+[1-9]\d{7,14}$/.test(p)?p:null;
+};
+const slug=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+"-"+Math.random().toString(36).slice(2,7);
 
- if(form.id==="profileForm"){
-  if(!state.user)return signIn();
-  const values=new FormData(form);
-  const phone=String(values.get("phone")||"").replace(/[\s()-]/g,"");
-  const normalized=/^0[97]\d{8}$/.test(phone)?"+251"+phone.slice(1):phone;
-  if(!/^\+[1-9]\d{7,14}$/.test(normalized)){
-   notify("Enter a valid international phone number.");
-   return;
+const F={
+  setup:async f=>{
+    const v=Object.fromEntries(new FormData(f)),p=phone(v.p);
+    if(!p)return toast("Enter a valid phone number, like +2519XXXXXXXX.",true);
+    const {error}=await sb.rpc("complete_my_profile",{p_full_name:v.n.trim(),p_phone_e164:p,p_role:v.r});
+    if(error)return fail("complete_my_profile",error);
+    const t=tg(v.t)||null;
+    if(t){const x=await sb.from("profiles").update({telegram_username:t}).eq("id",S.user.id);if(x.error)fail("telegram",x.error)}
+    closeM();toast("Profile saved.");prev="";identity();
+  },
+  prof:async f=>{
+    const v=Object.fromEntries(new FormData(f));
+    const {error}=await sb.from("profiles").update({full_name:v.n.trim(),telegram_username:tg(v.t)||null}).eq("id",S.user.id);
+    if(error)return fail("profile update",error);
+    toast("Profile updated.");prev="";identity();
+  },
+  ask:async f=>{
+    if(!S.user)return A.login();
+    const t=String(new FormData(f).get("t")||"").trim();if(!t)return;
+    const {error}=await sb.from("looking_for_posts").insert({author_id:S.user.id,content:t,expires_at:new Date(Date.now()+30*864e5).toISOString()});
+    if(error)return fail("ask insert",error);
+    f.reset();toast("Posted.");asks();
+  },
+  reply:async f=>{
+    if(!S.user)return A.login();
+    const c=String(new FormData(f).get("c")||"").trim();if(!c)return;
+    const {error}=await sb.from("post_comments").insert({post_id:f.dataset.id,user_id:S.user.id,content:c});
+    if(error)return fail("comment",error);
+    toast("Reply posted.");asks();
+  },
+  shop:async f=>{
+    const v=Object.fromEntries(new FormData(f)),p=phone(v.p);
+    if(!p)return toast("Enter a valid phone number.",true);
+    const {error}=await sb.from("shops").insert({owner_id:S.user.id,name:v.n.trim(),slug:slug(v.n),description:v.d.trim()||null,category_id:v.c,phone_e164:p,neighborhood:v.nb.trim()});
+    if(error)return fail("shop insert",error);
+    closeM();toast("Shop submitted for review.");await loadPublic();route();
+  },
+  post:async f=>{
+    const b=f.querySelector("button"),v=Object.fromEntries(new FormData(f)),files=[...f.img.files];
+    if(files.length>10||files.some(x=>x.size>20971520))return toast("Use up to 10 photos, 20 MB each.",true);
+    const pr=v.pt==="free"?0:num(v.price);
+    if(pr===null||pr<0)return toast("Enter a valid price, like 12,500 or 12500.50.",true);
+    b.disabled=true;const now=new Date();
+    const {data,error}=await sb.from("products").insert({
+      seller_id:S.user.id,shop_id:v.shop||null,title:v.title.trim(),slug:slug(v.title),
+      description:v.d.trim(),price_etb:pr,pricing_type:v.pt,category_id:v.cat,condition:v.cond,
+      city_id:v.city||null,neighborhood:v.nb.trim(),availability:"available",listing_status:"active",
+      published_at:now.toISOString(),expires_at:new Date(+now+60*864e5).toISOString(),view_count:0
+    }).select("id").single();
+    if(error){b.disabled=false;if(/POST_LIMIT/.test(error.message))return limitModal(v.shop);return fail("product insert",error)}
+    let bad=0,why="";
+    for(let i=0;i<files.length;i++){
+      const path=`${S.user.id}/${data.id}/${i}.jpg`;
+      const u=await sb.storage.from(CFG.bucket).upload(path,await shrink(files[i]),{contentType:"image/jpeg"});
+      if(u.error){bad++;why=u.error.message;console.error("upload",u.error);continue}
+      const r=await sb.from("product_images").insert({product_id:data.id,storage_path:path,display_order:i});
+      if(r.error){bad++;why=r.error.message;console.error("image row",r.error)}
+    }
+    b.disabled=false;
+    toast(bad?`Listing published, but ${bad} photo(s) failed to upload.${DEV?" "+why:""}`:"Listing published.",!!bad);
+    await loadPublic();location.hash="#/explore";
+  },
+  grant:async f=>{
+    const v=Object.fromEntries(new FormData(f)),d=v.d.trim()===""?null:parseInt(v.d,10);
+    if(d!==null&&(Number.isNaN(d)||d<1))return toast("Enter a number of days, or leave it blank for no expiry.",true);
+    const {error}=await sb.rpc(f.dataset.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:f.dataset.id,p_days:d,p_note:v.n.trim()||null});
+    if(error)return fail("grant verification",error);
+    closeM();toast("Verified badge granted.");await loadPublic();adminTable();
+  },
+  asearch:f=>{S.ad.q=String(new FormData(f).get("q")||"").trim();S.ad.page=0;adminTable()}
+};
+document.addEventListener("submit",async e=>{
+  const f=e.target;
+  if(f.dataset.form&&F[f.dataset.form]){
+    e.preventDefault();
+    try{await F[f.dataset.form](f)}catch(x){console.error(x);toast("Something went wrong. Please try again.",true)}
   }
-  const telegram=String(values.get("telegram")||"").replace(/^@/,"").replace(/[^\w]/g,"");
-  const {error}=await db.from("profiles").update({
-   full_name:String(values.get("name")||"").trim(),
-   phone_e164:normalized,
-   telegram_username:telegram||null
-  }).eq("id",state.user.id);
-  if(error)return fail("Profile update",error);
-  notify("Profile updated.");
-  await loadIdentity();
-  return navigate("profile");
- }
-
- if(form.id==="shopForm"){
-  if(!state.user)return signIn();
-  const values=new FormData(form);
-  const phone=String(values.get("phone")||"").replace(/[\s()-]/g,"");
-  const normalized=/^0[97]\d{8}$/.test(phone)?"+251"+phone.slice(1):phone;
-  if(!/^\+[1-9]\d{7,14}$/.test(normalized)){
-   notify("Enter a valid shop phone number.");
-   return;
-  }
-  const name=String(values.get("name")||"").trim();
-  const telegram=String(values.get("telegram")||"").replace(/^@/,"").replace(/[^\w]/g,"");
-  const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+crypto.randomUUID().slice(0,6);
-
-  const {error}=await db.from("shops").insert({
-   owner_id:state.user.id,
-   name,
-   slug,
-   category_id:values.get("category"),
-   phone_e164:normalized,
-   telegram_url:telegram?`https://t.me/${telegram}`:null,
-   neighborhood:String(values.get("neighborhood")||"").trim(),
-   description:String(values.get("description")||"").trim()||null
-  });
-  if(error)return fail("Shop registration",error);
-  notify("Shop submitted.");
-  await loadMarketplace();
-  return navigate("shops");
- }
-
- if(form.id==="communityForm"){
-  if(!state.user)return signIn();
-  const values=new FormData(form);
-  const kind=String(values.get("kind")||"general");
-  const body=String(values.get("body")||"").trim();
-  const title=String(values.get("jobtitle")||"").trim();
-  if(kind==="job"&&!title){notify("Please enter the job title.");return;}
-  const allowed=["promotion","availability","looking_for","job","business_opportunity","announcement","general"];
-  if(!allowed.includes(kind)||body.length<5||body.length>2500)return notify("Check your post details.");
-
-  const {error}=await db.from("community_posts").insert({
-   author_id:state.user.id,
-   post_type:kind,
-   content:body,
-   job_title:kind==="job"?title:null,
-   location_text:String(values.get("location")||"").trim()||null,
-   contact_text:String(values.get("contact")||"").trim()||null,
-   status:"published"
-  });
-  if(error)return fail("Community post",error);
-  notify("Your post has been published.");
-  form.reset();
-  state.communityComposerOpen=false;
-  form.classList.add("hidden");
-  const toggleBtn=$('[data-action="toggle-community-composer"]');
-  if(toggleBtn)toggleBtn.textContent="+ Publish post";
-  return loadCommunity(false,true);
- }
-
- if(form.id==="orderForm"){
-  if(!state.user)return signIn();
-  const values=new FormData(form);
-  const quantity=Number(values.get("quantity"));
-  if(!Number.isInteger(quantity)||quantity<1||quantity>999)return notify("Enter a valid quantity.");
-
-  const {error}=await db.from("order_requests").insert({
-   product_id:values.get("product"),
-   buyer_id:state.user.id,
-   seller_id:values.get("seller"),
-   quantity,
-   message:String(values.get("message")||"").trim()||null,
-   status:"requested"
-  });
-  if(error)return fail("Order request",error);
-  closeModal();
-  notify("Your request has been sent to the seller.");
-  return;
- }
-
- if(form.id==="productForm"){
-  if(!state.user)return signIn();
-  const values=new FormData(form);
-  const files=[...(form.querySelector('[name="photos"]').files||[])];
-  if(files.length<1||files.length>10)return notify("Add between 1 and 10 photos.");
-
-  const button=form.querySelector("button[type=submit],button:not([type])");
-  button.disabled=true;
-
-  try{
-   const compressed=[];
-   for(const f of files){
-    compressed.push(await compressImage(f));
-   }
-
-   const productPayload={
-    title:String(values.get("title")||"").trim(),
-    price_etb:values.get("pricing")==="free"?0:Number(values.get("price")||0),
-    pricing_type:values.get("pricing"),
-    category_id:values.get("category"),
-    condition:values.get("condition"),
-    city_id:values.get("city")||null,
-    neighborhood:String(values.get("neighborhood")||"").trim(),
-    description:String(values.get("description")||"").trim(),
-    shop_id:values.get("shop")||null
-   };
-
-   const {data:created,error:createError}=await db.functions.invoke("create-product",{
-    body:productPayload
-   });
-   if(createError)throw createError;
-   const productId=created?.product_id||created?.id;
-   if(!productId)throw new Error("The product service did not return a product ID.");
-
-   for(let index=0;index<compressed.length;index++){
-    const item=compressed[index];
-    const path=`${state.user.id}/${productId}/${crypto.randomUUID()}.${item.ext}`;
-    const upload=await db.storage.from(CONFIG.bucket).upload(path,item.blob,{
-     contentType:item.type,upsert:false
-    });
-    if(upload.error)throw upload.error;
-
-    const imageRow=await db.from("product_images").insert({
-     product_id:productId,
-     storage_path:path,
-     display_order:index
-    });
-    if(imageRow.error)throw imageRow.error;
-   }
-
-   notify("Product published.");
-   await loadMarketplace();
-   return navigate("dashboard");
-  }catch(error){
-   console.error("Product publishing",error);
-   notify(error.message||"Product could not be published.");
-  }finally{
-   button.disabled=false;
-  }
- }
 });
 
-/* FILTERS AND SEARCH */
-document.addEventListener("input",event=>{
- if(event.target.id==="productSearch")filterProducts();
+/* admin center */
+const AD={
+  users:{t:"profiles",sel:"id,full_name,account_status,created_at",q:"full_name",cols:[["Name",r=>esc(r.full_name)+" "+vt(S.sv.has(r.id))],["Status",r=>badge(r.account_status)],["Joined",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"seller"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"seller"})+" "+btn("Grant posts","agive",{user:r.id})+" "+(r.id===S.user.id?"":btn(r.account_status==="suspended"?"Reactivate":"Suspend","auser",{id:r.id,s:r.account_status==="suspended"?"active":"suspended"}))},
+  products:{t:"products",sel:"id,title,price_etb,listing_status,availability,published_at",q:"title",ord:"published_at",cols:[["Title",r=>esc(r.title)],["Price",r=>money(r.price_etb)],["Status",r=>badge(r.listing_status)],["Availability",r=>esc(r.availability)],["Posted",r=>date(r.published_at)]],act:r=>r.listing_status==="removed"?btn("Restore","aprod",{id:r.id,s:"active"}):btn("Remove","aprod",{id:r.id,s:"removed"},"danger")},
+  shops:{t:"shops",sel:"id,owner_id,name,verification_status,verified_until,shop_status,created_at",q:"name",cols:[["Shop",r=>esc(r.name)],["Verification",r=>vt(isV(r))+(r.verified_until?` until ${date(r.verified_until)}`:"")],["Shop status",r=>badge(r.shop_status)],["Created",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"shop"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"shop"})+" "+btn("Grant posts","agive",{user:r.owner_id,shop:r.id})+" "+(r.shop_status==="suspended"?btn("Reactivate","ashop",{id:r.id,s:"active"}):btn("Suspend","ashop",{id:r.id,s:"suspended"},"danger"))},
+  verif:{t:"shop_verifications",sel:"id,shop_id,status,created_at",cols:[["Shop",r=>esc(S.shops.find(x=>x.id===r.shop_id)?.name||String(r.shop_id).slice(0,8))],["Status",r=>badge(r.status)],["Requested",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.shop_id,kind:"shop"})},
+  asks:{t:"looking_for_posts",sel:"id,content,status,deleted_at,created_at",q:"content",cols:[["Request",r=>esc(aq(r).t)],["Status",r=>badge(r.deleted_at?"removed":r.status)],["Posted",r=>date(r.created_at)]],act:r=>btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger")},
+  reports:{t:"reports",sel:"id,target_type,reason,status,created_at",q:"reason",cols:[["Type",r=>esc(r.target_type)],["Reason",r=>esc(r.reason)],["Status",r=>badge(r.status)],["Reported",r=>date(r.created_at)]],act:r=>/pending|new|open/i.test(r.status)?btn("Resolve","arep",{id:r.id,s:"resolved"})+" "+btn("Reject","arep",{id:r.id,s:"rejected"}):""},
+  logs:{t:"admin_activity_logs",sel:"id,action,target_type,created_at",cols:[["Action",r=>esc(String(r.action).replace(/_/g," "))],["Target",r=>esc(r.target_type||"—")],["When",r=>new Date(r.created_at).toLocaleString()]]},
+  finance:{t:"payment_events",sel:"id,payment_id,event_type,note,created_at",cols:[["Event",r=>esc(r.event_type)],["Payment",r=>esc(String(r.payment_id).slice(0,8))],["Note",r=>esc(r.note||"—")],["When",r=>new Date(r.created_at).toLocaleString()]]}
+};
 
- if(event.target.id==="shopSearch"){
-  const q=event.target.value.toLowerCase();
-  const host=$("#shopGrid");
-  if(host)host.innerHTML=state.shops.filter(s=>
-   (s.name+" "+(s.description||"")+" "+(s.neighborhood||"")).toLowerCase().includes(q)
-  ).map(shopCard).join("")||'<div class="empty">No matching shops.</div>';
- }
+R.admin=async sub=>{
+  sub=sub||"dashboard";
+  S.ad={...S.ad,kind:sub,page:0,q:""};
+  const T=[["dashboard","Dashboard"],["users","Users"],["products","Products"],["shops","Shops & directory"],["verif","Verification requests"],["revenue","Revenue"],["payments","Payments"],["packages","Packages & prices"],["services","Active services"],["credits","Posting usage"],["finance","Financial audit"],["asks","Ask DireDawa"],["reports","Reports"],["settings","Settings"],["ai","AI insights"],["logs","Activity"]];
+  V(`<h1 class="t">Admin Center</h1><p class="sub">Every action here is checked on the server and logged.</p>
+  <nav class="tabs">${T.map(t=>`<a href="#/admin/${t[0]}" class="${t[0]===sub?"on":""}">${t[1]}</a>`).join("")}</nav>
+  <div id="adm">${sk(3)}</div>`);
+  if(sub==="revenue")return revenue();
+  if(sub==="payments")return payments();
+  if(sub==="packages")return packages();
+  if(sub==="services")return services();
+  if(sub==="credits")return credits();
+  if(sub==="settings")return settings();
+  if(sub==="ai")return ai();
+  if(AD[sub])return adminTable();
+  return dash();
+};
 
- if(event.target.id==="communitySearch")renderCommunityFeed(false);
-});
-document.addEventListener("change",event=>{
- if(["categoryFilter","neighborhoodFilter","productSort"].includes(event.target.id))filterProducts();
- if(["communityType","communityHood"].includes(event.target.id))renderCommunityFeed(false);
-});
-
-$("#globalSearch").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  location.hash="#/explore";
-  setTimeout(()=>{
-   const search=$("#productSearch");
-   if(search){search.value=event.target.value;filterProducts();}
-  },80);
- }
-});
-
-$("#themeButton").addEventListener("click",()=>{
- setTheme(state.theme==="light"?"dark":"light");
-});
-$("#authButton").addEventListener("click",()=>{
- state.user?signOut():signIn();
-});
-
-/* AUTH STATE */
-if(db){
- db.auth.onAuthStateChange((event)=>{
-  if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
-   setTimeout(async()=>{
-    await loadIdentity();
-    if(event!=="TOKEN_REFRESHED")routeFromHash();
-   },0);
-  }
- });
+let logged=false;
+async function dash(){
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.rpc("admin_dashboard_stats");
+  if(error){console.error("admin_dashboard_stats",error.code,error.message);adm.innerHTML=`<div class="empty">Statistics are unavailable.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
+  const L={users_total:"Registered users",users_active:"Active users",individual_sellers:"Individual sellers",merchants:"Merchants",products_total:"Products",products_active:"Active listings",products_reserved:"Reserved",products_sold:"Sold",shops_total:"Shops",shops_pending:"Pending shops",asks_total:"Ask DireDawa posts",reports_pending:"Pending reports"};
+  adm.innerHTML=`<div class="stats">${Object.entries(L).map(([k,l])=>`<div class="stat"><b>${Number(data[k]??0).toLocaleString()}</b><span>${l}</span></div>`).join("")}</div>`;
+  if(!logged){logged=true;sb.rpc("admin_record_login").then(()=>{},()=>{})}
 }
 
-/* START */
-(async function start(){
- renderNavigation();
- restoreCache();
- routeFromHash();
+async function adminTable(){
+  const k=S.ad.kind,c=AD[k],a=S.ad,adm=$("#adm");
+  if(!c||!adm)return;
+  adm.innerHTML=sk(4);
+  let q=sb.from(c.t).select(c.sel,{count:"exact"}).order(c.ord||"created_at",{ascending:false}).range(a.page*25,a.page*25+24);
+  if(a.q&&c.q)q=q.ilike(c.q,`%${a.q.replace(/[%,]/g,"")}%`);
+  const {data,error,count}=await q;
+  if(error){console.error(c.t,error.code,error.message);adm.innerHTML=`<div class="empty">Could not load this list.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
+  const n=count||0;
+  adm.innerHTML=`${c.q?`<form class="row" data-form="asearch" style="margin-bottom:12px"><input name="q" type="search" placeholder="Search" value="${esc(a.q)}" style="max-width:320px"><button class="btn">Search</button></form>`:""}
+  <div class="tw"><table><thead><tr>${c.cols.map(x=>`<th>${x[0]}</th>`).join("")}${c.act?"<th>Actions</th>":""}</tr></thead><tbody>${(data||[]).map(r=>`<tr>${c.cols.map(x=>`<td>${x[1](r)}</td>`).join("")}${c.act?`<td>${c.act(r)}</td>`:""}</tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--mu);padding:30px">Nothing here yet.</td></tr>`}</tbody></table></div>
+  <div class="row end" style="margin-top:12px"><span class="pm">${n?a.page*25+1:0}–${Math.min(n,a.page*25+25)} of ${n}</span>${btn("Previous","apg",{d:-1})}${btn("Next","apg",{d:1})}</div>`;
+}
 
- await Promise.allSettled([
-  loadIdentity(),
-  loadMarketplace()
- ]);
+const SET=[
+  ["free_posts_individual","Free posts per individual seller","number",5],
+  ["free_posts_merchant","Free posts per merchant shop","number",10],
+  ["announcement_text","Announcement banner text","text",""],
+  ["listing_rules","Listing rules","textarea",""],
+  ["payment_instructions","Payment instructions shown to sellers (accounts, how to pay)","textarea",""]
+];
+async function settings(){
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.from("platform_settings").select("setting_key,setting_value");
+  if(error){fail("platform_settings",error);adm.innerHTML='<div class="empty">Could not load settings.</div>';return}
+  const m=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));
+  adm.innerHTML=`<form class="card fl" style="max-width:620px" data-form="sets">${SET.map(([k,l,t,d])=>`<div class="fld"><label>${l}</label>${t==="textarea"?`<textarea name="${k}">${esc(m[k]??d)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(m[k]??d)}">`}</div>`).join("")}<button class="btn pri">Save settings</button></form>`;
+}
+F.sets=async f=>{
+  const v=Object.fromEntries(new FormData(f));
+  if(!await sure("Save platform settings?"))return;
+  for(const [k,,t] of SET){
+    const {error}=await sb.rpc("admin_set_setting",{p_key:k,p_value:t==="number"?Number(v[k]):v[k]});
+    if(error)return fail("admin_set_setting",error);
+  }
+  toast("Settings saved.");
+};
 
- await navigate(state.route);
-})();
+async function ai(){
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.from("ai_recommendations").select("*").order("created_at",{ascending:false}).limit(30);
+  if(error){fail("ai_recommendations",error);return}
+  adm.innerHTML=`<div class="row" style="margin-bottom:14px"><p class="sub sp" style="margin:0">Recommendations come from aggregated activity only. You decide what happens next.</p>${btn("Analyze recent activity","airun",{},"pri")}</div>
+  ${(data||[]).map(r=>`<div class="card" style="margin-bottom:10px"><div class="row"><b class="sp">${esc(r.title)}</b>${badge(r.status)}<span class="bd">${esc(r.priority)}</span></div><p>${esc(r.summary)}</p>${r.suggested_action?`<p class="pm">Suggested: ${esc(r.suggested_action)}</p>`:""}${/pending|new/i.test(r.status)?`<div class="row">${btn("Approve","aai",{id:r.id,s:"approved"})} ${btn("Dismiss","aai",{id:r.id,s:"dismissed"})}</div>`:""}</div>`).join("")||'<div class="empty">No recommendations yet.</div>'}`;
+}
+
+const tbl=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="9" style="text-align:center;color:var(--mu);padding:26px">Nothing here yet.</td></tr>`}</tbody></table></div>`;
+const live=x=>x.status==="active"&&(!x.expires_at||new Date(x.expires_at)>Date.now());
+
+R.dashboard=async()=>{
+  if(!S.user){V(`<div class="empty">Sign in to see your dashboard.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
+  V(sk(4));
+  const sh=(await sb.from("shops").select("*").eq("owner_id",S.user.id)).data||[];
+  const [ind,pay,act,prods,...ss]=await Promise.all([
+    sb.rpc("my_posting_status",{p_shop:null}),
+    sb.from("payment_submissions").select("id,package_type,amount_etb,status,reference_number,created_at,admin_note").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(20),
+    sb.from("active_packages").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(20),
+    sb.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",S.user.id).is("deleted_at",null).order("published_at",{ascending:false}).limit(50),
+    ...sh.map(x=>sb.rpc("my_posting_status",{p_shop:x.id}))
+  ]);
+  const line=(d,l)=>d?.data?`<p style="margin:8px 0">${l}: <b>${d.data.free_used} of ${d.data.free_limit}</b>${d.data.credits>0?` · Paid posts left: <b>${d.data.credits}</b>`:""}</p>${d.data.free_used>=d.data.free_limit&&d.data.credits<=0?'<p class="pm">You have used all your free listings. Buy additional posts to publish more.</p>':""}`:"";
+  V(`<div class="row"><div class="sp"><h1 class="t">Your dashboard</h1><p class="sub">Listings, posting allowance and paid services.</p></div><a class="btn pri" href="#/post">Post a product</a></div>
+  <div class="grid shg">
+    <div class="card"><b>You</b> ${vt(S.sv.has(S.user.id))}${line(ind,"Free posts used")}<div class="row">${btn("Buy posts","buy",{kind:"publishing"})}${S.sv.has(S.user.id)?"":btn("Get verified","buy",{kind:"verification"})}</div></div>
+    ${sh.map((x,i)=>`<div class="card"><b>${esc(x.name)}</b> ${vt(isV(x))}${line(ss[i],"Free shop listings used")}<div class="row">${btn("Buy posts","buy",{kind:"publishing",shop:x.id})}${isV(x)?"":btn("Get verified","buy",{kind:"verification",shop:x.id})}${btn("Feature shop","buy",{kind:"promotion",shop:x.id})}</div></div>`).join("")}
+  </div>
+  <h2>My listings</h2>${tbl(["Listing","Status","Views","Availability","Actions"],(prods.data||[]).map(p=>`<tr><td>${esc(p.title)}</td><td>${badge(p.listing_status)}</td><td>${Number(p.view_count||0)}</td><td>${esc(p.availability)}</td><td>${["available","reserved","sold"].filter(v=>v!==p.availability).map(v=>btn(v,"avail",{id:p.id,v})).join(" ")} ${btn("Promote","buy",{kind:"promotion",product:p.id})}</td></tr>`).join(""))}
+  <h2>Active services</h2>${tbl(["Service","Details","Until","Status"],(act.data||[]).map(a=>`<tr><td>${esc(a.package_type)}</td><td>${a.package_type==="publishing"?a.posts_remaining+" posts left":a.package_type==="verification"?"Verified badge":"Promotion"}</td><td>${a.expires_at?date(a.expires_at):"No expiry"}</td><td>${badge(live(a)?"active":a.status)}</td></tr>`).join(""))}
+  <h2>Payment requests</h2>${tbl(["Service","Amount","Reference","Date","Status","Note"],(pay.data||[]).map(p=>`<tr><td>${esc(p.package_type)}</td><td>${money(p.amount_etb)}</td><td>${esc(p.reference_number)}</td><td>${date(p.created_at)}</td><td>${badge(p.status)}</td><td>${esc(p.admin_note||"")}</td></tr>`).join(""))}`);
+};
+
+async function revenue(){
+  const adm=$("#adm");if(!adm)return;
+  const {data:d,error}=await sb.rpc("admin_revenue_stats");
+  if(error){fail("admin_revenue_stats",error);adm.innerHTML='<div class="empty">Revenue figures are unavailable.</div>';return}
+  const M=[["Approved revenue",d.total],["This month",d.month],["This week",d.week],["Additional posts",d.publishing],["Verification",d.verification],["Promotions",d.promotion],["Pending (not counted)",d.pending_amount]];
+  const N=[["Pending payments",d.pending_count],["Rejected payments",d.rejected],["Active verifications",d.active_subs],["Active promotions",d.active_promos]];
+  const mx=Math.max(1,...(d.months||[]).map(x=>Number(x.amt||0)));
+  adm.innerHTML=`<div class="stats">${M.map(([l,v])=>`<div class="stat"><b>${money(v)}</b><span>${l}</span></div>`).join("")}${N.map(([l,v])=>`<div class="stat"><b>${Number(v||0)}</b><span>${l}</span></div>`).join("")}</div>
+  <h2>Approved revenue by month</h2><div class="card">${(d.months||[]).map(x=>`<div class="row" style="margin:6px 0"><span style="width:70px">${esc(x.m)}</span><div style="flex:1;background:var(--s2);border-radius:8px"><div style="width:${Math.round(Number(x.amt||0)/mx*100)}%;background:var(--ac);height:14px;border-radius:8px"></div></div><b>${money(x.amt)}</b></div>`).join("")||'<p class="pm">No approved payments yet.</p>'}</div>`;
+}
+
+const chips=(l,cur,a,k)=>`<div class="chips" style="margin-bottom:12px">${l.map(x=>`<button class="chip ${x===cur?"on":""}" data-act="${a}" data-${k}="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+
+async function payments(st){
+  st=st||"pending";S.ad.pst=st;
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.rpc("admin_list_payments",{p_status:st==="all"?null:st,p_limit:50,p_offset:0});
+  if(error){fail("admin_list_payments",error);adm.innerHTML='<div class="empty">Could not load payments.</div>';return}
+  adm.innerHTML=chips(["pending","approved","rejected","all"],st,"pst","s")+tbl(["From","Service","Target","Amount","Method","Reference","Date","Status","Actions"],(data.rows||[]).map(r=>`<tr><td>${esc(r.user_name||"—")}</td><td>${esc(r.package_type)}</td><td>${esc(r.product_title||r.shop_name||"Account")}</td><td>${money(r.amount_etb)}</td><td>${esc(r.payment_method)}</td><td>${esc(r.reference_number)}</td><td>${date(r.created_at)}</td><td>${badge(r.status)}</td><td>${r.receipt_path?btn("Receipt","rcpt",{p:r.receipt_path})+" ":""}${r.status==="pending"?btn("Approve","rev",{id:r.id,ok:1})+" "+btn("Reject","rev",{id:r.id,ok:0},"danger"):esc(r.admin_note||"")}</td></tr>`).join(""));
+}
+
+async function packages(){
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.rpc("admin_list_packages");
+  if(error){fail("admin_list_packages",error);adm.innerHTML='<div class="empty">Could not load packages.</div>';return}
+  S.pk=data;
+  const sec=(k,l)=>`<div class="row" style="margin:18px 0 8px"><h2 class="sp" style="margin:0">${l}</h2>${btn("New package","apkg",{k})}</div>`+tbl(["Name","Price","Days",k==="publishing"?"Posts":k==="promotion"?"Placement":"","Status",""],(data[k]||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.price_etb)}</td><td>${r.duration_days??"—"}</td><td>${k==="publishing"?r.additional_posts:k==="promotion"?esc(r.placement||""):""}</td><td>${badge(r.is_active?"active":"inactive")}</td><td>${btn("Edit","apkg",{k,id:r.id})}</td></tr>`).join(""));
+  adm.innerHTML='<p class="sub">You set every price. Nothing is hardcoded.</p>'+sec("publishing","Additional post packages")+sec("verification","Verification packages")+sec("promotion","Promotion and featured packages");
+}
+
+async function services(t){
+  t=t||"promotion";S.ad.svc=t;
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.rpc("admin_list_active",{p_type:t});
+  if(error){fail("admin_list_active",error);adm.innerHTML='<div class="empty">Could not load services.</div>';return}
+  adm.innerHTML=chips(["promotion","verification","publishing"],t,"svt","t")+tbl(["Owner","Target","Left","Until","Status","Actions"],(data||[]).map(r=>`<tr><td>${esc(r.owner_name||"—")}</td><td>${esc(r.product_title||r.shop_name||"Account")}</td><td>${t==="publishing"?r.posts_remaining:"—"}</td><td>${r.expires_at?date(r.expires_at):"No expiry"}</td><td>${badge(live(r)?"active":r.status)}</td><td>${r.status==="active"?btn("Suspend","asvc",{id:r.id,s:"suspended"},"danger"):btn("Reactivate","asvc",{id:r.id,s:"active"})}</td></tr>`).join(""));
+}
+
+async function credits(){
+  const adm=$("#adm");if(!adm)return;
+  const {data,error}=await sb.rpc("admin_posting_usage");
+  if(error){fail("admin_posting_usage",error);adm.innerHTML='<div class="empty">Could not load usage.</div>';return}
+  adm.innerHTML='<p class="sub">Accounts with the most listings. High counts can signal spam.</p>'+tbl(["Account","Scope","Free used","Paid used","Total",""],(data||[]).map(r=>`<tr><td>${esc(r.full_name||"—")}</td><td>${esc(r.shop_name||"Individual")}</td><td>${r.free_used}</td><td>${r.paid_used}</td><td>${r.total}</td><td>${btn("Grant posts","agive",{user:r.user_id,shop:r.shop_id||""})}</td></tr>`).join(""));
+}
+
+Object.assign(A,{
+  share:async d=>{
+    const u=location.origin+location.pathname+"#/p/"+d.id;
+    try{if(navigator.share){await navigator.share({title:"DireGebeya",url:u});return}await navigator.clipboard.writeText(u);toast("Link copied.")}
+    catch(_){toast(u)}
+  },
+  avail:async d=>{
+    const {error}=await sb.from("products").update({availability:d.v}).eq("id",d.id).eq("seller_id",S.user.id);
+    if(error)return fail("availability",error);
+    toast("Listing updated.");await loadPublic();R.dashboard();
+  },
+  buy:async d=>{
+    if(!S.user)return A.login();
+    const [tb,ti]={publishing:["publishing_packages","Buy additional posts"],verification:["verification_packages","Get verified"],promotion:["promotion_packages","Promote"]}[d.kind];
+    const {data,error}=await sb.from(tb).select("*").eq("is_active",true).order("price_etb");
+    if(error)return fail(tb,error);
+    if(!data?.length)return toast("No packages are available for this service yet.",true);
+    modal(`<h3>${ti}</h3><form class="fl" data-form="pay" data-kind="${esc(d.kind)}" data-shop="${esc(d.shop||"")}" data-product="${esc(d.product||"")}">
+    <div class="fld"><label>Package</label><select name="pk">${data.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${money(p.price_etb)}${p.additional_posts?` · ${p.additional_posts} posts`:""}${p.duration_days?` · ${p.duration_days} days`:""}</option>`).join("")}</select></div>
+    <div class="card" style="background:var(--s2)"><b>How to pay</b><p class="pm" style="white-space:pre-wrap;margin:4px 0 0">${esc(S.pub.payment_instructions||"Payment is made outside this app. Contact the administrator for account details.")}</p></div>
+    <div class="fld"><label>Payment method</label><select name="m"><option>Telebirr</option><option>CBE Birr</option><option>Bank transfer</option><option>Cash to administrator</option><option>Other</option></select></div>
+    <div class="fld"><label>Payment reference or transaction ID</label><input name="r" required maxlength="80"></div>
+    <div class="fld"><label>Receipt photo (optional)</label><input name="f" type="file" accept="image/*"></div>
+    <button class="btn pri">Submit for review</button><p class="pm">An administrator reviews your payment. Nothing is activated until it is confirmed.</p></form>`);
+  },
+  pst:d=>payments(d.s),
+  svt:d=>services(d.t),
+  rev:d=>{
+    const ok=d.ok==="1";
+    modal(`<h3>${ok?"Approve":"Reject"} payment</h3><form class="fl" data-form="rev" data-id="${esc(d.id)}" data-ok="${ok?1:0}">
+    <div class="fld"><label>${ok?"Note (optional)":"Reason"}</label><input name="n" ${ok?"":"required"} maxlength="300"></div>
+    <button class="btn pri">${ok?"Approve and activate":"Reject payment"}</button></form>`);
+  },
+  rcpt:async d=>{
+    const {data,error}=await sb.storage.from("payment-receipts").createSignedUrl(d.p,120);
+    if(error)return fail("receipt",error);
+    window.open(data.signedUrl,"_blank","noopener");
+  },
+  asvc:async d=>{
+    if(!await sure(`Set this service to "${d.s}"?`))return;
+    const {error}=await sb.rpc("admin_set_package_status",{p_id:d.id,p_status:d.s});
+    if(error)return fail("admin_set_package_status",error);
+    toast("Service updated.");await loadPublic();services(S.ad.svc);
+  },
+  agive:d=>modal(`<h3>Grant posting credits</h3><form class="fl" data-form="give" data-user="${esc(d.user)}" data-shop="${esc(d.shop||"")}">
+  <div class="fld"><label>Number of posts</label><input name="p" inputmode="numeric" value="5" required></div>
+  <div class="fld"><label>Valid for days (blank = no expiry)</label><input name="d" inputmode="numeric"></div>
+  <div class="fld"><label>Reason</label><input name="n" required maxlength="200"></div>
+  <button class="btn pri">Grant posts</button></form>`),
+  apkg:d=>{
+    const r=d.id?((S.pk||{})[d.k]||[]).find(x=>x.id===d.id)||{}:{};
+    modal(`<h3>${d.id?"Edit":"New"} package</h3><form class="fl" data-form="pkg" data-k="${esc(d.k)}" data-id="${esc(d.id||"")}">
+    <div class="fld"><label>Name</label><input name="name" required maxlength="80" value="${esc(r.name||"")}"></div>
+    <div class="fld"><label>Description</label><input name="d" maxlength="300" value="${esc(r.description||"")}"></div>
+    <div class="fl f2">
+      <div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" required value="${esc(r.price_etb??"")}"></div>
+      <div class="fld"><label>Days (blank = no expiry)</label><input name="days" inputmode="numeric" value="${esc(r.duration_days??"")}"></div>
+    </div>
+    ${d.k==="publishing"?`<div class="fld"><label>Number of posts</label><input name="posts" inputmode="numeric" required value="${esc(r.additional_posts??"")}"></div>`:""}
+    ${d.k==="promotion"?`<div class="fld"><label>Placement</label><input name="pl" maxlength="40" placeholder="e.g. home" value="${esc(r.placement||"")}"></div>`:""}
+    <label class="row"><input type="checkbox" name="act" style="width:auto" ${r.is_active!==false?"checked":""}> Active (available to sellers)</label>
+    <button class="btn pri">Save package</button></form>`);
+  }
+});
+
+Object.assign(F,{
+  pay:async f=>{
+    const v=Object.fromEntries(new FormData(f)),b=f.querySelector("button.pri"),file=f.f.files[0];
+    b.disabled=true;let rp=null;
+    if(file){
+      rp=`${S.user.id}/${Date.now()}.jpg`;
+      const u=await sb.storage.from("payment-receipts").upload(rp,await shrink(file),{contentType:"image/jpeg"});
+      if(u.error){b.disabled=false;return fail("receipt upload",u.error)}
+    }
+    const {error}=await sb.rpc("submit_payment",{p_kind:f.dataset.kind,p_package:v.pk,p_shop:f.dataset.shop||null,p_product:f.dataset.product||null,p_method:v.m,p_reference:v.r,p_receipt:rp});
+    b.disabled=false;
+    if(error){if(/already submitted/.test(error.message))return toast("That payment reference was already submitted.",true);return fail("submit_payment",error)}
+    closeM();toast("Submitted. An administrator will review your payment.");if(S.route==="dashboard")route();
+  },
+  rev:async f=>{
+    const {error}=await sb.rpc("admin_review_payment",{p_id:f.dataset.id,p_approve:f.dataset.ok==="1",p_note:String(new FormData(f).get("n")||"").trim()||null});
+    if(error)return fail("admin_review_payment",error);
+    closeM();toast(f.dataset.ok==="1"?"Payment approved and service activated.":"Payment rejected.");await loadPublic();payments(S.ad.pst);
+  },
+  give:async f=>{
+    const v=Object.fromEntries(new FormData(f)),p=parseInt(v.p,10),d=v.d.trim()?parseInt(v.d,10):null;
+    if(!(p>0))return toast("Enter a number of posts.",true);
+    const {error}=await sb.rpc("admin_grant_posting_credits",{p_user:f.dataset.user,p_shop:f.dataset.shop||null,p_posts:p,p_days:d,p_note:v.n.trim()});
+    if(error)return fail("admin_grant_posting_credits",error);
+    closeM();toast("Posting credits granted.");
+  },
+  pkg:async f=>{
+    const v=Object.fromEntries(new FormData(f)),pr=num(v.price);
+    if(pr===null)return toast("Enter a valid price.",true);
+    const {error}=await sb.rpc("admin_save_package",{p_kind:f.dataset.k,p_data:{id:f.dataset.id||null,name:v.name.trim(),description:v.d.trim(),price:pr,days:v.days?parseInt(v.days,10):null,posts:v.posts?parseInt(v.posts,10):null,placement:v.pl||null,active:!!v.act}});
+    if(error)return fail("admin_save_package",error);
+    closeM();toast("Package saved.");packages();
+  }
+});
+
+/* start */
+sb.auth.onAuthStateChange(ev=>{if(ev==="TOKEN_REFRESHED")return;setTimeout(identity,0)});
+(async()=>{chrome();V(sk(4));await loadPublic();await identity();route()})();
 </script>
 </body>
 </html>
