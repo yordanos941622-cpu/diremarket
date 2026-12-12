@@ -11,7 +11,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DireGebeya ድሬ ገበያ — Buy, sell and ask in Dire Dawa</title>
-<meta name="description" content="Local products, markets, shops and community requests in Dire Dawa | ነፃ የመገበያያ መድረክ.">
+<meta name="description" content="Local products, markets, shops and community requests in Dire Dawa.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +121,40 @@ h1.t{font-size:26px;letter-spacing:-.6px;margin:2px 0 4px}h2{font-size:18px;marg
 html,body{overflow-x:hidden}img{max-width:100%;height:auto}.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.shg{grid-template-columns:1fr}.hero{padding:22px 16px;border-radius:18px}.hero h1{font-size:26px}}
 @media(max-width:380px){.grid{gap:8px}.pacts{grid-template-columns:1fr}.pact.sh{grid-column:auto}}
+[data-theme=obsidian]{--bg:#07090c;--s:#0f1319;--s2:#161c24;--tx:#f4f6f8;--mu:#8b95a3;--ln:#222a35;--ac:#22c55e;--ac2:#16a34a;--on:#04110a;--sun:#f59e0b;--ok:#22c55e;--bad:#ef4444;--sh:0 18px 40px -18px rgba(0,0,0,.85);color-scheme:dark}
+body{background:radial-gradient(900px 420px at 50% -160px,rgba(34,197,94,.10),transparent),var(--bg)}
+.top{background:rgba(7,9,12,.82);border-bottom:1px solid var(--ln)}
+.brand{font-size:17px;letter-spacing:-.4px}
+.logo{border-radius:11px;background:linear-gradient(135deg,#22c55e,#16a34a)}
+.gs{border-radius:999px;background:var(--s2);border:1px solid var(--ln);padding-left:14px}
+.btn{border-radius:999px;font-weight:700}.btn.pri{background:var(--ac);color:#04110a}.btn.pri:hover{background:var(--ac2);color:#fff}
+.hero{border-radius:24px;padding:26px 22px;background:linear-gradient(135deg,#0e3b20 0%,#14532d 50%,#0b1f14 100%);border:1px solid rgba(34,197,94,.22);box-shadow:none}
+.hero h1{font-size:clamp(24px,6vw,36px);letter-spacing:-1px}
+.hero .ghost{border-radius:999px}
+h2{font-size:16px;letter-spacing:-.2px;margin:26px 0 12px}
+.chip{border-radius:999px;background:var(--s);padding:7px 14px;font-weight:600}
+.pc{border-radius:18px;background:var(--s);border:1px solid var(--ln)}
+.pc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.pi{aspect-ratio:1/1;background:var(--s2)}
+.pt{font-size:13.5px;font-weight:700}
+.pp{color:var(--ac);font-size:15px;font-weight:800}
+.pm{font-size:11.5px}
+.pseller{border-top:1px solid var(--ln)}
+.pact{border-radius:999px}
+.pact.sh{border-radius:999px}
+.card{border-radius:18px;background:var(--s);border:1px solid var(--ln)}
+.shop{border-radius:18px;background:var(--s)}
+.av{border-radius:14px;background:linear-gradient(135deg,#14532d,#0f3d22);color:#86efac}
+.bd.ok{background:rgba(34,197,94,.14);color:#4ade80}
+.bd.bad{background:rgba(239,68,68,.14);color:#f87171}
+.bd.wn{background:rgba(245,158,11,.14);color:#fbbf24}
+.sign-sold{background:#ef4444}.sign-na{background:#1f2937;color:#e5e7eb;border:1px solid #4b5563}
+.spt{background:var(--sun);color:#1f1300;border-radius:99px}
+.bn{background:rgba(15,19,25,.94);backdrop-filter:blur(16px);border-top:1px solid var(--ln);align-items:flex-end}
+.bn a{flex:1;min-width:0;align-items:center;justify-content:center;padding:6px 2px;font-size:10.5px}
+.bn a span{display:block;margin-top:2px}
+.bn-plus{flex:0 0 auto;width:58px;height:58px;margin:-26px 4px 4px;border-radius:50%;background:var(--ac);color:#04110a;border:4px solid var(--bg);font-size:30px;font-weight:700;line-height:1;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(34,197,94,.7);cursor:pointer}
+@media(max-width:360px){.bn a{font-size:9.5px}.bn-plus{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -223,9 +257,9 @@ function closeM(){if(window._c){const r=_c;_c=null;r(false)}$("#mb").classList.r
 const sure=m=>new Promise(r=>{window._c=r;modal(`<h3>Please confirm</h3><p>${esc(m)}</p><div class="row end"><button type="button" class="btn" data-act="no">Cancel</button><button type="button" class="btn pri" data-act="yes">Confirm</button></div>`)});
 $("#mb").addEventListener("click",e=>{if(e.target.id==="mb")closeM()});addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
-const TH=["orange","dark","blue","light"],TI={orange:"🟠",dark:"☾",blue:"◈",light:"☀"};
-function theme(t){if(!TH.includes(t))t="orange";document.documentElement.dataset.theme=t;$("#themeBtn").textContent=TI[t];try{localStorage.setItem("dg-theme",t)}catch(_){}}
-let savedTheme=null;try{savedTheme=localStorage.getItem("dg-theme")}catch(_){}theme(savedTheme||"orange");
+const TH=["obsidian","dark","blue","light"],TI={obsidian:"◆",dark:"☾",blue:"◈",light:"☀"};
+function theme(t){if(!TH.includes(t))t="obsidian";document.documentElement.dataset.theme=t;$("#themeBtn").textContent=TI[t];try{localStorage.setItem("dg-theme",t)}catch(_){}}
+let savedTheme=null;try{savedTheme=localStorage.getItem("dg-theme")}catch(_){}theme(savedTheme||"obsidian");
 
 let run=0,prev="";
 async function identity(){
@@ -255,9 +289,9 @@ async function identity(){
 function chrome(){
  $("#authBtn").textContent=S.user?"Sign out":"Sign in";$("#authBtn").dataset.act=S.user?"logout":"login";
  $("#adminBtn").classList.toggle("hid",!S.admin);
- const L=[["home","Home","home"],["explore","Explore","search"],["shops","Shops","user"],["ask","Ask","chat"]];
+ const L=[["home","Home","home"],["explore","Explore","search"],["shops","Shops","user"],["ask","Addis Neger","chat"]];
  $("#nav").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${l[1]}</a>`).join("")+(S.user?`<a href="#/dashboard" data-r="dashboard">Dashboard</a>`:"")+`<a href="#/profile" data-r="profile">Profile</a>`;
- $("#bn").innerHTML=[["home","Home","home"],["explore","Explore","search"],["shops","Shops","user"],["ask","Ask","chat"],["profile","Profile","user"]].map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}${l[1]}</a>`).join("");
+ $("#bn").innerHTML=[["home","Home","home"],["explore","Explore","search"],null,["shops","Shops","user"],["ask","Addis Neger","chat"]].map(l=>l?`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}<span>${l[1]}</span></a>`:`<button type="button" class="bn-plus" data-act="toggleSell" aria-label="Sell something">+</button>`).join("");
  mark()}
 function mark(){document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===S.route))}
 function setup(){modal(`<h3>Complete your profile</h3><p class="sub">Buyers and sellers use this to contact each other and receive Telegram alerts.</p><form class="fl" data-form="setup">
@@ -597,19 +631,9 @@ function askView(){
   if(S.askQ.trim()&&!`${a.title||""} ${a.body||""} ${a.neighborhood||""}`.toLowerCase().includes(S.askQ.trim().toLowerCase()))return false;
   return true;
  });
- V(`<h1 class="t">Ask DireDawa</h1><p class="sub">Ask the AI assistant anything or post a buyer request for Dire Dawa sellers.</p>
+ V(`<h1 class="t">Addis Neger</h1><p class="sub">Community requests and local news. Ask for what you need, or help a neighbour find it.</p>
  <div class="cols">
   <div class="chat-box">
-   <div class="card">
-    <h2 style="margin-top:0">✨ Ask DireGebeya AI</h2>
-    <div class="ai-msgs" id="askAiMsgs" style="min-height:140px;max-height:260px;padding:8px 0">
-     <div class="ai-b bot">Selam! Ask me anything — product availability, ETB pricing, Sabian/Kezira/Konel/Megala markets, or how to sell.</div>
-    </div>
-    <form class="row" data-form="askPageAi" style="margin-top:8px">
-     <input name="q" id="askPageInput" placeholder="Ask DireGebeya AI anything…" required style="flex:1">
-     <button class="btn pri">Ask AI</button>
-    </form>
-   </div>
    <div class="row">
     <input id="askSearch" type="search" placeholder="Search community requests…" value="${esc(S.askQ)}" style="flex:1">
     <select id="askSt" style="width:auto"><option value="open" ${S.askStatus==="open"?"selected":""}>Open</option><option value="found" ${S.askStatus==="found"?"selected":""}>Found</option><option value="all" ${S.askStatus==="all"?"selected":""}>All</option></select>
@@ -766,7 +790,7 @@ function loginModal(){modal(`<h3>Sign in</h3><p class="sub">DireGebeya uses your
 const A={
  no:closeM,close:closeM,
  admin:()=>{location.hash="#/admin/revenue"},
- toggleSell:()=>{const b=$("#sellBox");if(!b)return;const hidden=b.classList.toggle("hid");if(!hidden){postForm(null,b);b.scrollIntoView({behavior:"smooth",block:"start"})}},
+ toggleSell:()=>{const b=$("#sellBox");if(!b){location.hash="#/home";setTimeout(()=>A.toggleSell(),250);return}const hidden=b.classList.toggle("hid");if(!hidden){postForm(null,b);b.scrollIntoView({behavior:"smooth",block:"start"})}},
  shareShop:d=>{const u=location.origin+location.pathname+"#/shop/"+encodeURIComponent(d.id);window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent("🏪 Visit our shop on DireGebeya: "+u),"_blank","noopener noreferrer")},
  mstat:d=>A.setAvail(d),
  mpin:async d=>{const {data:s}=await sb.from("shops").select("settings,verification_status,verified_until").eq("id",d.shop).maybeSingle();
