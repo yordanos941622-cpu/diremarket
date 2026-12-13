@@ -203,7 +203,8 @@
       box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.15s ease, background 0.2s ease;
     }
-    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
     .btn.pri {
       background: linear-gradient(135deg, var(--pri), var(--pri2));
       color: #022c22;
@@ -702,6 +703,24 @@
       }
       function fail(e) { console.error(e); toast(errText(e), true); }
 
+      function withTimeout(promise, ms, fallbackValue) {
+        return Promise.race([
+          promise,
+          new Promise(function (resolve) {
+            setTimeout(function () { resolve(fallbackValue); }, ms);
+          })
+        ]);
+      }
+
+      function debounce(fn, wait) {
+        var t;
+        return function () {
+          var ctx = this, args = arguments;
+          clearTimeout(t);
+          t = setTimeout(function () { fn.apply(ctx, args); }, wait);
+        };
+      }
+
       var toastEl = $("#toast"), toastT;
       function toast(msg, err) {
         toastEl.textContent = msg;
@@ -709,15 +728,28 @@
         clearTimeout(toastT);
         toastT = setTimeout(function () { toastEl.className = "toast"; }, 3200);
       }
+
       var mb = $("#mb"), md = $("#md");
-      function modal(html) { md.innerHTML = html; mb.classList.add("open"); }
+      var activeConfirm = null;
+      function settleConfirm(val) {
+        if (activeConfirm) {
+          var fn = activeConfirm;
+          activeConfirm = null;
+          fn(val);
+        }
+      }
+      function modal(html) {
+        settleConfirm(false);
+        md.innerHTML = html;
+        mb.classList.add("open");
+      }
       function closeModal() {
         mb.classList.remove("open");
-        if (window._confirm) { var r = window._confirm; window._confirm = null; r(false); }
+        settleConfirm(false);
       }
       function confirmBox(msg) {
         return new Promise(function (resolve) {
-          window._confirm = resolve;
+          activeConfirm = resolve;
           modal('<h3>Please confirm</h3><p>' + esc(msg) + '</p><div class="row end"><button class="btn" data-act="cancel">Cancel</button><button class="btn pri" data-act="yes">Confirm</button></div>');
         });
       }
@@ -732,31 +764,68 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
       });
 
-      var S = { user: null, profile: null, isAdmin: false, site: DEFAULT_SITE, cats: [] };
+      var S = { user: null, profile: null, isAdmin: false, site: DEFAULT_SITE, cats: [], cache: { shops: {} } };
+      var routeSeq = 0;
+      var meSyncPromise = null;
 
-      async function loadSite() {
-        var r = await sb.from("app_settings").select("value").eq("key", "site").maybeSingle();
-        S.site = Object.assign({}, DEFAULT_SITE, (r.data && r.data.value) || {});
+      function syncAuthBtn() {
+        var si = $("#authBtn");
+        if (!si) return;
+        si.textContent = S.user ? "Sign out" : "Sign in";
+        si.setAttribute("data-act", S.user ? "signout" : "signin");
       }
-      async function loadCats() {
-        var r = await sb.from("categories").select("id,name,icon,sort_order").eq("is_active", true).order("sort_order");
-        S.cats = r.data || [];
+
+      async function loadSite(force) {
+        if (!force && S.cache.site && Date.now() - S.cache.siteAt < 120000) {
+          S.site = S.cache.site;
+          return;
+        }
+        var r = await withTimeout(sb.from("app_settings").select("value").eq("key", "site").maybeSingle(), 4500, { data: null });
+        S.site = Object.assign({}, DEFAULT_SITE, (r && r.data && r.data.value) || {});
+        S.cache.site = S.site;
+        S.cache.siteAt = Date.now();
+      }
+      async function loadCats(force) {
+        if (!force && S.cache.cats && Date.now() - S.cache.catsAt < 120000) {
+          S.cats = S.cache.cats;
+          return;
+        }
+        var r = await withTimeout(sb.from("categories").select("id,name,icon,sort_order").eq("is_active", true).order("sort_order"), 4500, { data: [] });
+        S.cats = (r && r.data) || [];
+        S.cache.cats = S.cats;
+        S.cache.catsAt = Date.now();
       }
       async function loadMe() {
-        var s = await sb.auth.getSession();
-        S.user = (s.data && s.data.session && s.data.session.user) || null;
-        S.profile = null; S.isAdmin = false;
-        if (!S.user) return;
-        var p = await sb.rpc("get_my_profile");
-        S.profile = p.data || null;
-        if (!S.profile) {
-          var meta = S.user.user_metadata || {};
-          await sb.from("profiles").insert({ id: S.user.id, full_name: String(meta.full_name || meta.name || "").slice(0, 100) });
-          var p2 = await sb.rpc("get_my_profile");
-          S.profile = p2.data || null;
-        }
-        var a = await sb.rpc("is_admin");
-        S.isAdmin = a.data === true;
+        if (meSyncPromise) return meSyncPromise;
+        meSyncPromise = (async function () {
+          try {
+            var s = await withTimeout(sb.auth.getSession(), 4500, { data: { session: null } });
+            var nextUser = (s && s.data && s.data.session && s.data.session.user) || null;
+            S.user = nextUser;
+            S.profile = null;
+            S.isAdmin = false;
+            if (!S.user) {
+              syncAuthBtn();
+              return;
+            }
+            var p = await withTimeout(sb.rpc("get_my_profile"), 4500, { data: null, error: null });
+            S.profile = (p && p.data) || null;
+            if (!S.profile) {
+              var meta = S.user.user_metadata || {};
+              var cleanName = String(meta.full_name || meta.name || "").replace(/[<>]/g, "").trim().slice(0, 100);
+              await withTimeout(sb.from("profiles").upsert({ id: S.user.id, full_name: cleanName }, { onConflict: "id", ignoreDuplicates: true }), 4000, {});
+              var p2 = await withTimeout(sb.rpc("get_my_profile"), 4000, { data: null, error: null });
+              S.profile = (p2 && p2.data) || null;
+            }
+            var a = await withTimeout(sb.rpc("is_admin"), 4000, { data: false, error: null });
+            S.isAdmin = !!(a && a.data === true);
+          } catch (e) {
+            console.error(e);
+          } finally {
+            syncAuthBtn();
+          }
+        })();
+        try { await meSyncPromise; } finally { meSyncPromise = null; }
       }
       function needsPhone() { return !!S.user && !(S.profile && S.profile.phone_e164); }
       function signedOutBox(text) {
@@ -766,9 +835,20 @@
       async function shopMapFor(ids) {
         var uniq = Array.from(new Set((ids || []).filter(Boolean)));
         var map = {};
-        if (!uniq.length) return map;
-        var r = await sb.from("shops").select("id,name,neighborhood,verified_until,slug").in("id", uniq);
-        (r.data || []).forEach(function (s) { map[s.id] = s; });
+        var missing = [];
+        S.cache.shops = S.cache.shops || {};
+        uniq.forEach(function (id) {
+          var hit = S.cache.shops[id];
+          if (hit && Date.now() - hit.at < 90000) map[id] = hit.data;
+          else missing.push(id);
+        });
+        if (missing.length) {
+          var r = await sb.from("shops").select("id,name,neighborhood,verified_until,slug").in("id", missing);
+          (r.data || []).forEach(function (s) {
+            S.cache.shops[s.id] = { data: s, at: Date.now() };
+            map[s.id] = s;
+          });
+        }
         return map;
       }
       function prodCard(p, shops) {
@@ -795,7 +875,7 @@
         return '<span class="bd ' + cls + '">' + esc(s) + '</span>';
       }
 
-      async function pageHome() {
+      async function pageHome(seq) {
         var c = S.site;
         var bg = safeHttps(c.banner_image);
         var heroStyle = bg ? ' style="background-image:linear-gradient(90deg,rgba(11,15,23,.92),rgba(11,15,23,.55)),url(\'' + esc(encodeURI(bg).replace(/'/g, "%27")) + '\')"' : '';
@@ -805,8 +885,10 @@
             .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(12),
           sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(8)
         ]);
-        var prods = r[0].data || [], shops = r[1].data || [];
+        if (seq !== routeSeq) return;
+        var prods = r[0].data || [], shops = (r[1].data || []).slice().sort(function (a, b) { return (badgeOpen(b) ? 1 : 0) - (badgeOpen(a) ? 1 : 0); });
         var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        if (seq !== routeSeq) return;
         var cats = S.cats.map(function (x) {
           return '<a class="cat" href="#/explore/' + esc(x.id) + '"><span>' + esc(x.icon || "📦") + '</span><small>' + esc(x.name) + '</small></a>';
         }).join("");
@@ -823,14 +905,16 @@
           '<h2>Latest listings</h2><div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. Be the first to sell something.</div>') + '</div>';
       }
 
-      async function pageExplore(catId) {
+      async function pageExplore(catId, seq) {
         app.innerHTML = skeleton();
         var q = sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
           .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(120);
         if (catId) q = q.eq("category_id", catId);
         var r = await q;
+        if (seq !== routeSeq) return;
         var prods = r.data || [];
         var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        if (seq !== routeSeq) return;
         var chips = '<a class="chip ' + (!catId ? 'on' : '') + '" href="#/explore">All</a>' + S.cats.map(function (x) {
           return '<a class="chip ' + (catId === x.id ? 'on' : '') + '" href="#/explore/' + esc(x.id) + '">' + esc(x.icon || "") + ' ' + esc(x.name) + '</a>';
         }).join("");
@@ -839,21 +923,25 @@
           '<div class="chips">' + chips + '</div>' +
           '<div id="grid" class="grid" style="margin-top:12px">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No products here yet.</div>') + '</div>';
         var input = $("#search");
-        input.addEventListener("input", function () {
+        var grid = $("#grid");
+        input.addEventListener("input", debounce(function () {
+          if (seq !== routeSeq || !grid) return;
           var term = input.value.trim().toLowerCase();
           var out = prods.filter(function (p) {
             return !term || (p.title + " " + (p.neighborhood || "")).toLowerCase().indexOf(term) !== -1;
           }).map(function (p) { return prodCard(p, map); }).join("");
-          $("#grid").innerHTML = out || '<div class="empty">No matching products.</div>';
-        });
+          grid.innerHTML = out || '<div class="empty">No matching products.</div>';
+        }, 90));
       }
 
-      async function pageProduct(id) {
+      async function pageProduct(id, seq) {
         var r = await sb.from("products").select("*,product_images(storage_path,display_order)").eq("id", id).maybeSingle();
+        if (seq !== routeSeq) return;
         var p = r.data;
         if (!p || p.moderation !== "approved" || p.deleted_at) return notFound();
         sb.rpc("record_view", { p_product: id }).then(function () {}, function () {});
         var shops = await shopMapFor([p.shop_id]);
+        if (seq !== routeSeq) return;
         var sh = shops[p.shop_id];
         var pic = photoUrl(p);
         var contact = S.user
@@ -872,22 +960,25 @@
           '</section>';
       }
 
-      async function pageShops() {
+      async function pageShops(seq) {
         app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
           '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' + skeleton();
         var r = await sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(100);
+        if (seq !== routeSeq) return;
         var list = (r.data || []).slice().sort(function (a, b) { return (badgeOpen(b) ? 1 : 0) - (badgeOpen(a) ? 1 : 0); });
         app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
           '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' +
           '<div class="stack" style="margin-top:12px">' + (list.map(shopCard).join("") || '<div class="empty">No shops yet.</div>') + '</div>';
       }
 
-      async function pageShop(id) {
+      async function pageShop(id, seq) {
         var r = await sb.from("shops").select("id,name,description,neighborhood,address_text,verified_until,owner_id,status,telegram_username").eq("id", id).maybeSingle();
+        if (seq !== routeSeq) return;
         var s = r.data;
         if (!s || s.status !== "active") return notFound();
         var ps = await sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
           .eq("shop_id", id).is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(60);
+        if (seq !== routeSeq) return;
         var mine = S.user && S.user.id === s.owner_id;
         var contact = S.user
           ? '<button class="btn pri" data-act="contact" data-kind="shop" data-id="' + esc(s.id) + '">📞 Show contact</button>'
@@ -908,9 +999,10 @@
           '<h2>Products</h2><div class="grid">' + ((ps.data || []).map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No active listings yet.</div>') + '</div>';
       }
 
-      async function pageChannel() {
+      async function pageChannel(seq) {
         var r = await sb.from("announcements").select("id,kind,title,body,link_url,pinned,created_at")
           .eq("is_published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(50);
+        if (seq !== routeSeq) return;
         var kinds = { announcement: "Announcement", promotion: "Promotion", badge_offer: "Verified badge", news: "News" };
         app.innerHTML = '<h1 class="t">Official channel</h1>' +
           '<p class="sub">Updates, offers and verified-badge news from the DireGebeya team.</p>' +
@@ -926,10 +1018,11 @@
           }).join("") || '<div class="empty">No posts yet. Join the channel to get updates first.</div>') + '</div>';
       }
 
-      async function pageSell() {
+      async function pageSell(seq) {
         if (!S.user) return (app.innerHTML = '<h1 class="t">Sell</h1>' + signedOutBox("Sign in with Google to post a product."));
         if (needsPhone()) { profileModal(true); return (app.innerHTML = '<div class="empty">Add your phone number to continue.</div>'); }
         var shops = await sb.from("shops").select("id,name,status").eq("owner_id", S.user.id);
+        if (seq !== routeSeq) return;
         var mine = (shops.data || []).filter(function (s) { return s.status === "active"; });
         var cats = S.cats.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join("");
         app.innerHTML = '<a class="back" href="#/account">← My Account</a><h1 class="t">Post a product</h1>' +
@@ -947,7 +1040,7 @@
           '</form>';
       }
 
-      async function pageAccount() {
+      async function pageAccount(seq) {
         if (!S.user) return (app.innerHTML = '<h1 class="t">My Account</h1>' + signedOutBox("Sign in with Google to post products, register a shop and manage your account."));
         app.innerHTML = skeleton();
         var uid = S.user.id;
@@ -955,6 +1048,7 @@
           sb.from("shops").select("id,name,status,verified_until,neighborhood").eq("owner_id", uid).maybeSingle(),
           sb.from("products").select("id,title,price_etb,availability,pricing,moderation,deleted_at,shop_id").eq("seller_id", uid).is("deleted_at", null).order("created_at", { ascending: false }).limit(100)
         ]);
+        if (seq !== routeSeq) return;
         var shop = r[0].data, prods = r[1].data || [];
         var suspended = S.profile && S.profile.is_suspended;
         var shopBlock;
@@ -994,14 +1088,15 @@
           '<div class="row" style="margin-bottom:10px"><a class="btn pri sm" href="#/sell">＋ Post a product</a></div>' +
           '<div class="stack">' + (prodRows || '<div class="empty">No listings yet.</div>') + '</div>' +
           '<div class="row" style="margin:22px 0"><button class="btn" data-act="signout">Sign out</button></div>';
-        if (shop) loadBadgeBox(shop);
+        if (shop) loadBadgeBox(shop, seq);
       }
 
-      async function loadBadgeBox(shop) {
+      async function loadBadgeBox(shop, seq) {
         var box = $("#badgeBox");
         if (!box) return;
         var pk = await sb.from("badge_packages").select("id,name,price_etb,duration_days,description").eq("is_active", true).order("sort_order");
         var rq = await sb.from("badge_requests").select("id,package_name,amount_etb,method,reference,status,admin_note,created_at").eq("shop_id", shop.id).order("created_at", { ascending: false }).limit(10);
+        if (seq !== routeSeq || !$("#badgeBox")) return;
         var packs = (pk.data || []).map(function (p) {
           return '<div class="pkg"><div class="row between"><b>' + esc(p.name) + '</b><b>' + money(p.price_etb) + '</b></div>' +
             '<div class="sub">' + esc(p.duration_days) + ' days of verified badge' + (p.description ? ' · ' + esc(p.description) : '') + '</div>' +
@@ -1017,7 +1112,7 @@
       }
 
       var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badge requests"], ["shops", "Shops"], ["products", "Products"], ["users", "Users"], ["channel", "Channel"], ["packages", "Badge prices"], ["categories", "Categories"], ["settings", "Settings"]];
-      async function pageAdmin(section) {
+      async function pageAdmin(section, seq) {
         if (!S.isAdmin) return (app.innerHTML = '<div class="empty">Admin only.</div>');
         section = section || "dashboard";
         var tabs = '<div class="tabs">' + ADMIN_TABS.map(function (t) {
@@ -1025,20 +1120,24 @@
         }).join("") + '</div>';
         app.innerHTML = '<h1 class="t">Admin</h1>' + tabs + '<div id="adm">' + skeleton() + '</div>';
         var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
-        await fn();
+        await fn(seq);
       }
-      function admBox(html) { var el = $("#adm"); if (el) el.innerHTML = html; }
+      function admBox(html, seq) {
+        if (seq !== undefined && seq !== routeSeq) return;
+        var el = $("#adm");
+        if (el) el.innerHTML = html;
+      }
 
-      async function adminDashboard() {
+      async function adminDashboard(seq) {
         var r = await sb.rpc("admin_stats");
         if (r.error) return fail(r.error);
         var d = r.data || {};
         var cards = [["Users", d.users], ["Active shops", d.shops_active], ["Pending shops", d.shops_pending], ["Verified shops", d.shops_verified],
           ["Live products", d.products_live], ["Badge requests waiting", d.badge_pending], ["Badges approved", d.badge_approved], ["Badge revenue (ETB)", money(d.revenue_etb)]];
-        admBox('<div class="stats">' + cards.map(function (c) { return '<div class="stat"><b>' + esc(c[1] == null ? 0 : c[1]) + '</b><span>' + esc(c[0]) + '</span></div>'; }).join("") + '</div>');
+        admBox('<div class="stats">' + cards.map(function (c) { return '<div class="stat"><b>' + esc(c[1] == null ? 0 : c[1]) + '</b><span>' + esc(c[0]) + '</span></div>'; }).join("") + '</div>', seq);
       }
 
-      async function adminBadges() {
+      async function adminBadges(seq) {
         var r = await sb.rpc("admin_list_badge_requests");
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (x) {
@@ -1048,10 +1147,10 @@
           return '<article class="card"><div class="row between"><div><b>' + esc(x.shop_name) + '</b> · ' + esc(x.package_name) + '</div>' + actions + '</div>' +
             '<div class="sub">' + money(x.amount_etb) + ' · ' + esc(x.duration_days) + ' days · ' + esc(x.method) + ' · ref <b>' + esc(x.reference) + '</b> · ' + dateStr(x.created_at) + '</div></article>';
         }).join("");
-        admBox('<p class="sub">Check each reference against your payment account before you approve.</p><div class="stack">' + (rows || '<div class="empty">No badge requests yet.</div>') + '</div>');
+        admBox('<p class="sub">Check each reference against your payment account before you approve.</p><div class="stack">' + (rows || '<div class="empty">No badge requests yet.</div>') + '</div>', seq);
       }
 
-      async function adminShops() {
+      async function adminShops(seq) {
         var r = await sb.rpc("admin_list_shops");
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (s) {
@@ -1064,10 +1163,10 @@
               '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="0">Remove badge</button>' +
             '</div></article>';
         }).join("");
-        admBox('<div class="stack">' + (rows || '<div class="empty">No shops yet.</div>') + '</div>');
+        admBox('<div class="stack">' + (rows || '<div class="empty">No shops yet.</div>') + '</div>', seq);
       }
 
-      async function adminProducts() {
+      async function adminProducts(seq) {
         var r = await sb.from("products").select("id,title,price_etb,availability,moderation,deleted_at,created_at").order("created_at", { ascending: false }).limit(150);
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (p) {
@@ -1077,10 +1176,10 @@
               '<button class="btn sm danger" data-act="adminDeleteProduct" data-id="' + esc(p.id) + '">Delete</button>' +
             '</div></article>';
         }).join("");
-        admBox('<div class="stack">' + (rows || '<div class="empty">No listings.</div>') + '</div>');
+        admBox('<div class="stack">' + (rows || '<div class="empty">No listings.</div>') + '</div>', seq);
       }
 
-      async function adminUsers() {
+      async function adminUsers(seq) {
         var r = await sb.rpc("admin_list_profiles");
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (u) {
@@ -1091,10 +1190,10 @@
               '<button class="btn sm danger" data-act="suspendUser" data-id="' + esc(u.id) + '" data-v="1">Suspend</button>') +
             '</div></article>';
         }).join("");
-        admBox('<div class="stack">' + (rows || '<div class="empty">No users yet.</div>') + '</div>');
+        admBox('<div class="stack">' + (rows || '<div class="empty">No users yet.</div>') + '</div>', seq);
       }
 
-      async function adminChannel() {
+      async function adminChannel(seq) {
         var r = await sb.from("announcements").select("*").order("created_at", { ascending: false }).limit(100);
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (a) {
@@ -1108,10 +1207,10 @@
         }).join("");
         admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPost">＋ New channel post</button></div>' +
           '<p class="sub">Use posts to promote verified badges, offers and news. Nothing goes public until you press Publish.</p>' +
-          '<div class="stack" style="margin-top:10px">' + (rows || '<div class="empty">No posts yet.</div>') + '</div>');
+          '<div class="stack" style="margin-top:10px">' + (rows || '<div class="empty">No posts yet.</div>') + '</div>', seq);
       }
 
-      async function adminPackages() {
+      async function adminPackages(seq) {
         var r = await sb.from("badge_packages").select("*").order("sort_order");
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (p) {
@@ -1121,10 +1220,10 @@
             '<button class="btn sm danger" data-act="deletePackage" data-id="' + esc(p.id) + '">Delete</button></div></div></article>';
         }).join("");
         admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPackage">＋ New badge package</button></div>' +
-          '<div class="stack">' + (rows || '<div class="empty">No packages yet. Add your prices here; nothing is set for you.</div>') + '</div>');
+          '<div class="stack">' + (rows || '<div class="empty">No packages yet. Add your prices here; nothing is set for you.</div>') + '</div>', seq);
       }
 
-      async function adminCategories() {
+      async function adminCategories(seq) {
         var r = await sb.from("categories").select("*").order("sort_order");
         if (r.error) return fail(r.error);
         var rows = (r.data || []).map(function (c) {
@@ -1134,10 +1233,10 @@
             '<button class="btn sm" data-act="toggleCategory" data-id="' + esc(c.id) + '" data-v="' + (c.is_active ? "0" : "1") + '">' + (c.is_active ? "Hide" : "Show") + '</button></div></div></article>';
         }).join("");
         admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newCategory">＋ New category</button></div>' +
-          '<div class="stack">' + (rows || '<div class="empty">No categories yet.</div>') + '</div>');
+          '<div class="stack">' + (rows || '<div class="empty">No categories yet.</div>') + '</div>', seq);
       }
 
-      async function adminSettings() {
+      async function adminSettings(seq) {
         var s = S.site;
         admBox('<form class="card fl" data-form="siteSettings">' +
           '<div class="fld"><label>Telegram channel handle (without @)</label><input name="telegram_handle" maxlength="32" value="' + esc(s.telegram_handle) + '"></div>' +
@@ -1149,7 +1248,7 @@
           '<div class="two"><div class="fld"><label>Sell button label</label><input name="sell_label" maxlength="40" value="' + esc(s.sell_label) + '"></div>' +
             '<div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="' + esc(s.announcement) + '"></div></div>' +
           '<div class="fld"><label>Payment instructions for badge buyers</label><textarea name="payment_instructions" maxlength="800">' + esc(s.payment_instructions) + '</textarea></div>' +
-          '<div class="row end"><button class="btn pri">Save settings</button></div></form>');
+          '<div class="row end"><button class="btn pri">Save settings</button></div></form>', seq);
       }
 
       function profileModal(required) {
@@ -1196,9 +1295,15 @@
           sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } })
             .then(function (r) { if (r.error) fail(r.error); });
         },
-        signout: async function () { await sb.auth.signOut(); toast("Signed out."); location.hash = "#/home"; },
+        signout: async function () {
+          await sb.auth.signOut();
+          S.user = null; S.profile = null; S.isAdmin = false;
+          syncAuthBtn(); renderNav();
+          toast("Signed out.");
+          location.hash = "#/home";
+        },
         cancel: function () { closeModal(); },
-        yes: function () { var r = window._confirm; window._confirm = null; mb.classList.remove("open"); if (r) r(true); },
+        yes: function () { mb.classList.remove("open"); settleConfirm(true); },
         contact: async function (d) {
           var r = d.kind === "shop" ? await sb.rpc("contact_for_shop", { p_shop: d.id }) : await sb.rpc("contact_for_product", { p_product: d.id });
           if (r.error) return fail(r.error);
@@ -1215,13 +1320,13 @@
         editProfile: function () { profileModal(false); },
         editProduct: function (d) { editProductModal(d.id); },
         setStatus: async function (d) {
-          var r = await sb.from("products").update({ availability: d.v }).eq("id", d.id).eq("seller_id", S.user.id);
+          var r = await sb.from("products").update({ availability: d.v }).eq("id", d.id).eq("seller_id", S.user.id).select("id");
           if (r.error) return fail(r.error);
           toast("Status updated."); route();
         },
         deleteProduct: async function (d) {
           if (!(await confirmBox("Delete this listing? Buyers will no longer see it."))) return;
-          var r = await sb.from("products").update({ deleted_at: new Date().toISOString() }).eq("id", d.id).eq("seller_id", S.user.id);
+          var r = await sb.from("products").update({ deleted_at: new Date().toISOString() }).eq("id", d.id).eq("seller_id", S.user.id).select("id");
           if (r.error) return fail(r.error);
           toast("Listing deleted."); route();
         },
@@ -1238,6 +1343,7 @@
           if (d.v === "suspended" && !(await confirmBox("Suspend this shop? It will be hidden from buyers."))) return;
           var r = await sb.rpc("admin_set_shop_status", { p_shop: d.id, p_status: d.v });
           if (r.error) return fail(r.error);
+          if (S.cache.shops && S.cache.shops[d.id]) delete S.cache.shops[d.id];
           toast("Shop updated."); route();
         },
         shopBadge: async function (d) {
@@ -1245,6 +1351,7 @@
           if (days === 0 && !(await confirmBox("Remove the verified badge from this shop?"))) return;
           var r = await sb.rpc("admin_set_badge", { p_shop: d.id, p_days: days });
           if (r.error) return fail(r.error);
+          if (S.cache.shops && S.cache.shops[d.id]) delete S.cache.shops[d.id];
           toast(days > 0 ? "Badge granted." : "Badge removed."); route();
         },
         modProduct: async function (d) {
@@ -1291,7 +1398,7 @@
         toggleCategory: async function (d) {
           var r = await sb.from("categories").update({ is_active: d.v === "1" }).eq("id", d.id);
           if (r.error) return fail(r.error);
-          toast("Category updated."); route();
+          toast("Category updated."); await loadCats(true); route();
         },
         deletePackage: async function (d) {
           if (!(await confirmBox("Delete this package? Existing requests keep their history."))) return;
@@ -1364,6 +1471,7 @@
               description: v.desc.trim() || null, category_id: v.category || null, phone_e164: phone, telegram_username: tgUser(v.tg) || null })
               .eq("id", existing.data.id);
             if (up.error) return fail(up.error);
+            if (S.cache.shops && S.cache.shops[existing.data.id]) delete S.cache.shops[existing.data.id];
             closeModal(); toast("Shop saved."); return route();
           }
           var ins = await sb.from("shops").insert({ owner_id: S.user.id, name: name, slug: slugify(name), description: v.desc.trim() || null,
@@ -1379,7 +1487,7 @@
           var title = v.title.trim(), pricing = v.pricing || "fixed";
           var price = pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
           if (title.length < 2) return toast("Enter a title.", true);
-          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          if (!isFinite(price) || price < 0 || price > 100000000) return toast("Enter a valid price.", true);
           if (!v.category) return toast("Choose a category.", true);
           var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
           if (!id) return toast("Your browser is too old for this. Please update it.", true);
@@ -1393,8 +1501,12 @@
             var blob = await shrink(file);
             var path = S.user.id + "/" + id + "/0.jpg";
             var up = await sb.storage.from(CFG.bucket).upload(path, blob, { contentType: "image/jpeg", upsert: true });
-            if (up.error) photoOk = false;
-            else await sb.from("product_images").insert({ product_id: id, storage_path: path, display_order: 0 });
+            if (up.error) {
+              photoOk = false;
+            } else {
+              var imgIns = await sb.from("product_images").insert({ product_id: id, storage_path: path, display_order: 0 });
+              if (imgIns.error) photoOk = false;
+            }
           }
           toast(photoOk ? "Listing published." : "Listed, but the photo could not be uploaded.", !photoOk);
           location.hash = "#/account";
@@ -1402,9 +1514,10 @@
         editProduct: async function (f) {
           var v = formData(f);
           var price = v.pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
-          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          if (v.title.trim().length < 2) return toast("Enter a title.", true);
+          if (!isFinite(price) || price < 0 || price > 100000000) return toast("Enter a valid price.", true);
           var r = await sb.from("products").update({ title: v.title.trim(), price_etb: price, pricing: v.pricing, description: v.description.trim() || null })
-            .eq("id", f.dataset.id);
+            .eq("id", f.dataset.id).eq("seller_id", S.user.id);
           if (r.error) return fail(r.error);
           closeModal(); toast("Listing saved."); route();
         },
@@ -1428,7 +1541,10 @@
           });
           var r = await sb.from("app_settings").update({ value: value, updated_at: new Date().toISOString() }).eq("key", "site");
           if (r.error) return fail(r.error);
-          S.site = value; toast("Settings saved."); route();
+          S.site = value;
+          S.cache.site = value;
+          S.cache.siteAt = Date.now();
+          toast("Settings saved."); route();
         },
         post: async function (f) {
           var v = formData(f);
@@ -1446,13 +1562,13 @@
           var row = { name: v.name.trim(), icon: v.icon.trim() || null, sort_order: parseInt(v.order, 10) || 0, is_active: !!f.active.checked };
           var r = f.dataset.id ? await sb.from("categories").update(row).eq("id", f.dataset.id) : await sb.from("categories").insert(row);
           if (r.error) return fail(r.error);
-          closeModal(); toast("Category saved."); await loadCats(); route();
+          closeModal(); toast("Category saved."); await loadCats(true); route();
         },
         "package": async function (f) {
           var v = formData(f);
           var price = Number(String(v.price || "").replace(/[^\d.]/g, "")), days = parseInt(v.days, 10);
           if (!v.name.trim()) return toast("Enter a name.", true);
-          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          if (!isFinite(price) || price < 0 || price > 100000000) return toast("Enter a valid price.", true);
           if (!(days >= 1 && days <= 3650)) return toast("Days must be between 1 and 3650.", true);
           var row = { name: v.name.trim(), price_etb: price, duration_days: days, description: v.description.trim() || null, is_active: !!f.active.checked };
           var r = f.dataset.id ? await sb.from("badge_packages").update(row).eq("id", f.dataset.id)
@@ -1473,56 +1589,76 @@
 
       function shrink(file) {
         return new Promise(function (res) {
-          var i = new Image(), u = URL.createObjectURL(file);
-          i.onload = function () {
-            var k = Math.min(1, 1600 / Math.max(i.width, i.height));
-            var c = document.createElement("canvas");
-            c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
-            c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+          if (!file || !/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) return res(file);
+          var i = new Image(), u = URL.createObjectURL(file), settled = false;
+          var done = function (out) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
             URL.revokeObjectURL(u);
-            c.toBlob(function (b) { res(b || file); }, "image/jpeg", 0.82);
+            res(out);
           };
-          i.onerror = function () { res(file); };
+          var timer = setTimeout(function () { done(file); }, 5000);
+          i.onload = function () {
+            try {
+              var maxSide = Math.max(i.width, i.height) || 1;
+              var k = Math.min(1, 1400 / maxSide);
+              var c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(i.width * k));
+              c.height = Math.max(1, Math.round(i.height * k));
+              var ctx = c.getContext("2d");
+              ctx.drawImage(i, 0, 0, c.width, c.height);
+              c.toBlob(function (b) { done(b || file); }, "image/jpeg", 0.8);
+            } catch (_) { done(file); }
+          };
+          i.onerror = function () { done(file); };
           i.src = u;
         });
       }
 
       var ROUTES = {
-        home: function () { return pageHome(); },
-        explore: function (a) { return pageExplore(a); },
-        product: function (a) { return pageProduct(a); },
-        shops: function () { return pageShops(); },
-        shop: function (a) { return pageShop(a); },
-        sell: function () { return pageSell(); },
-        channel: function () { return pageChannel(); },
-        account: function (a) { return a === "shop" ? pageAccount(true) : pageAccount(); },
-        admin: function (a) { return pageAdmin(a); }
+        home: function (a, seq) { return pageHome(seq); },
+        explore: function (a, seq) { return pageExplore(a, seq); },
+        product: function (a, seq) { return pageProduct(a, seq); },
+        shops: function (a, seq) { return pageShops(seq); },
+        shop: function (a, seq) { return pageShop(a, seq); },
+        sell: function (a, seq) { return pageSell(seq); },
+        channel: function (a, seq) { return pageChannel(seq); },
+        account: function (a, seq) { return pageAccount(seq); },
+        admin: function (a, seq) { return pageAdmin(a, seq); }
       };
       function notFound() { app.innerHTML = '<div class="empty">This page is not available. <a href="#/home">Go home</a></div>'; }
       function skeleton() { return '<div class="skel"></div><div class="skel"></div>'; }
 
       async function route() {
-        var parts = (location.hash || "#/home").replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+        var seq = ++routeSeq;
+        var parts = (location.hash || "#/home").replace(/^#\/?/, "").split("/").map(function (seg) {
+          try { return decodeURIComponent(seg); } catch (_) { return seg; }
+        });
         var name = ROUTES[parts[0]] ? parts[0] : "home";
         if (name === "admin" && !S.isAdmin) { toast("Admin access only.", true); location.hash = "#/home"; return; }
         var nav = document.querySelectorAll("[data-nav]");
         Array.prototype.forEach.call(nav, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === name); });
         window.scrollTo(0, 0);
         try {
-          if (name === "account" && parts[1] === "shop") await pageAccount();
-          else if (name === "account" && parts[1] === "sell") location.hash = "#/sell";
-          else if (name === "explore") await pageExplore(parts[1] || "");
-          else if (name === "product" || name === "shop" || name === "admin") await ROUTES[name](parts[1] || "");
-          else await ROUTES[name]();
+          if (name === "account" && parts[1] === "sell") { location.hash = "#/sell"; return; }
+          if (name === "explore") await pageExplore(parts[1] || "", seq);
+          else if (name === "product" || name === "shop" || name === "admin") await ROUTES[name](parts[1] || "", seq);
+          else await ROUTES[name]("", seq);
+          if (seq !== routeSeq) return;
           if (name === "account" && parts[1] === "shop" && S.user) {
             var s = await sb.rpc("get_my_shop");
-            if (!s.data) shopModal();
+            if (seq === routeSeq && !s.data) shopModal();
           }
-        } catch (e) { fail(e); app.innerHTML = '<div class="empty">This page could not load. Please try again.</div>'; }
+        } catch (e) {
+          if (seq !== routeSeq) return;
+          fail(e);
+          app.innerHTML = '<div class="empty">This page could not load. Please try again.</div>';
+        }
       }
 
       function renderNav() {
-        var items = [["home", "Home", "⌂"], ["explore", "Explore", "⌕"], ["sell", "Sell", "＋"], ["shops", "Shops", "▦"], ["channel", "Channel", "✈"], ["account", "Account", "◉"]];
+        var items = [["home", "Home", "⌂"], ["explore", "Explore", "⌕"], ["sell", "Sell", "＋"], ["shops", "Shops", "▦"], ["account", "Account", "◉"]];
         var html = items.map(function (it) {
           if (it[0] === "sell") return '<a class="fab" href="#/sell" data-nav="sell" aria-label="Sell">' + it[2] + '</a>';
           return '<a href="#/' + it[0] + '" data-nav="' + it[0] + '"><span>' + it[2] + '</span>' + it[1] + '</a>';
@@ -1530,6 +1666,7 @@
         $("#nav").innerHTML = html;
         var adminLink = $("#adminLink");
         if (adminLink) adminLink.style.display = S.isAdmin ? "" : "none";
+        syncAuthBtn();
       }
 
       document.addEventListener("click", function (e) {
@@ -1553,21 +1690,18 @@
       });
       window.addEventListener("hashchange", route);
 
+      var bootDone = false;
       sb.auth.onAuthStateChange(function (event) {
-        if (event === "TOKEN_REFRESHED") return;
+        if (!bootDone || event === "TOKEN_REFRESHED") return;
         setTimeout(async function () { await loadMe(); renderNav(); await route(); }, 0);
       });
 
       (async function start() {
         try { await Promise.all([loadSite(), loadCats()]); } catch (e) { console.error(e); }
         try { await loadMe(); } catch (e) { console.error(e); }
-        var si = $("#authBtn");
-        if (si) {
-          si.textContent = S.user ? "Sign out" : "Sign in";
-          si.setAttribute("data-act", S.user ? "signout" : "signin");
-        }
-        if (S.user && needsPhone()) profileModal(true);
+        bootDone = true;
         renderNav();
+        if (S.user && needsPhone()) profileModal(true);
         await route();
       })();
     })();
