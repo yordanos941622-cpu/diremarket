@@ -1027,6 +1027,12 @@
     #qv .pcard{margin:0;flex:none}
     #qv .ptitle{font-size:17px}#qv .pprice{font-size:21px}#qv .pmeta{font-size:13px}
     #qv .btn{text-align:center;justify-content:center}
+    @media (max-width:420px){.grid.g4{grid-template-columns:repeat(3,minmax(0,1fr))}.fy-card{flex-basis:calc((100% - 12px)/3)}}
+    #qv .links{display:flex;gap:8px}#qv .links>*{flex:1;text-align:center;justify-content:center}
+    .new-pill{position:absolute;left:4px;bottom:4px;background:var(--pri);color:#05201e;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800}
+    .pcard,.g4 .pcard,.fy-card,.cat,.chip,.btn,#adm .card,#adm .stat{box-shadow:none}
+    .pcard,.shop-card3d{contain:layout style}
+    .skel{animation:none}
   </style>
 </head>
 <body>
@@ -1126,6 +1132,7 @@
         function close() { if (!box) return; box.remove(); box = null; document.body.style.overflow = ""; if (from && from.isConnected) from.focus({ preventScroll: true }); }
         document.addEventListener("click", function (e) {
           if (box && (e.target === box || e.target.closest("[data-qv-close]"))) { e.preventDefault(); close(); return; }
+          if (box && e.target.closest("[data-act]")) { close(); return; }
           var card = e.target.closest("a.pcard");
           if (!card || (box && box.contains(card))) return;
           e.preventDefault();
@@ -1133,8 +1140,20 @@
           var href = card.getAttribute("href");
           box = document.createElement("div");
           box.id = "qv"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Product preview");
-          box.innerHTML = '<div class="box"><div class="pcard">' + card.innerHTML + '</div><a class="btn pri">Details and contact</a><button type="button" class="btn" data-qv-close>Close</button></div>';
+          box.innerHTML = '<div class="box"><div class="pcard">' + card.innerHTML + '</div><div class="links"><button type="button" class="btn pri" data-act="contact" data-kind="product">Contact seller</button></div><a class="btn">View details</a><button type="button" class="btn" data-qv-close>Close</button></div>';
           box.querySelector("a.btn").setAttribute("href", href);
+          var img = box.querySelector("img[data-full]");
+          if (img) img.src = img.getAttribute("data-full");
+          var pid = decodeURIComponent(href.split("/").pop()), links = box.querySelector(".links"), mine = box;
+          links.firstChild.setAttribute("data-id", pid);
+          sb.rpc("contact_for_product", { p_product: pid }).then(function (r) {
+            var c = r.data;
+            if (box !== mine || r.error || !c) return;
+            var tg = tgLink(c.telegram);
+            var out = (c.phone ? '<a class="btn pri" href="' + esc(telUrl(c.phone)) + '">📞 Call</a>' : '') +
+              (tg ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">✈️ Telegram</a>' : '');
+            if (out) links.innerHTML = out;
+          }, function () {});
           document.body.appendChild(box);
           document.body.style.overflow = "hidden";
           box.querySelector("button").focus({ preventScroll: true });
@@ -1430,8 +1449,9 @@
         var where = sh ? sh.name : (p.neighborhood || "Dire Dawa");
         var prem = isPremiumShop(sh);
         return '<a class="pcard ' + (prem ? 'prem-item ' : '') + (extraCls || '') + '" href="#/product/' + esc(p.id) + '">' +
-          '<div class="pimg">' + (pic ? '<img loading="lazy" decoding="async" alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') +
+          '<div class="pimg">' + (pic ? '<img loading="lazy" decoding="async" alt="" src="' + esc(thumbName(pic)) + '" data-full="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') +
           (p.availability !== "available" ? '<span class="stamp">' + esc(availLabel(p.availability)) + '</span>' : '') +
+          (Date.now() - Date.parse(p.created_at) < 259200000 ? '<span class="new-pill">New</span>' : '') +
           (p.discount_percent > 0 ? '<span class="disc-pill">-' + esc(p.discount_percent) + '%</span>' : '') + '</div>' +
           '<div class="pbody"><div class="ptitle">' + esc(p.title) + '</div>' +
           '<div class="pprice">' + priceHtml(p) + '</div>' +
@@ -1518,11 +1538,11 @@
         if (!S.shown) app.innerHTML = saved || skeleton();
         var nowIso = new Date().toISOString();
         var r = await Promise.all([
-          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,product_images(storage_path,display_order)")
+          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,created_at,product_images(storage_path,display_order)")
             .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(14),
           sb.from("shops").select("id,name,neighborhood,address_text,verified_until,tier,premium_until,tagline,accent_color,cover_image_url,category_id")
             .eq("status", "active").eq("tier", "premium").gt("premium_until", nowIso).order("created_at", { ascending: false }).limit(6),
-          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,product_images(storage_path,display_order)")
+          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,created_at,product_images(storage_path,display_order)")
             .is("deleted_at", null).eq("moderation", "approved").gt("featured_until", nowIso).order("featured_until", { ascending: false }).limit(10)
         ]);
         if (seq !== routeSeq) return;
@@ -1559,10 +1579,6 @@
             '<div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn" href="#/shops">Shops</a><a class="btn" href="#/channel">Channel</a></div>' +
           '</section>' +
           '<div class="row between sellrow"><span class="sub">Have something to sell?</span><a class="btn pri sm" href="#/sell">＋ ' + esc(c.sell_label || "Sell") + '</a></div>' +
-          '<div class="feed-duo">' +
-            '<a class="feed-btn" href="#/addis-neger"><div class="feed-ico an">🗞️</div><div><b>Addis Neger</b><small>Quick text feed</small></div></a>' +
-            '<a class="feed-btn" href="#/jobs"><div class="feed-ico jb">💼</div><div><b>Jobs & Vacancy</b><small>Hiring & work</small></div></a>' +
-          '</div>' +
           forYouHtml +
           secHeader("📦 Categories", '<a class="sub" href="#/explore">All →</a>') +
           '<div class="cats">' + (cats || '<p class="sub">No categories yet.</p>') + '</div>' +
@@ -1666,7 +1682,7 @@
         if (seq !== routeSeq) return;
         var s = r.data;
         if (!s || s.status !== "active") return notFound();
-        var ps = await sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
+        var ps = await sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,created_at,product_images(storage_path,display_order)")
           .eq("shop_id", id).is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(80);
         if (seq !== routeSeq) return;
         var prods = ps.data || [];
@@ -1738,75 +1754,6 @@
       }
 
       // Community Feeds: Addis Neger (pure text box + Post button) & Jobs
-      async function pageFeed(kind, seq) {
-        var isJob = kind === "job";
-        if (!S.shown) app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
-          (isJob ? '<button class="btn pri sm" data-act="newCommunityPost" data-kind="job">＋ Post</button>' : '<a class="btn sm" href="#/channel">Channel</a>') + '</div>' + skeleton();
-        var r = await sb.rpc("list_community_posts", { p_kind: kind, p_limit: 80 });
-        if (seq !== routeSeq) return;
-        if (r.error) return fail(r.error);
-        var posts = r.data || [];
-        var activeFilter = "all";
-
-        function renderPosts() {
-          var list = posts.filter(function (p) {
-            return !isJob || activeFilter === "all" || p.post_type === activeFilter;
-          });
-          var typeNames = { hiring: "Hiring", seeking: "Seeking work", question: "Question" };
-          var html = list.map(function (p) {
-            var initial = esc((p.author_name || "M").charAt(0).toUpperCase());
-            var contactBtn = S.user
-              ? '<button class="btn sm pri" data-act="postContact" data-id="' + esc(p.id) + '">✈️ Show Contact</button>'
-              : '<button class="btn sm" data-act="signin">Sign in for Telegram</button>';
-            var msgText = isJob ? (p.title + (p.body ? "\n" + p.body : "")) : (p.body || p.title);
-            return '<article class="card">' +
-              '<div class="row between">' +
-                '<div class="row" style="gap:9px">' +
-                  '<div class="av" style="width:36px;height:36px;font-size:14px">' + initial + '</div>' +
-                  '<div><b style="font-size:13px">' + esc(p.author_name || "Member") + '</b><div class="sub" style="margin:0">' + ago(p.created_at) + '</div></div>' +
-                '</div>' +
-                (isJob && p.post_type ? '<span class="kind">' + esc(typeNames[p.post_type] || p.post_type) + '</span>' : '') +
-              '</div>' +
-              '<p style="white-space:pre-wrap;margin:9px 0 10px;font-size:14px;line-height:1.45">' + esc(msgText) + '</p>' +
-              '<div class="row end">' + contactBtn + '</div>' +
-            '</article>';
-          }).join("");
-          var box = $("#feedList");
-          if (box) box.innerHTML = html || '<div class="empty">No posts yet. Write the first message above.</div>';
-        }
-
-        var topBoxHtml = isJob
-          ? '<div class="seg" id="jobSeg" style="margin:10px 0 12px">' +
-              [["all", "All"], ["hiring", "Hiring"], ["seeking", "Seeking work"], ["question", "Question"]].map(function (t) {
-                return '<button type="button" data-f="' + t[0] + '" class="' + (t[0] === "all" ? "on" : "") + '">' + t[1] + '</button>';
-              }).join("") +
-            '</div>'
-          : '<form class="card fl" data-form="addisNegerQuick" style="margin:10px 0 12px">' +
-              '<textarea name="text" rows="2" maxlength="2000" placeholder="Text anything in Addis Neger (no links)…" required></textarea>' +
-              '<div class="row between"><a class="sub" href="#/jobs">Looking for jobs? →</a><button class="btn pri sm">Post</button></div>' +
-            '</form>';
-
-        app.innerHTML =
-          '<a class="back" href="#/home">← Home</a>' +
-          '<div class="row between"><div><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
-          '<p class="sub">' + (isJob ? "Text-only local jobs, work requests & questions." : "Open texting place for Dire Dawa updates & talk.") + '</p></div>' +
-          (isJob ? '<button class="btn pri sm" data-act="newCommunityPost" data-kind="job">＋ Post</button>' : '<a class="btn sm" href="#/explore">Market</a>') + '</div>' +
-          topBoxHtml +
-          '<div id="feedList" class="stack"></div>';
-        renderPosts();
-
-        var seg = $("#jobSeg");
-        if (seg) {
-          seg.addEventListener("click", function (e) {
-            var b = e.target.closest("button[data-f]");
-            if (!b) return;
-            activeFilter = b.dataset.f;
-            Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
-            renderPosts();
-          });
-        }
-      }
-
       async function pageChannel(seq) {
         var r = await sb.from("announcements").select("id,kind,title,body,link_url,pinned,created_at")
           .eq("is_published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(50);
@@ -1814,7 +1761,7 @@
         var kinds = { announcement: "Announcement", promotion: "Promotion", badge_offer: "Verified badge", news: "News" };
         app.innerHTML = '<a class="back" href="#/home">← Home</a><h1 class="t">Official channel</h1>' +
           '<p class="sub">Updates, offers and verified-badge news from the DireGebeya team.</p>' +
-          '<div class="row" style="margin:10px 0 14px">' + joinButton("tgjoin") + '<a class="btn sm" href="#/addis-neger">Addis Neger</a></div>' +
+          '<div class="row" style="margin:10px 0 14px">' + joinButton("tgjoin") + '</div>' +
           '<div class="stack">' + ((r.data || []).map(function (a) {
             var link = safeHttps(a.link_url);
             return '<article class="card"><div class="row between"><span class="kind">' + esc(kinds[a.kind] || "Post") + '</span>' +
@@ -1961,7 +1908,7 @@
           (reqs ? '<h3 style="margin:14px 0 4px;font-size:14px">Your requests</h3>' + reqs : '');
       }
 
-      var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badges"], ["shops", "Shops"], ["products", "Products"], ["feed", "Feed"], ["users", "Users"], ["channel", "Channel"], ["packages", "Packages"], ["categories", "Categories"], ["settings", "Settings"]];
+      var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badges"], ["shops", "Shops"], ["products", "Products"], ["users", "Users"], ["channel", "Channel"], ["packages", "Packages"], ["categories", "Categories"], ["settings", "Settings"]];
       async function pageAdmin(section, seq) {
         if (!S.isAdmin) return (app.innerHTML = '<div class="empty">Admin only. <a href="#/home">Go home</a></div>');
         section = section || "dashboard";
@@ -1969,7 +1916,7 @@
           return '<a href="#/admin/' + t[0] + '" class="' + (section === t[0] ? "on" : "") + '">' + t[1] + '</a>';
         }).join("") + '</div>';
         app.innerHTML = '<a class="back" href="#/home">← Home</a><h1 class="t">Admin</h1>' + tabs + '<div id="adm">' + skeleton() + '</div>';
-        var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, feed: adminFeed, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
+        var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
         await fn(seq);
       }
       function admBox(html, seq) {
@@ -2028,21 +1975,6 @@
             '</div></article>';
         }).join("");
         admBox('<div class="stack">' + (rows || '<div class="empty">No listings.</div>') + '</div>', seq);
-      }
-
-      async function adminFeed(seq) {
-        var r = await sb.rpc("admin_list_community_posts");
-        if (r.error) return fail(r.error);
-        var rows = (r.data || []).map(function (p) {
-          return '<article class="card"><div class="row between"><div><b>' + esc(p.title) + '</b> <span class="kind">' + esc(p.kind) + (p.post_type ? ' · ' + esc(p.post_type) : '') + '</span> ' +
-            (p.is_hidden ? '<span class="bd bad">hidden</span>' : '<span class="bd ok">visible</span>') + '</div></div>' +
-            (p.body ? '<p class="sub" style="margin-top:6px">' + esc(p.body) + '</p>' : '') +
-            '<div class="row" style="margin-top:8px">' +
-              '<button class="btn sm" data-act="feedHide" data-id="' + esc(p.id) + '" data-v="' + (p.is_hidden ? "0" : "1") + '">' + (p.is_hidden ? "Unhide" : "Hide") + '</button>' +
-              '<button class="btn sm danger" data-act="feedDelete" data-id="' + esc(p.id) + '">Delete</button>' +
-            '</div></article>';
-        }).join("");
-        admBox('<div class="stack">' + (rows || '<div class="empty">No community or job posts yet.</div>') + '</div>', seq);
       }
 
       async function adminUsers(seq) {
@@ -2292,17 +2224,6 @@
           '</form>');
       }
 
-      function communityPostModal(kind) {
-        if (!S.user) return ACT.signin();
-        var isJob = kind === "job";
-        modal('<h3>' + (isJob ? "New Job / Vacancy Post" : "Text in Addis Neger") + '</h3>' +
-          '<p class="sub">Text only. Links are removed automatically.</p>' +
-          '<form class="fl" data-form="communityPost" data-kind="' + esc(kind) + '" style="margin-top:10px">' +
-            (isJob ? '<div class="fld"><label>Post Type</label><select name="post_type"><option value="hiring">Hiring</option><option value="seeking">Seeking work</option><option value="question">Question</option></select></div>' : '') +
-            '<div class="fld"><label>Message</label><textarea name="body" required minlength="2" maxlength="2000" placeholder="Write your text here…"></textarea></div>' +
-            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Post</button></div>' +
-          '</form>');
-      }
 
       var ACT = {
         cycleTheme: function () { cycleTheme(); },
@@ -2354,19 +2275,6 @@
             (tg ? '<p><a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">Telegram @' + esc(tgUser(c.telegram)) + '</a></p>' : '') +
             '<div class="row end"><button class="btn" data-act="cancel">Close</button></div>');
         },
-        postContact: async function (d) {
-          if (!S.user) return ACT.signin();
-          var r = await sb.rpc("contact_for_post", { p_post: d.id });
-          if (r.error) return fail(r.error);
-          var c = r.data;
-          if (!c) return toast("Post not found.", true);
-          var tg = tgLink(c.telegram);
-          modal('<h3>Author Telegram</h3><p><b>' + esc(c.name || "Member") + '</b></p>' +
-            (tg ? '<p><a class="btn pri" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">✈️ Message @' + esc(tgUser(c.telegram)) + '</a></p>'
-                : '<p class="sub">This member has not added a Telegram username yet.</p>') +
-            '<div class="row end"><button class="btn" data-act="cancel">Close</button></div>');
-        },
-        newCommunityPost: function (d) { communityPostModal(d.kind); },
         registerShop: function () { shopModal(); },
         editShop: function () { shopModal(); },
         shopAppearance: function () { appearanceModal(); },
@@ -2376,7 +2284,7 @@
           if (!(await confirmBox("Remove this photo from the listing?"))) return;
           var delRow = await sb.from("product_images").delete().eq("id", d.imgid);
           if (delRow.error) return fail(delRow.error);
-          if (d.path) sb.storage.from(CFG.bucket).remove([d.path]).then(function () {}, function () {});
+          if (d.path) sb.storage.from(CFG.bucket).remove(withThumbs([d.path])).then(function () {}, function () {});
           toast("Photo removed.");
           editProductModal(d.id);
         },
@@ -2406,7 +2314,8 @@
           if (!(await confirmBox(approve ? "Approve payment and grant Premium + Verified badge?" : "Reject this request?"))) return;
           var note = approve ? "" : "Reference could not be confirmed.";
           var r = await sb.rpc("admin_review_badge", { p_request: d.id, p_approve: approve, p_note: note });
-          if (r.error) return fail(r.error);
+          if (r.error) return toast("Request not saved: " + r.error.message + " (" + (r.error.code || "no code") + ")", true);
+          S.views = {}; try { localStorage.removeItem("dg_home2"); } catch (_) {}
           toast(approve ? "Premium & Verified granted." : "Request rejected."); route();
         },
         shopStatus: async function (d) {
@@ -2420,7 +2329,8 @@
           var days = Number(d.days);
           if (days === 0 && !(await confirmBox("Downgrade this shop to Basic and remove badge?"))) return;
           var r = await sb.rpc("admin_set_badge", { p_shop: d.id, p_days: days });
-          if (r.error) return fail(r.error);
+          if (r.error) return toast("Premium not saved: " + r.error.message + " (" + (r.error.code || "no code") + ")", true);
+          S.views = {}; try { localStorage.removeItem("dg_home2"); } catch (_) {}
           if (S.cache.shops && S.cache.shops[d.id]) delete S.cache.shops[d.id];
           toast(days > 0 ? "Premium & Badge granted." : "Shop set to Basic."); route();
         },
@@ -2610,16 +2520,17 @@
           for (var i = 0; i < files.length; i++) {
             var file = files[i];
             if (file.size > 15 * 1024 * 1024) {
-              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(withThumbs(uploadedPaths));
               return toast("Image too large (max 15 MB per photo).", true);
             }
             var blob = await shrink(file);
-            var path = S.user.id + "/" + id + "/" + i + "_" + Date.now() + ".jpg";
+            var path = S.user.id + "/" + id + "/" + i + "_" + Date.now() + "_wt.jpg";
             var up = await sb.storage.from(CFG.bucket).upload(path, blob, { contentType: "image/jpeg", upsert: true });
             if (up.error) {
-              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(withThumbs(uploadedPaths));
               return toast(!navigator.onLine ? "Network error during upload." : "Photo upload failed. Please try a smaller image.", true);
             }
+            await addThumb(path, file);
             uploadedPaths.push(path);
           }
 
@@ -2629,7 +2540,7 @@
             condition: v.condition || "used", neighborhood: v.neighborhood.trim(), availability: "available"
           });
           if (ins.error) {
-            if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+            if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(withThumbs(uploadedPaths));
             return fail(ins.error);
           }
 
@@ -2639,13 +2550,15 @@
             });
             var imgIns = await sb.from("product_images").insert(imgRows);
             if (imgIns.error) {
-              await sb.storage.from(CFG.bucket).remove(uploadedPaths);
-              toast("Listing saved, but photo couldn't be attached. You can add it from My Account.", true);
+              await sb.storage.from(CFG.bucket).remove(withThumbs(uploadedPaths));
+              try { sessionStorage.removeItem("dg_draft"); } catch (_) {}
+          toast("Listing saved, but photo couldn't be attached. You can add it from My Account.", true);
               location.hash = "#/account";
               return;
             }
           }
 
+          try { sessionStorage.removeItem("dg_draft"); } catch (_) {}
           toast("Listing published.");
           location.hash = "#/account";
         },
@@ -2667,24 +2580,26 @@
             }
             if (file.size > 15 * 1024 * 1024) return toast("Image too large. Please try a smaller image.", true);
             var blob = await shrink(file);
-            uploadedPath = S.user.id + "/" + pid + "/" + Date.now() + ".jpg";
+            uploadedPath = S.user.id + "/" + pid + "/" + Date.now() + "_wt.jpg";
             var up = await sb.storage.from(CFG.bucket).upload(uploadedPath, blob, { contentType: "image/jpeg", upsert: true });
             if (up.error) return toast("Photo upload failed. Please try a smaller image.", true);
+            await addThumb(uploadedPath, file);
           }
 
           var r = await sb.from("products").update({ title: v.title.trim(), price_etb: price, pricing: v.pricing, description: v.description.trim() || null })
             .eq("id", pid).eq("seller_id", S.user.id);
           if (r.error) {
-            if (uploadedPath) await sb.storage.from(CFG.bucket).remove([uploadedPath]);
+            if (uploadedPath) await sb.storage.from(CFG.bucket).remove(withThumbs([uploadedPath]));
             return fail(r.error);
           }
 
           if (uploadedPath) {
             var imgIns = await sb.from("product_images").insert({ product_id: pid, storage_path: uploadedPath, display_order: curCount });
             if (imgIns.error) {
-              await sb.storage.from(CFG.bucket).remove([uploadedPath]);
+              await sb.storage.from(CFG.bucket).remove(withThumbs([uploadedPath]));
               closeModal();
-              toast("Listing saved, but photo couldn't be attached.", true);
+              try { sessionStorage.removeItem("dg_draft"); } catch (_) {}
+          toast("Listing saved, but photo couldn't be attached.", true);
               return route();
             }
           }
@@ -2700,47 +2615,6 @@
           var r = await sb.rpc("set_listing_discount", { p_product: f.dataset.id, p_original: orig, p_discount: pct });
           if (r.error) return fail(r.error);
           closeModal(); toast("Discount updated."); route();
-        },
-        addisNegerQuick: async function (f) {
-          if (!S.user) return ACT.signin();
-          var rawText = (f.text && f.text.value) || "";
-          var cleanText = stripLinks(rawText);
-          if (!cleanText || cleanText.length < 2) {
-            if (f.text) f.text.value = cleanText;
-            return toast("Write a message first (links are not allowed).", true);
-          }
-          var shortTitle = cleanText.replace(/\s+/g, " ").slice(0, 70);
-          var r = await sb.from("community_posts").insert({
-            kind: "addis_neger",
-            post_type: null,
-            title: shortTitle,
-            body: cleanText.slice(0, 2000),
-            author_id: S.user.id
-          });
-          if (r.error) return fail(r.error);
-          f.text.value = "";
-          toast("Sent.");
-          route();
-        },
-        communityPost: async function (f) {
-          if (!S.user) return ACT.signin();
-          var v = formData(f);
-          var cleanBody = stripLinks(v.body || "");
-          if (cleanBody.length < 2) {
-            if (f.body) f.body.value = cleanBody;
-            return toast("Write your message first (links are not allowed).", true);
-          }
-          var kind = f.dataset.kind;
-          var row = {
-            kind: kind,
-            post_type: kind === "job" ? (v.post_type || "hiring") : null,
-            title: cleanBody.replace(/\s+/g, " ").slice(0, 70),
-            body: cleanBody.slice(0, 2000),
-            author_id: S.user.id
-          };
-          var r = await sb.from("community_posts").insert(row);
-          if (r.error) return fail(r.error);
-          closeModal(); toast("Post published."); route();
         },
         badgeRequest: async function (f) {
           var v = formData(f);
@@ -2824,7 +2698,17 @@
         return o;
       }
 
-      function shrink(file) {
+      function thumbName(p) { return p.replace(/_wt\.jpg$/, "_wt.s.jpg"); }
+      function withThumbs(paths) {
+        return paths.concat(paths.map(thumbName).filter(function (t, i) { return t !== paths[i]; }));
+      }
+      async function addThumb(path, file) {
+        try {
+          var small = await shrink(file, 360);
+          if (small !== file) await sb.storage.from(CFG.bucket).upload(thumbName(path), small, { contentType: "image/jpeg", upsert: true });
+        } catch (_) {}
+      }
+      function shrink(file, side) {
         return new Promise(function (res) {
           if (!file || !/^image\/(jpeg|png|webp|gif)$/i.test(file.type)) return res(file);
           var i = new Image(), u = URL.createObjectURL(file), settled = false;
@@ -2839,7 +2723,7 @@
           i.onload = function () {
             try {
               var maxSide = Math.max(i.width, i.height) || 1;
-              var k = Math.min(1, 1000 / maxSide);
+              var k = Math.min(1, (side || 1000) / maxSide);
               var c = document.createElement("canvas");
               c.width = Math.max(1, Math.round(i.width * k));
               c.height = Math.max(1, Math.round(i.height * k));
@@ -2859,8 +2743,6 @@
         shops: function (a, seq) { return pageShops(seq); },
         shop: function (a, seq) { return pageShop(a, seq); },
         sell: function (a, seq) { return pageSell(seq); },
-        "addis-neger": function (a, seq) { return pageFeed("addis_neger", seq); },
-        jobs: function (a, seq) { return pageFeed("job", seq); },
         channel: function (a, seq) { return pageChannel(seq); },
         account: function (a, seq) { return pageAccount(seq); },
         admin: function (a, seq) { return pageAdmin(a, seq); }
@@ -2897,6 +2779,10 @@
           else if (name === "product" || name === "shop" || name === "admin") await ROUTES[name](parts[1] || "", seq);
           else await ROUTES[name]("", seq);
           if (seq !== routeSeq) return;
+          if (app.querySelector(":scope > .skel, #adm > .skel")) {
+            (app.querySelector("#adm") || app).innerHTML = '<div class="empty">This page could not load.<br><button type="button" class="btn pri" data-retry>Try again</button></div>';
+            return;
+          }
           if (keep) S.views[key] = app.innerHTML;
           if (name === "account" && parts[1] === "shop" && S.user) {
             var s = await sb.rpc("get_my_shop");
@@ -2905,7 +2791,7 @@
         } catch (e) {
           if (seq !== routeSeq) return;
           fail(e);
-          if (!S.shown) app.innerHTML = '<div class="empty">This page could not load. <a href="#/home">Go home</a></div>';
+          if (!S.shown) app.innerHTML = '<div class="empty">This page could not load.<br><button type="button" class="btn pri" data-retry>Try again</button></div>';
         }
       }
 
@@ -2941,6 +2827,28 @@
         finally { if (btn) btn.disabled = false; }
       });
       window.addEventListener("hashchange", route);
+      document.addEventListener("click", function (e) { if (e.target.closest("[data-retry]")) route(); });
+      window.addEventListener("online", function () { if (document.querySelector("[data-retry]")) route(); });
+
+      /* Keep a seller's typed listing if posting fails or they leave the page */
+      var DRAFT = "dg_draft", FIELDS = ["title", "price", "pricing", "category", "condition", "neighborhood", "description"];
+      document.addEventListener("input", function (e) {
+        var f = e.target.closest && e.target.closest('form[data-form="product"]');
+        if (!f) return;
+        var d = {};
+        FIELDS.forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
+        try { sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (_) {}
+      });
+      new MutationObserver(function () {
+        var f = document.querySelector('form[data-form="product"]:not([data-restored])');
+        if (!f) return;
+        f.setAttribute("data-restored", "1");
+        try {
+          var d = JSON.parse(sessionStorage.getItem(DRAFT) || "{}");
+          FIELDS.forEach(function (n) { if (d[n] && f.elements[n]) f.elements[n].value = d[n]; });
+        } catch (_) {}
+      }).observe(document.getElementById("app"), { childList: true, subtree: true });
+      document.addEventListener("error", function (e) { var t = e.target; if (t.tagName === "IMG" && t.dataset.full && t.getAttribute("src") !== t.dataset.full) t.src = t.dataset.full; }, true);
 
       var bootDone = false;
       sb.auth.onAuthStateChange(function (event) {
