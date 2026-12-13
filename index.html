@@ -1001,6 +1001,32 @@
     .tabs a.on{transform:translateY(2px);box-shadow:0 1px 0 #081220}
     html[data-theme="black"] .pcard,html[data-theme="black"] #adm .card{border-color:#243349}
     @media (prefers-reduced-motion:reduce){.shop-card3d.is-prem{transform:none}}
+
+    /* ===== Calm and compact ===== */
+    #app>*,#adm>*{animation:none}
+    .pcard,.shop-card3d{content-visibility:visible}
+    .pcard:active,.cat:active,.feed-btn:active,.shop-card3d:active,.fy-card:active{transform:none;opacity:.85}
+    .hero{background-image:none;background-color:#14304d;border-radius:44px 44px 14px 14px;box-shadow:none;border:1px solid var(--ln)}
+    .hero.hero-small,.hero.hero-medium,.hero.hero-large{padding:18px 16px 14px}
+    .hero h1{font-size:21px}
+    .cats{gap:6px}
+    .cat{border-radius:18px 18px 8px 8px;padding:7px 2px 6px;gap:2px}
+    .cat span{font-size:18px}.cat small{font-size:10px}
+    .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .fy-card{flex:0 0 calc((100% - 18px)/4);min-width:0}
+    .foryou-strip{gap:6px}
+    .g4 .pcard,.fy-card{border-radius:10px;box-shadow:0 3px 0 #081220;margin-bottom:3px}
+    .g4 .pbody,.fy-card .pbody{padding:5px;gap:2px}
+    .g4 .ptitle,.fy-card .ptitle{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .g4 .pprice,.fy-card .pprice{font-size:11px}
+    .g4 .pmeta,.fy-card .pmeta,.g4 .old-price,.fy-card .old-price{display:none}
+    .g4 .empty{grid-column:1/-1}
+    .shop-cover{height:72px;min-height:0}
+    #qv{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,8,16,.8)}
+    #qv .box{width:min(100%,360px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px}
+    #qv .pcard{margin:0;flex:none}
+    #qv .ptitle{font-size:17px}#qv .pprice{font-size:21px}#qv .pmeta{font-size:13px}
+    #qv .btn{text-align:center;justify-content:center}
   </style>
 </head>
 <body>
@@ -1094,11 +1120,35 @@
       }
       initTg();
 
+      /* Tapping a product card enlarges it in place */
+      (function () {
+        var box = null, from = null;
+        function close() { if (!box) return; box.remove(); box = null; document.body.style.overflow = ""; if (from && from.isConnected) from.focus({ preventScroll: true }); }
+        document.addEventListener("click", function (e) {
+          if (box && (e.target === box || e.target.closest("[data-qv-close]"))) { e.preventDefault(); close(); return; }
+          var card = e.target.closest("a.pcard");
+          if (!card || (box && box.contains(card))) return;
+          e.preventDefault();
+          close(); from = card;
+          var href = card.getAttribute("href");
+          box = document.createElement("div");
+          box.id = "qv"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Product preview");
+          box.innerHTML = '<div class="box"><div class="pcard">' + card.innerHTML + '</div><a class="btn pri">Details and contact</a><button type="button" class="btn" data-qv-close>Close</button></div>';
+          box.querySelector("a.btn").setAttribute("href", href);
+          document.body.appendChild(box);
+          document.body.style.overflow = "hidden";
+          box.querySelector("button").focus({ preventScroll: true });
+        });
+        window.addEventListener("hashchange", close);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      })();
+
       (function () {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         var card = null, raf = 0;
         function reset() { cancelAnimationFrame(raf); if (card) { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); card = null; } }
         function tilt(e) {
+          if (e.pointerType !== "mouse") return;
           var c = e.target.closest && e.target.closest(".shop-card3d.is-prem");
           if (c !== card) reset();
           if (!c) return;
@@ -1464,7 +1514,7 @@
         var bg = safeHttps(c.banner_image);
         var heroStyle = bg ? ' style="background-image:linear-gradient(90deg,rgba(11,15,23,.92),rgba(11,15,23,.55)),url(\'' + esc(encodeURI(bg).replace(/'/g, "%27")) + '\')"' : '';
         var saved = "";
-        try { saved = localStorage.getItem("dg_home") || ""; } catch (_) {}
+        try { saved = localStorage.getItem("dg_home2") || ""; } catch (_) {}
         if (!S.shown) app.innerHTML = saved || skeleton();
         var nowIso = new Date().toISOString();
         var r = await Promise.all([
@@ -1499,7 +1549,7 @@
           '<div class="stack">' + shops.map(function (s) { return shopCard3d(s, shopMetas[s.id]); }).join("") + '</div>'
         ) : '';
 
-        app.innerHTML =
+        var html =
           (c.announcement ? '<div class="notice">📢 ' + esc(c.announcement) + '</div>' : '') +
           '<section class="hero hero-' + esc(c.banner_size || "small") + '"' + heroStyle + '>' +
             '<div class="hero-top">' + joinButton("tgjoin sm") +
@@ -1518,8 +1568,11 @@
           '<div class="cats">' + (cats || '<p class="sub">No categories yet.</p>') + '</div>' +
           premShopsHtml +
           secHeader("🔥 Latest Listings", '<a class="sub" href="#/explore">Explore →</a>') +
-          '<div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. <a href="#/sell">Post first</a></div>') + '</div>';
-        try { localStorage.setItem("dg_home", app.innerHTML); } catch (_) {}
+          '<div class="grid g4">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. <a href="#/sell">Post first</a></div>') + '</div>';
+        var next = document.createElement("template");
+        next.innerHTML = html;
+        if (next.innerHTML !== app.innerHTML) app.innerHTML = html;
+        try { localStorage.setItem("dg_home2", app.innerHTML); } catch (_) {}
       }
 
       async function pageExplore(catId, seq) {
