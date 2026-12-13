@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#09090b" />
-  <title>DireGebeya — Dire Dawa Marketplace</title>
+  <title>DireGebeya — ድሬ ገበያ</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,7 +38,7 @@
     button { cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    /* Top Header */
+    /* Top Bar */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       background: rgba(9, 9, 11, 0.92);
@@ -71,10 +71,10 @@
     .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
     .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
 
-    /* Layout Container */
+    /* Container */
     .wrap { max-width: 1120px; margin: 0 auto; padding: 12px 14px 86px; }
 
-    /* Compact Promo Ticker */
+    /* Ticker */
     .ticker {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 10px; padding: 7px 12px; margin-bottom: 12px;
@@ -83,7 +83,7 @@
     }
     .ticker-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
-    /* Search & Filter Bar */
+    /* Filters & Chips */
     .filters {
       display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px;
     }
@@ -105,11 +105,11 @@
     }
     .chip.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(16, 185, 129, 0.4); }
 
-    /* Section Views with Smooth Transitions */
-    .view { display: none; animation: fadeUp 0.2s var(--ease); }
+    /* Views */
+    .view { display: none; animation: fadeUp 0.18s var(--ease); }
     .view.active { display: block; }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -126,9 +126,9 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden;
       display: flex; flex-direction: column;
-      transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
+      transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
     }
-    .card:active { transform: scale(0.985); }
+    .card:active { transform: scale(0.985); border-color: var(--accent); }
     .card-media {
       position: relative; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden;
     }
@@ -136,10 +136,10 @@
     .badge {
       position: absolute; top: 8px; left: 8px;
       padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 700;
-      background: rgba(9, 9, 11, 0.84); border: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.86); border: 1px solid var(--border);
     }
-    .badge.verified { color: var(--gold); border-color: rgba(245, 158, 11, 0.4); }
-    .badge.sold { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    .badge.verified { color: var(--gold); border-color: rgba(245, 158, 11, 0.45); }
+    .badge.sold { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
     .card-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .price { font-size: 15px; font-weight: 800; color: var(--accent); }
     .price small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 4px; }
@@ -149,7 +149,7 @@
     }
     .meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 4px; }
 
-    /* Shops List */
+    /* Shop & Market Cards */
     .shop-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 13px; margin-bottom: 10px;
@@ -161,23 +161,17 @@
       width: 44px; height: 44px; border-radius: 12px; background: var(--surface-3);
       display: grid; place-items: center; font-weight: 800; color: var(--accent); flex-shrink: 0;
     }
-
-    /* Addis Neger Channel Feed */
-    .feed-composer {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
-    }
     .feed-item {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 13px; margin-bottom: 10px;
     }
 
-    /* Drawer / Modal Sheet */
+    /* Bottom Sheet Modal */
     .overlay {
       position: fixed; inset: 0; z-index: 60;
       background: rgba(0, 0, 0, 0.72);
       display: none; align-items: flex-end; justify-content: center;
-      animation: fadeIn 0.18s var(--ease);
+      animation: fadeIn 0.16s var(--ease);
     }
     .overlay.open { display: flex; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -185,26 +179,28 @@
       width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
       background: var(--surface); border-top: 1px solid var(--border);
       border-radius: 18px 18px 0 0; padding: 16px;
-      animation: slideUp 0.22s var(--ease);
+      animation: slideUp 0.2s var(--ease);
     }
     @media (min-width: 640px) {
       .overlay { align-items: center; }
       .sheet { border: 1px solid var(--border); border-radius: 16px; }
     }
-    @keyframes slideUp { from { transform: translateY(18px); } to { transform: translateY(0); } }
+    @keyframes slideUp { from { transform: translateY(14px); } to { transform: translateY(0); } }
 
-    /* Bottom Navigation */
+    /* 4-Item Bottom Navigation */
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-      background: rgba(9, 9, 11, 0.95); backdrop-filter: blur(12px);
+      background: rgba(9, 9, 11, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 7px 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 7px 4px;
     }
     .nav-btn {
-      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 600; color: var(--muted); padding: 5px 0;
       transition: color 0.16s var(--ease);
     }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
     .nav-btn.active { color: var(--accent); }
 
     /* Skeleton & Toast */
@@ -220,7 +216,7 @@
       padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
       display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .toast.show { display: block; animation: fadeUp 0.18s var(--ease); }
+    .toast.show { display: block; animation: fadeUp 0.16s var(--ease); }
 
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -233,16 +229,16 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand" data-nav="market" style="cursor:pointer">
+    <div class="brand" data-nav="home" style="cursor:pointer">
       <div class="brand-mark">DG</div>
       <div>
-        DireGebeya
-        <small>Dire Dawa Local Market</small>
+        DireGebeya • ድሬ ገበያ
+        <small>Dire Dawa Marketplace</small>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn btn-primary btn-sm" id="btnOpenPost">+ Post Item</button>
-      <button class="btn btn-sm" id="btnAuth">Sign In</button>
+      <button class="btn btn-primary btn-sm" id="btnOpenPost">+ Post</button>
+      <button class="btn btn-sm" id="btnTopAccount" data-nav="account">Sign In</button>
     </div>
   </div>
 </header>
@@ -250,15 +246,15 @@
 <div id="toast" class="toast"></div>
 
 <main class="wrap">
-  <div class="ticker" id="tickerBar">
+  <div class="ticker">
     <span class="ticker-dot"></span>
-    <span id="tickerText">Dire Dawa peer-to-peer marketplace — Meet locally in Kezira, Sabian, Ashewa &amp; Kefira.</span>
+    <span>Dire Dawa local marketplace — Kezira, Sabian, Ashewa, Kefira, Taiwan &amp; Konel.</span>
   </div>
 
-  <!-- VIEW 1: MARKETPLACE -->
-  <section id="view-market" class="view active">
+  <!-- VIEW 1: HOME (ALL LISTINGS) -->
+  <section id="view-home" class="view active">
     <div class="filters">
-      <input class="input" id="searchInput" type="search" placeholder="Search phones, electronics, furniture..." />
+      <input class="input" id="searchInput" type="search" placeholder="Search phones, electronics, cars..." />
       <select class="select" id="neighborhoodFilter" style="width:auto">
         <option value="">All Areas</option>
         <option>Kezira</option>
@@ -289,32 +285,31 @@
     <div id="productGrid" class="grid"></div>
   </section>
 
-  <!-- VIEW 2: SHOPS / MARKETS -->
+  <!-- VIEW 2: SHOPS (VERIFIED & LOCAL STOREFRONTS) -->
   <section id="view-shops" class="view">
     <div class="between" style="margin-bottom:12px">
-      <h3>Local Shops &amp; Storefronts</h3>
-      <button class="btn btn-sm btn-primary" id="btnOpenShopModal">Create / Edit Shop</button>
+      <h3>Shops &amp; Storefronts</h3>
+      <button class="btn btn-sm btn-primary" id="btnOpenShopModal">+ Open Shop</button>
     </div>
-    <div id="shopDetailBox" class="hidden" style="margin-bottom:14px"></div>
     <div id="shopsList"></div>
   </section>
 
-  <!-- VIEW 3: ADDIS NEGER CHANNEL -->
-  <section id="view-channel" class="view">
-    <div class="between" style="margin-bottom:10px">
-      <h3>Addis Neger Feed</h3>
-      <button class="btn btn-sm btn-primary" id="btnToggleComposer">+ New Update</button>
+  <!-- VIEW 3: MARKETS (NEIGHBORHOOD HUBS & DIRECT DEALS) -->
+  <section id="view-markets" class="view">
+    <div class="between" style="margin-bottom:12px">
+      <h3>Dire Dawa Markets</h3>
+      <span class="muted">Tap an area to browse</span>
     </div>
-    <div id="composerBox" class="feed-composer hidden">
-      <div class="stack">
-        <textarea class="textarea" id="channelBody" rows="3" placeholder="Share a market alert, buyer request, or Dire Dawa update..."></textarea>
-        <div class="between">
-          <span class="muted">Visible to all DireGebeya visitors</span>
-          <button class="btn btn-primary btn-sm" id="btnPublishChannel">Publish</button>
-        </div>
-      </div>
+    <div class="chips" id="marketAreaChips">
+      <button class="chip active" data-area="">All Hubs</button>
+      <button class="chip" data-area="Kezira">Kezira</button>
+      <button class="chip" data-area="Sabian">Sabian</button>
+      <button class="chip" data-area="Ashewa">Ashewa</button>
+      <button class="chip" data-area="Kefira">Kefira</button>
+      <button class="chip" data-area="Taiwan">Taiwan</button>
+      <button class="chip" data-area="Konel">Konel</button>
     </div>
-    <div id="channelList"></div>
+    <div id="marketGrid" class="grid"></div>
   </section>
 
   <!-- VIEW 4: ACCOUNT & ADMIN -->
@@ -364,12 +359,24 @@
   </section>
 </main>
 
-<!-- Bottom Nav -->
-<nav class="nav">
-  <button class="nav-btn active" data-nav="market">Market</button>
-  <button class="nav-btn" data-nav="shops">Shops</button>
-  <button class="nav-btn" data-nav="channel">Addis Neger</button>
-  <button class="nav-btn" data-nav="account">Account</button>
+<!-- 4-Button Bottom Navigation: Home, Shops, Markets, Account -->
+<nav class="nav" aria-label="Primary Navigation">
+  <button class="nav-btn active" type="button" data-nav="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="shops">
+    <svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/></svg>
+    <span>Shops</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="markets">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Markets</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="account">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+    <span>Account</span>
+  </button>
 </nav>
 
 <!-- MODAL SHEET -->
@@ -379,22 +386,22 @@
 
 <script>
 (() => {
-  // === SUPABASE CONFIG (Keep your existing project URL & anon key) ===
-  const SUPABASE_URL = window.SUPABASE_URL || "https://YOUR_PROJECT.supabase.co";
-  const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "YOUR_SUPABASE_ANON_KEY";
+  // === SUPABASE CONNECTION (Replace with your Supabase Project URL and Publishable/Anon Key) ===
+  const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const S = {
     user: null,
     isAdmin: false,
-    view: "market",
+    view: "home",
     category: "",
     search: "",
     neighborhood: "",
+    marketArea: "",
     sort: "newest",
     products: [],
-    shops: [],
-    channel: []
+    shops: []
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -406,7 +413,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
   function openModal(html) {
@@ -428,8 +435,9 @@
     const target = $(`#view-${name}`);
     if (target) target.classList.add("active");
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (name === "shops") loadShops();
-    if (name === "channel") loadChannel();
+    if (name === "markets") renderMarketHubs();
     if (name === "account") loadAccountData();
   }
   document.addEventListener("click", (e) => {
@@ -446,17 +454,16 @@
       const { data } = await sb.from("admin_users").select("user_id").eq("user_id", S.user.id).maybeSingle();
       S.isAdmin = Boolean(data);
     }
-    $("#btnAuth").textContent = S.user ? (S.isAdmin ? "Admin" : "Account") : "Sign In";
+    $("#btnTopAccount").textContent = S.user ? (S.isAdmin ? "Admin" : "Account") : "Sign In";
     $("#accountSignedOut").classList.toggle("hidden", Boolean(S.user));
     $("#accountSignedIn").classList.toggle("hidden", !S.user);
     if (S.user) {
       $("#accEmail").textContent = S.user.email || S.user.id;
-      $("#accRole").textContent = S.isAdmin ? "Administrator" : "Verified Seller / Buyer";
+      $("#accRole").textContent = S.isAdmin ? "Administrator" : "Member";
       $("#adminPanel").classList.toggle("hidden", !S.isAdmin);
     }
   }
 
-  $("#btnAuth").onclick = () => switchView("account");
   $("#btnGoogleLogin").onclick = async () => {
     const { error } = await sb.auth.signInWithOAuth({
       provider: "google",
@@ -470,7 +477,30 @@
     toast("Signed out");
   };
 
-  // === MARKETPLACE PRODUCTS ===
+  // === PRODUCTS (HOME & MARKETS) ===
+  function cardHTML(p) {
+    const imgs = (p.product_images || []).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    const imgUrl = imgs[0]?.url || "";
+    const isVerified = p.shops?.tier === "premium" || (p.shops?.verified_until && new Date(p.shops.verified_until) > new Date());
+    const soldBadge = p.availability !== "available" ? `<span class="badge sold">${esc(p.availability.toUpperCase())}</span>` : "";
+    const shopBadge = !soldBadge && isVerified ? `<span class="badge verified">VERIFIED</span>` : "";
+    return `
+      <article class="card" data-product-id="${esc(p.id)}">
+        <div class="card-media">
+          ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(p.title)}" loading="lazy" />` : ""}
+          ${soldBadge || shopBadge}
+        </div>
+        <div class="card-body">
+          <div class="price">${fmtEtb(p.price_etb, p.pricing)}<small>${esc(p.pricing || "")}</small></div>
+          <div class="title">${esc(p.title)}</div>
+          <div class="meta">
+            <span>${esc(p.neighborhood || "Dire Dawa")}</span>
+            <span>${esc(p.shops?.name || p.condition || "")}</span>
+          </div>
+        </div>
+      </article>`;
+  }
+
   async function loadProducts() {
     const grid = $("#productGrid");
     grid.innerHTML = Array(4).fill('<div class="skel"></div>').join("");
@@ -490,47 +520,28 @@
 
     const { data, error } = await q.limit(60);
     if (error) {
-      grid.innerHTML = `<div class="muted">Failed to load items: ${esc(error.message)}</div>`;
+      grid.innerHTML = `<div class="muted" style="grid-column:1/-1">Error: ${esc(error.message)}</div>`;
       return;
     }
     S.products = data || [];
-    renderProducts();
+    grid.innerHTML = S.products.length
+      ? S.products.map(cardHTML).join("")
+      : `<div class="muted" style="grid-column:1/-1;padding:24px;text-align:center">No items found.</div>`;
+    if (S.view === "markets") renderMarketHubs();
   }
 
-  function renderProducts() {
-    const grid = $("#productGrid");
-    if (!S.products.length) {
-      grid.innerHTML = `<div class="muted" style="grid-column:1/-1;padding:24px;text-align:center">No items found in this filter.</div>`;
-      return;
-    }
-    grid.innerHTML = S.products.map(p => {
-      const imgs = (p.product_images || []).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
-      const imgUrl = imgs[0]?.url || "";
-      const isVerified = p.shops?.tier === "premium" || (p.shops?.verified_until && new Date(p.shops.verified_until) > new Date());
-      const soldBadge = p.availability !== "available" ? `<span class="badge sold">${esc(p.availability.toUpperCase())}</span>` : "";
-      const shopBadge = !soldBadge && isVerified ? `<span class="badge verified">VERIFIED</span>` : "";
-      return `
-        <article class="card" data-product-id="${esc(p.id)}">
-          <div class="card-media">
-            ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(p.title)}" loading="lazy" />` : ""}
-            ${soldBadge || shopBadge}
-          </div>
-          <div class="card-body">
-            <div class="price">${fmtEtb(p.price_etb, p.pricing)}<small>${esc(p.pricing || "")}</small></div>
-            <div class="title">${esc(p.title)}</div>
-            <div class="meta">
-              <span>${esc(p.neighborhood || "Dire Dawa")}</span>
-              <span>${esc(p.shops?.name || p.condition || "")}</span>
-            </div>
-          </div>
-        </article>`;
-    }).join("");
+  function renderMarketHubs() {
+    const grid = $("#marketGrid");
+    const list = S.marketArea
+      ? S.products.filter(p => (p.neighborhood || "").toLowerCase() === S.marketArea.toLowerCase())
+      : S.products;
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join("")
+      : `<div class="muted" style="grid-column:1/-1;padding:24px;text-align:center">No listings in ${esc(S.marketArea || "this area")}.</div>`;
   }
 
-  $("#productGrid").addEventListener("click", (e) => {
-    const card = e.target.closest("[data-product-id]");
-    if (!card) return;
-    const p = S.products.find(x => x.id === card.dataset.productId);
+  function openProductDetail(id) {
+    const p = S.products.find(x => x.id === id);
     if (!p) return;
     const imgs = (p.product_images || []).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
     const tg = p.telegram_username ? `<a class="btn btn-primary" href="https://t.me/${esc(p.telegram_username)}" target="_blank" rel="noopener">Telegram</a>` : "";
@@ -543,16 +554,21 @@
         </div>
         ${imgs[0]?.url ? `<img src="${esc(imgs[0].url)}" style="border-radius:12px;max-height:300px;object-fit:cover;width:100%" />` : ""}
         <div class="price" style="font-size:18px">${fmtEtb(p.price_etb, p.pricing)} <small>${esc(p.condition || "")} • ${esc(p.neighborhood || "")}</small></div>
-        <p style="color:var(--text)">${esc(p.description || "No description provided.")}</p>
-        <div class="row">${tg}${tel}<button class="btn btn-sm" id="btnCopyCard">Copy Card Text</button></div>
+        <p>${esc(p.description || "No description provided.")}</p>
+        <div class="row">${tg}${tel}<button class="btn btn-sm" id="btnCopyCard">Copy Card</button></div>
       </div>
     `);
     $("#btnCloseModal").onclick = closeModal;
     $("#btnCopyCard").onclick = () => {
-      const cardText = `${p.title}\nPrice: ${fmtEtb(p.price_etb, p.pricing)}\nArea: ${p.neighborhood || "Dire Dawa"}`;
+      const cardText = `${p.title}\nPrice: ${fmtEtb(p.price_etb, p.pricing)}\nArea: ${p.neighborhood || "Dire Dawa"}${p.phone_e164 ? `\nPhone: ${p.phone_e164}` : ""}${p.telegram_username ? `\nTelegram: @${p.telegram_username}` : ""}`;
       navigator.clipboard?.writeText(cardText);
       toast("Market card copied");
     };
+  }
+
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-product-id]");
+    if (card) openProductDetail(card.dataset.productId);
   });
 
   // Filters
@@ -572,14 +588,22 @@
     S.category = chip.dataset.cat;
     loadProducts();
   });
+  $("#marketAreaChips").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    document.querySelectorAll("#marketAreaChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    S.marketArea = chip.dataset.area;
+    renderMarketHubs();
+  });
 
-  // === POST LISTING MODAL ===
+  // === POST LISTING ===
   $("#btnOpenPost").onclick = () => {
     if (!S.user) { switchView("account"); toast("Sign in first to post"); return; }
     openModal(`
       <form id="postForm" class="stack">
         <div class="between"><strong>Post New Listing</strong><button type="button" class="btn btn-sm" id="btnCloseModal">Close</button></div>
-        <input class="input" name="title" placeholder="Item title (e.g. Samsung Galaxy A10s)" required minlength="2" maxlength="140" />
+        <input class="input" name="title" placeholder="Item title" required minlength="2" maxlength="140" />
         <div class="row">
           <input class="input" name="price_etb" type="number" min="0" step="1" placeholder="Price (ETB)" required style="flex:1" />
           <select class="select" name="pricing" style="width:auto">
@@ -603,9 +627,9 @@
           <option>Kefira</option><option>Taiwan</option><option>Konel</option><option>Biyo Awale</option>
         </select>
         <input class="input" name="phone_e164" placeholder="Phone (+2519...)" required />
-        <input class="input" name="telegram_username" placeholder="Telegram username (optional, without @)" />
+        <input class="input" name="telegram_username" placeholder="Telegram username (optional)" />
         <input class="input" name="image_url" type="url" placeholder="Image URL (https://...)" />
-        <textarea class="textarea" name="description" rows="3" placeholder="Details, specs, pickup spot..."></textarea>
+        <textarea class="textarea" name="description" rows="3" placeholder="Details..."></textarea>
         <button class="btn btn-primary" type="submit">Publish Listing</button>
       </form>
     `);
@@ -613,7 +637,7 @@
     $("#postForm").onsubmit = async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const payload = {
+      const ins = await sb.from("products").insert({
         seller_id: S.user.id,
         title: fd.get("title").trim(),
         price_etb: Number(fd.get("price_etb") || 0),
@@ -624,8 +648,7 @@
         phone_e164: fd.get("phone_e164").trim(),
         telegram_username: (fd.get("telegram_username") || "").trim() || null,
         description: (fd.get("description") || "").trim() || null
-      };
-      const ins = await sb.from("products").insert(payload).select("id").single();
+      }).select("id").single();
       if (ins.error) { toast(ins.error.message); return; }
       const imgUrl = (fd.get("image_url") || "").trim();
       if (imgUrl && ins.data?.id) {
@@ -695,41 +718,7 @@
     };
   };
 
-  // === ADDIS NEGER CHANNEL ===
-  $("#btnToggleComposer").onclick = () => {
-    if (!S.user) { switchView("account"); toast("Sign in to post"); return; }
-    $("#composerBox").classList.toggle("hidden");
-  };
-
-  async function loadChannel() {
-    const box = $("#channelList");
-    box.innerHTML = `<div class="muted">Loading feed...</div>`;
-    const { data, error } = await sb.from("channel_messages")
-      .select("id, body, created_at, is_published")
-      .eq("is_published", true)
-      .order("created_at", { ascending: false })
-      .limit(40);
-    if (error) { box.innerHTML = `<div class="muted">${esc(error.message)}</div>`; return; }
-    box.innerHTML = (data || []).length ? data.map(m => `
-      <div class="feed-item">
-        <p>${esc(m.body)}</p>
-        <div class="muted" style="margin-top:6px">${new Date(m.created_at).toLocaleString()}</div>
-      </div>
-    `).join("") : `<div class="muted">No announcements yet.</div>`;
-  }
-
-  $("#btnPublishChannel").onclick = async () => {
-    const body = $("#channelBody").value.trim();
-    if (!body) return;
-    const { error } = await sb.from("channel_messages").insert({ author_id: S.user.id, body, is_published: true });
-    if (error) { toast(error.message); return; }
-    $("#channelBody").value = "";
-    $("#composerBox").classList.add("hidden");
-    toast("Published");
-    loadChannel();
-  };
-
-  // === ACCOUNT & ADMIN ACTIONS (Using hardened SECURITY DEFINER RPCs) ===
+  // === ACCOUNT & ADMIN ===
   async function loadAccountData() {
     if (!S.user) return;
     const mine = await sb.from("products")
@@ -750,7 +739,6 @@
 
     if (!S.isAdmin) return;
 
-    // Admin Shops
     const shops = await sb.from("shops").select("id, name, status, tier").order("created_at", { ascending: false }).limit(40);
     $("#adminShopsList").innerHTML = (shops.data || []).map(s => `
       <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px">
@@ -763,7 +751,6 @@
       </div>
     `).join("") || `<div class="muted">No shops.</div>`;
 
-    // Admin Badge Requests
     const badges = await sb.from("badge_requests").select("id, shop_id, status, duration_days").eq("status", "pending").limit(30);
     $("#adminBadgesList").innerHTML = (badges.data || []).map(b => `
       <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px">
@@ -775,7 +762,6 @@
       </div>
     `).join("") || `<div class="muted">No pending badge requests.</div>`;
 
-    // Admin Products
     const prods = await sb.from("products").select("id, title, moderation").order("created_at", { ascending: false }).limit(40);
     $("#adminProductsList").innerHTML = (prods.data || []).map(p => `
       <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px">
@@ -787,7 +773,6 @@
       </div>
     `).join("") || `<div class="muted">No products.</div>`;
 
-    // Admin Channel Messages
     const msgs = await sb.from("channel_messages").select("id, body, is_published").order("created_at", { ascending: false }).limit(30);
     $("#adminChannelList").innerHTML = (msgs.data || []).map(m => `
       <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px">
