@@ -1,702 +1,1576 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ea580c">
-<title>DireGebeya — Buy, sell and ask in Dire Dawa</title>
-<meta name="description" content="Local products, shops and community requests in Dire Dawa.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f2f5f4;--s:#fff;--s2:#e8eeec;--tx:#10211f;--mu:#5d6f6c;--ln:#dbe4e1;--ac:#0f766e;--ac2:#0b5f58;--on:#fff;--sun:#f59e0b;--ok:#15803d;--bad:#dc2626;--sh:0 1px 2px rgba(16,33,31,.06),0 12px 32px -12px rgba(16,33,31,.14);color-scheme:light}
-[data-theme=dark]{--bg:#0b1311;--s:#121c1a;--s2:#1b2926;--tx:#e9f3f0;--mu:#93a8a3;--ln:#25352f;--ac:#2dd4bf;--ac2:#14b8a6;--on:#04201c;--sh:0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}
-[data-theme=blue]{--bg:#050912;--s:#0b1426;--s2:#13203a;--tx:#e8f0ff;--mu:#8fa3c4;--ln:#1e3052;--ac:#3b82f6;--ac2:#2563eb;--on:#fff;--sh:0 12px 32px -12px rgba(0,0,0,.7);color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ac);text-decoration:none}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.hid{display:none!important}
-.ic{width:20px;height:20px;flex:none}
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--s) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
-.top>div{max-width:1180px;margin:auto;height:62px;display:flex;align-items:center;gap:14px;padding:0 18px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--tx);letter-spacing:-.3px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:800}
-.nav{display:flex;gap:2px;margin-left:10px}.nav a{padding:8px 12px;border-radius:9px;color:var(--mu);font-weight:600}
-.nav a:hover,.nav a.on{color:var(--tx);background:var(--s2)}
-.sp{flex:1}.gs{max-width:300px;width:100%}
-input,select,textarea{background:var(--s);border:1px solid var(--ln);border-radius:11px;padding:10px 12px;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
-textarea{min-height:90px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--ln);background:var(--s);border-radius:11px;padding:9px 15px;font-weight:700;min-height:40px;transition:.15s}
-.btn:hover{background:var(--s2)}.btn.pri{background:var(--ac);color:var(--on);border-color:transparent}.btn.pri:hover{background:var(--ac2)}
-.btn.sm{min-height:32px;padding:4px 11px;font-size:13px}.btn.danger{color:var(--bad)}.btn[disabled]{opacity:.55;cursor:wait}
-.wrap{max-width:1180px;margin:auto;padding:22px 18px 110px}
-h1.t{font-size:28px;letter-spacing:-.6px;margin:2px 0 4px}h2{font-size:19px;margin:30px 0 12px;letter-spacing:-.3px}p.sub{color:var(--mu);margin:0 0 18px}
-.hero{border-radius:24px;padding:44px 36px;background:radial-gradient(900px 300px at 90% -10%,color-mix(in srgb,var(--sun) 35%,transparent),transparent),linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);box-shadow:var(--sh)}
-.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-1.6px;margin:0 0 12px;max-width:620px}.hero p{max-width:480px;opacity:.9;margin:0 0 22px}
-.hero .btn{border-color:transparent}.hero .pri{background:#fff;color:#0b3b37}.hero .ghost{background:rgba(255,255,255,.16);color:inherit}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.end{justify-content:flex-end}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--ln);background:var(--s);border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:600}.chip:hover{border-color:var(--ac);color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.grid.shg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.pc{background:var(--s);border:1px solid var(--ln);border-radius:16px;overflow:hidden;cursor:pointer;position:relative;transition:.18s}
-.pc:hover,.pc:focus-visible,.pc:active{transform:scale(1.22);z-index:6;box-shadow:var(--sh)}
-.pi{aspect-ratio:1/1;background:var(--s2);display:grid;place-items:center;font-size:30px;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
-.pb{padding:7px 9px 9px}.pt{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp{font-weight:800;color:var(--ac);font-size:13.5px;margin:1px 0}.pm{font-size:11px;color:var(--mu)}
-.fav{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:color-mix(in srgb,var(--s) 90%,transparent);display:grid;place-items:center;color:var(--mu)}.fav.on{color:var(--bad)}.fav.on .ic{fill:currentColor}
-.fav .ic{width:14px;height:14px}.pi{position:relative}.spt{position:absolute;left:6px;bottom:6px;background:var(--sun);color:#3b2400;font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;z-index:1}.vt{display:inline-flex;align-items:center;background:var(--ac);color:var(--on);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}.bd.un{background:var(--s2);color:var(--mu);font-size:11px}.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:18px}
-.shop{display:flex;gap:12px;align-items:center}.av{width:46px;height:46px;border-radius:13px;background:var(--s2);display:grid;place-items:center;font-weight:800;color:var(--ac);flex:none}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start}
-.ask{padding:16px;border-bottom:1px solid var(--ln)}.ask:last-child{border:0}.ask p{margin:6px 0;white-space:pre-wrap}
-.fl{display:grid;gap:12px}.f2{grid-template-columns:1fr 1fr}.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin-bottom:5px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0 18px}
-.empty{text-align:center;color:var(--mu);padding:38px 16px;border:1px dashed var(--ln);border-radius:16px;grid-column:1/-1}
-.skel{height:92px;border-radius:14px;background:linear-gradient(90deg,var(--s2),var(--s),var(--s2));background-size:200% 100%;animation:sh 1.3s infinite;margin-bottom:10px}@keyframes sh{to{background-position:-200% 0}}
-.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--s2)}.bd.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.bd.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.bd.wn{background:color-mix(in srgb,var(--sun) 24%,transparent);color:#a16207}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin:12px 0 18px;scrollbar-width:none}.tabs a{padding:10px 14px;color:var(--mu);font-weight:700;white-space:nowrap;border-bottom:2px solid transparent}.tabs a.on{color:var(--ac);border-color:var(--ac)}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.stat{background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:16px}.stat b{display:block;font-size:28px;letter-spacing:-1px}.stat span{color:var(--mu);font-size:13px}
-.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--s)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-size:12.5px;background:var(--s2)}tr:last-child td{border:0}
-.mb{position:fixed;inset:0;z-index:60;background:rgba(3,8,14,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}.mb.open{display:flex}
-.md{width:min(100%,540px);max-height:90vh;overflow:auto;background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:var(--sh);animation:pop .18s}@keyframes pop{from{transform:scale(.96);opacity:0}}
-.md h3{margin:0 0 12px;font-size:20px}.dimg{aspect-ratio:4/3;border-radius:14px;background:var(--s2);overflow:hidden;display:grid;place-items:center;font-size:70px;margin-bottom:14px}.dimg img{width:100%;height:100%;object-fit:contain}
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 17px;border-radius:12px;z-index:90;font-weight:600;font-size:14px;max-width:92vw;box-shadow:var(--sh)}.toast.err{background:var(--bad);color:#fff}
-.bn{display:none}
-@media(max-width:820px){.nav,.gs{display:none}.cols{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.hero{padding:30px 22px}.f2{grid-template-columns:1fr}
-.bn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--s);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
-.bn a{display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mu);font-size:11px;font-weight:700;padding:4px 10px}.bn a.on{color:var(--ac)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg">
-<style>
-html,body,button,a,.pc,.product,.card,.shop,.chip,.category,.btn{touch-action:manipulation}
-.pc,.product,.card,.shop{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-body.lite .pi img,body.lite .detail-visual img{display:none}
-body.lite .pi{background:var(--s2)}
-</style>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
-<style>
-[data-theme=orange]{--bg:#fff7ed;--s:#ffffff;--s2:#ffedd5;--tx:#431407;--mu:#9a5b35;--ln:#fed7aa;--ac:#ea580c;--ac2:#c2410c;--on:#ffffff;--sun:#f59e0b;--ok:#15803d;--bad:#dc2626;--sh:0 1px 2px rgba(67,20,7,.06),0 12px 32px -12px rgba(67,20,7,.18);color-scheme:light}
-.mini-wrap{margin:0 0 12px}
-.mini-toggle{border:1px dashed var(--ac);background:var(--s);color:var(--ac);border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer}
-.mini-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.mini{border:1px solid var(--ln);background:var(--s);color:var(--tx);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
-.mini:hover{border-color:var(--ac);color:var(--ac)}
-.tier{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;color:#fff}
-.tier-1{background:#64748b}.tier-2{background:#ea580c}.tier-3{background:linear-gradient(90deg,#f59e0b,#b45309)}
-</style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg">
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
-<style>
-.feed-post{margin-bottom:10px}
-.kind{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;background:var(--s2);color:var(--ac)}
-.kind-job{background:#ea580c;color:#fff}.kind-announcement{background:#431407;color:#ffedd5}.kind-promotion{background:#f59e0b;color:#2b1500}
-</style>
-<style>
-.hero{min-height:130px;padding:18px 20px;border-radius:18px}
-.hero.hero-small{min-height:120px;padding:16px 18px}
-.hero.hero-medium{min-height:180px;padding:22px 22px}
-.hero.hero-large{min-height:280px;padding:30px 28px}
-.hero.hero-small h1{font-size:20px;margin:0 0 4px;line-height:1.15}
-.hero.hero-small p{font-size:13px;margin:0 0 10px;max-width:none}
-.hero.hero-medium h1{font-size:26px}
-.hero.hero-large h1{font-size:clamp(28px,4vw,40px)}
-.hero .btn{padding:6px 12px;min-height:32px;font-size:13px}
-.acct-sec{margin:18px 0 8px}
-.acct-list{display:grid;gap:8px}
-.acct-row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--s)}
-.pkg{border:1px solid var(--ln);border-radius:14px;padding:12px;background:var(--s)}
-.ann{border-left:4px solid var(--ac);padding:8px 12px;background:var(--s);border-radius:10px}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>DireGebeya — ድሬ ገበያ • Eastern Ethiopia Smart Market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg2: #121826;
+      --card: #161e2e;
+      --elev: #1e283d;
+      --ln: rgba(255, 255, 255, 0.08);
+      --tx: #f8fafc;
+      --mut: #94a3b8;
+      --pri: #10b981;
+      --pri2: #059669;
+      --acc: #38bdf8;
+      --warn: #f59e0b;
+      --bad: #f43f5e;
+      --gold: #fbbf24;
+      --rad: 16px;
+      --sh3d: 0 12px 26px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --sb: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #152036 0%, var(--bg) 58%);
+      color: var(--tx);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .t {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+    }
+
+    h1.t {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 16px 0 8px;
+      color: #e2e8f0;
+    }
+
+    a {
+      color: var(--pri);
+      text-decoration: none;
+    }
+
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ln);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-am {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pri);
+      margin-left: 4px;
+    }
+
+    .hdr-r {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 14px calc(92px + var(--sb));
+      min-height: 75vh;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .between { justify-content: space-between; }
+    .end { justify-content: flex-end; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .sub { font-size: 12.5px; color: var(--mut); margin: 2px 0; }
+    .back { display: inline-block; font-size: 13px; font-weight: 600; color: var(--mut); margin-bottom: 10px; }
+
+    .card {
+      background: linear-gradient(165deg, var(--elev) 0%, var(--card) 100%);
+      border: 1px solid var(--ln);
+      border-radius: var(--rad);
+      padding: 14px;
+      box-shadow: var(--sh3d);
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .card:active { transform: scale(0.985) translateZ(-4px); }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #1b2a44 0%, #101725 65%, #08271f 100%);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--sh3d);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hero-small { padding: 14px; }
+    .hero-medium { padding: 20px 16px; }
+    .hero-large { padding: 26px 18px; }
+    .hero h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .hero p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .sellrow {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: var(--rad);
+      padding: 10px 12px;
+      box-shadow: var(--sh3d);
+    }
+
+    .notice {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #d1fae5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .notice.bad {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fecdd3;
+    }
+
+    .btn {
+      background: var(--elev);
+      color: var(--tx);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.pri {
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
+      color: #022c22;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.45);
+    }
+    .btn.danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+
+    .tgjoin {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tgjoin.sm { padding: 4px 10px; font-size: 11px; }
+
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cat {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      color: var(--tx);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--sh3d);
+      transition: transform 0.18s ease;
+    }
+    .cat:active { transform: scale(0.95); }
+    .cat span { font-size: 18px; }
+    .cat small { font-size: 11px; font-weight: 600; color: #cbd5e1; }
+
+    .search {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: var(--tx);
+      font-size: 14px;
+      margin: 10px 0 8px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--pri); }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--card);
+      color: var(--mut);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chip.on {
+      background: var(--pri);
+      color: #022c22;
+      border-color: var(--pri);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .pcard {
+      background: linear-gradient(165deg, var(--elev), var(--card));
+      border: 1px solid var(--ln);
+      border-radius: var(--rad);
+      overflow: hidden;
+      color: var(--tx);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--sh3d);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pcard:active { transform: scale(0.97); }
+    .pimg {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #0d1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ph { font-size: 28px; opacity: 0.7; }
+    .stamp {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(245, 158, 11, 0.92);
+      color: #271300;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    }
+    .pbody { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .ptitle { font-size: 13px; font-weight: 700; line-height: 1.28; }
+    .pprice { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: var(--pri); }
+    .pprice.big { font-size: 18px; }
+    .pmeta { font-size: 11px; color: var(--mut); margin-top: auto; }
+    .pbig {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      touch-action: pinch-zoom;
+    }
+    .pbig img { width: 100%; height: 100%; object-fit: cover; touch-action: pinch-zoom; }
+
+    .scard {
+      background: linear-gradient(160deg, var(--elev), var(--card));
+      border: 1px solid var(--ln);
+      border-radius: var(--rad);
+      padding: 12px;
+      color: var(--tx);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--sh3d);
+      transition: transform 0.2s ease;
+    }
+    .scard:active { transform: scale(0.98); }
+    .av {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--pri), var(--acc));
+      color: #022c22;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .av.big { width: 54px; height: 54px; font-size: 20px; border-radius: 16px; }
+    .sbody b { font-size: 14px; }
+
+    .vt {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(16, 185, 129, 0.24));
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .bd {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid var(--ln);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .bd.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .bd.wn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .bd.bad { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+    .kind {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--acc);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 10px 0 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs a {
+      background: var(--card);
+      color: var(--mut);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tabs a.on {
+      background: var(--pri);
+      color: #022c22;
+      border-color: var(--pri);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--sh3d);
+    }
+    .stat b { display: block; font-size: 17px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--pri); }
+    .stat span { font-size: 11.5px; color: var(--mut); }
+
+    .pkg {
+      background: var(--bg2);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .fl { display: flex; flex-direction: column; gap: 10px; }
+    .fld { display: flex; flex-direction: column; gap: 4px; }
+    .fld label { font-size: 12px; font-weight: 600; color: var(--mut); }
+    .fld input, .fld select, .fld textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--tx);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--pri); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--mut);
+      background: var(--card);
+      border: 1px dashed var(--ln);
+      border-radius: var(--rad);
+      font-size: 13px;
+    }
+    .skel {
+      height: 76px;
+      border-radius: var(--rad);
+      background: linear-gradient(90deg, var(--card) 25%, var(--elev) 50%, var(--card) 75%);
+      background-size: 200% 100%;
+      animation: pulseLoad 1.2s infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes pulseLoad {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    #nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 640px;
+      z-index: 50;
+      background: rgba(14, 19, 30, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 7px 6px calc(7px + var(--sb));
+    }
+    #nav a {
+      color: var(--mut);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+    #nav a span { font-size: 16px; line-height: 1; }
+    #nav a.on { color: var(--pri); }
+    #nav a.fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
+      color: #022c22;
+      font-size: 22px;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.45);
+    }
+
+    #mb {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    #mb.open { display: flex; }
+    #md {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg2);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8);
+      animation: modUp 0.22s ease;
+    }
+    @keyframes modUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 100;
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid var(--pri);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.err { background: #4c0519; color: #ffe4e6; border-color: var(--bad); }
+  </style>
+</head>
 <body>
-<header class="top"><div>
- <a class="brand" href="#/home"><span class="logo">D</span>DireGebeya</a>
- <nav class="nav" id="nav"></nav><span class="sp"></span>
- <input class="gs" id="gs" type="search" placeholder="Search products" aria-label="Search products">
- <button class="btn sm hid" id="adminBtn" data-act="admin">Admin</button>
- <button class="btn sm" data-act="theme" id="themeBtn" aria-label="Change theme"></button>
- <button class="btn pri sm" id="authBtn" data-act="login">Sign in</button>
-</div></header>
-<main class="wrap" id="v"></main>
-<nav class="bn" id="bn"></nav>
-<div class="mb" id="mb"><div class="md" id="md"></div></div>
-<div class="toast hid" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-"use strict";
-const CFG={url:"https://rcbwsmghwodmhdyskgwf.supabase.co",key:"sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",bucket:"product-images"};
-const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=n=>"ETB "+Number(n||0).toLocaleString("en-US"),date=d=>new Date(d).toLocaleDateString(),V=h=>$("#v").innerHTML=h,sk=n=>'<div class="skel"></div>'.repeat(n);
-const DEV=["localhost","127.0.0.1"].includes(location.hostname)||/[?&]debug/.test(location.search);
-const S={user:null,profile:null,admin:false,ready:false,cats:[],cities:[],products:[],shops:[],favs:new Set(),sv:new Set(),pub:{},promo:{p:new Set(),s:new Set()},f:{q:"",cat:"",sort:"new"},ad:{page:0,q:""},asks:[],cm:{},nm:{}};
-const IC={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4",plus:"M12 5v14M5 12h14",chat:"M4 5h16v11H9l-5 4z",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",heart:"M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"};
-const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
-const badge=s=>`<span class="bd ${/active|verified|approved|resolved|open/i.test(s)?"ok":/pending|new/i.test(s)?"wn":"bad"}">${esc(s||"—")}</span>`;
-const btn=(l,a,d={},c="")=>`<button class="btn sm ${c}" data-act="${a}" ${Object.entries(d).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ")}>${l}</button>`;
-const tg=u=>String(u||"").replace(/^@/,"").replace(/[^\w]/g,"").slice(0,32);
-const num=v=>{let x=String(v||"").replace(/[^\d.,]/g,"").replace(/,/g,"");if((x.match(/\./g)||[]).length>1)x=x.replace(/\./g,"");const n=parseFloat(x);return isNaN(n)?null:n};
-const TIER_NAMES={1:"Starter",2:"Growth",3:"Elite"};
-const tierBadge=x=>{const t=Number(x.tier);return(TIER_NAMES[t]&&isV(x))?`<span class="tier tier-${t}">★ ${TIER_NAMES[t]}</span>`:vt(isV(x))};
-const vt=ok=>ok?'<span class="vt">✓ Verified</span>':'<span class="bd un">Unverified</span>';
-const isV=x=>x.verification_status==="verified"&&(!x.verified_until||new Date(x.verified_until)>Date.now());
-const shrink=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>r(b||f),"image/jpeg",.82)};i.onerror=()=>r(f);i.src=u});
-document.addEventListener("focusout",e=>{if(e.target.name==="price"){const n=num(e.target.value);if(n!==null)e.target.value=n.toLocaleString("en-US",{maximumFractionDigits:2})}});
-const tgl=u=>tg(u)?`<a target="_blank" rel="noopener" href="https://t.me/${tg(u)}">@${tg(u)}</a>`:"";
-let tt;function toast(m,e){const t=$("#toast");t.textContent=m;t.className="toast"+(e?" err":"");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),3600)}
-function fail(l,e){console.error(l,e.code,e.message,e.details,e.hint);
- toast((e.code==="42501"?"You don't have permission to do that.":e.code==="23505"?"That record already exists.":e.code==="23514"?"One of the values is not accepted by the database.":e.code==="23502"?"A required field is missing.":/JWT|expired/i.test(e.message)?"Your session expired. Please sign in again.":"That didn't work. Please try again.")+(DEV?` [${e.code||""}] ${e.message}`:""),1)}
-function modal(h){$("#md").innerHTML=h;$("#mb").classList.add("open")}
-function closeM(){if(window._c){const r=_c;_c=null;r(false)}$("#mb").classList.remove("open")}
-const sure=m=>new Promise(r=>{window._c=r;modal(`<h3>Please confirm</h3><p>${esc(m)}</p><div class="row end"><button class="btn" data-act="no">Cancel</button><button class="btn pri" data-act="yes">Confirm</button></div>`)});
-$("#mb").addEventListener("click",e=>{if(e.target.id==="mb")closeM()});addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
 
-/* theme */
-const TH=["orange","light","dark","blue"],TI={orange:"🟠",light:"☀",dark:"☾",blue:"◈"};
-function theme(t){if(!TH.includes(t))t="orange";document.documentElement.dataset.theme=t;$("#themeBtn").textContent=TI[t];try{localStorage.setItem("dg-theme",t)}catch(_){}}
-let st=null;try{st=localStorage.getItem("dg-theme")}catch(_){}theme(st);
+  <header class="hdr">
+    <a class="brand" href="#/home">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="dgLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#dgLogoGrad)"/>
+        <path d="M12 13H22C26.4183 13 30 16.5817 30 21C30 25.4183 26.4183 29 22 29H12V13Z" stroke="#042f2e" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="21" cy="21" r="3.2" fill="#042f2e"/>
+      </svg>
+      <span>DireGebeya<span class="brand-am">ድሬ ገበያ</span></span>
+    </a>
 
-/* identity */
-let run=0,prev="";
-async function identity(){const r=++run;let pe=null;
- const {data:{session}}=await sb.auth.getSession();if(r!==run)return;
- S.user=session?.user||null;S.profile=null;S.admin=false;S.favs=new Set();
- if(S.user){
-  const [a,p,f]=await Promise.all([sb.rpc("is_active_admin"),sb.from("profiles").select("*").eq("id",S.user.id).maybeSingle(),sb.from("product_favorites").select("product_id").eq("user_id",S.user.id)]);
-  if(r!==run)return;
-  if(a.error){console.error("is_active_admin",a.error.code,a.error.message);
-   const x=await sb.from("admin_users").select("user_id").eq("user_id",S.user.id).eq("is_active",true).maybeSingle();S.admin=!x.error&&!!x.data}
-  else S.admin=a.data===true;
-  pe=p.error;if(pe)fail("profiles",pe);else S.profile=p.data;
-  (f.data||[]).forEach(x=>S.favs.add(x.product_id));
- }
- S.ready=true;chrome();
- if(S.user&&!pe&&(!S.profile||!S.profile.phone_e164))setup();
- const key=(S.user?.id||"")+S.admin;if(key!==prev){prev=key;route()}
-}
-function chrome(){
- $("#authBtn").textContent=S.user?"Sign out":"Sign in";$("#authBtn").dataset.act=S.user?"logout":"login";
- $("#adminBtn").classList.toggle("hid",!S.admin);
- const L=[["home","Home","home"],["explore","Explore","search"],["post","Sell","plus"],["profile","My Account","user"]];
- $("#nav").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${l[1]}</a>`).join("")+(S.user?`<a href="#/dashboard" data-r="dashboard">Dashboard</a>`:"")+`<a href="#/profile" data-r="profile">Profile</a>`;
- $("#bn").innerHTML=L.map(l=>`<a href="#/${l[0]}" data-r="${l[0]}">${ic(l[2])}${l[1]}</a>`).join("");
- mark()}
-function mark(){document.querySelectorAll("[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===S.route))}
-function setup(){modal(`<h3>Complete your profile</h3><p class="sub">Buyers and sellers use this to contact each other.</p><form class="fl" data-form="setup">
-<div class="fld"><label>Full name</label><input name="n" required minlength="2" maxlength="100" value="${esc(S.profile?.full_name||S.user.user_metadata?.full_name||"")}"></div>
-<div class="fld"><label>Phone number</label><input name="p" required type="tel" placeholder="+2519…"></div>
-<div class="fld"><label>I want to</label><select name="r"><option value="buyer">Buy</option><option value="individual_seller">Sell as an individual</option><option value="merchant">Sell as a merchant</option></select></div>
-<div class="fld"><label>Telegram username (optional)</label><input name="t" maxlength="33"></div><button class="btn pri">Save profile</button></form>`)}
+    <div class="hdr-r">
+      <a id="adminLink" class="btn sm pri" href="#/admin" style="display:none">Admin</a>
+      <button id="authBtn" class="btn sm" data-act="signin">Sign in</button>
+    </div>
+  </header>
 
-/* public data */
-async function loadPublic(){
- const [c,l,s]=await Promise.all([sb.from("categories").select("id,name,icon").eq("is_active",true).order("sort_order"),sb.from("locations").select("id,city_name,neighborhood_name").eq("is_active",true),pubShops()]);
- if(c.error)fail("categories",c.error);if(l.error)fail("locations",l.error);if(s.error)fail("shops",s.error);
- S.cats=c.data||[];S.cities=l.data||[];S.shops=s.data||[];const sv=await sb.from("seller_verifications").select("user_id,verified_until");S.sv=new Set((sv.data||[]).filter(x=>!x.verified_until||new Date(x.verified_until)>Date.now()).map(x=>x.user_id));
- const [ps,ap]=await Promise.all([sb.rpc("public_settings"),sb.rpc("active_promotions")]);S.pub=ps.data||{};const pa=ap.data||[];S.promo={p:new Set(pa.filter(x=>x.product_id).map(x=>x.product_id)),s:new Set(pa.filter(x=>!x.product_id&&x.shop_id).map(x=>x.shop_id))};S.shops.sort((a,b)=>S.promo.s.has(b.id)-S.promo.s.has(a.id));
- let p=await sb.from("products").select("*,product_images(storage_path,display_order)").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80);
- if(p.error){console.error("products+images",p.error.code,p.error.message);p=await sb.from("products").select("*").eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(80)}
- if(p.error)fail("products",p.error);S.products=p.data||[];
-}
-const cat=id=>S.cats.find(c=>c.id===id),city=id=>S.cities.find(c=>c.id===id)?.city_name||"Dire Dawa";
-const pimg=p=>{const f=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order)[0];return f?sb.storage.from(CFG.bucket).getPublicUrl(f.storage_path).data.publicUrl:""};
-const pcard=p=>`<article class="pc" tabindex="0" data-act="open" data-id="${esc(p.id)}"><div class="pi">${S.promo.p.has(p.id)?'<span class="spt">Sponsored</span>':""}${pimg(p)?`<img loading="lazy" alt="" src="${esc(pimg(p))}">`:esc(cat(p.category_id)?.icon||"📦")}</div><div class="pb"><div class="pt">${esc(p.title)}</div><div class="pp">${p.pricing_type==="free"?"Free":money(p.price_etb)}</div><div class="pm">${esc(p.neighborhood)}, ${esc(city(p.city_id))}</div></div></article>`;
-const scard=s=>`<div class="card shop" style="cursor:pointer" data-act="visit" data-id="${esc(s.id)}"><div class="av">${esc(s.name.charAt(0).toUpperCase())}</div><div><b>${esc(s.name)}</b> ${tierBadge(s)}${S.promo.s.has(s.id)?' <span class="bd wn">Featured</span>':""}<div class="pm">${esc(s.neighborhood||"Dire Dawa")} · ${esc(cat(s.category_id)?.name||"Local shop")}</div></div></div>`;
+  <div id="toast" role="status" aria-live="polite"></div>
 
-/* router */
-const NEEDS={shops:"shops",ask:"ask",post:"sell",explore:"explore"};
-const SITE_DEFAULTS={heroTitle:"Find it. Sell it. Right here in Dire Dawa.",heroText:"Local products, trusted shops and neighbors who can help.",sellLabel:"Sell something",announcement:"",features:{explore:true,sell:true,shops:true,ask:true,categories:true,latest:true,promotions:true}};
-const FEATURE_LABELS=[["explore","Explore products"],["sell","Sell (post listings)"],["categories","Categories"],["latest","Latest products"],["promotions","Sponsored labels"]];
-const siteCfg=()=>{const c=(S.pub&&S.pub.site_content)||{};return{...SITE_DEFAULTS,...c,features:{...SITE_DEFAULTS.features,...(c.features||{})}}};
-const feat=k=>siteCfg().features[k]!==false;
-const cleanText=(v,max=2000)=>String(v??"").trim().slice(0,max);
-const KINDS={promotion:"Promotion",availability:"Availability",looking_for:"Looking for",job:"Job vacancy",business_opportunity:"Business opportunity",announcement:"Announcement",general:"General"};
-const timeAgo=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return"just now";if(m<60)return m+"m ago";const h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago"};
-const R={};
-async function route(){const [p,sub]=(location.hash.slice(2)||"home").split("/");let n=R[p]&&!["shops","shop","ask"].includes(p)?p:"home";
- if(n==="admin"&&!S.admin){if(!S.ready){V(sk(3));return}toast("Administrator access required.",1);location.hash="#/home";return}
- if(NEEDS[n]&&!feat(NEEDS[n])){location.hash="#/home";return}
- S.route=n;mark();scrollTo(0,0);await R[n](sub)}
-addEventListener("hashchange",route);
+  <main id="app">
+    <div class="skel"></div>
+    <div class="skel"></div>
+  </main>
 
-R.home=()=>{V(`<section class="hero hero-${esc(siteCfg().banner||"small")}" style="${heroBg()}"><h1>${esc(siteCfg().heroTitle)}</h1><p>${esc(siteCfg().heroText)}</p><div class="row">${feat("explore")?'<a class="btn pri" href="#/explore">Browse products</a>':""}${feat("sell")?`<a class="btn ghost" href="#/post">${esc(siteCfg().sellLabel)}</a>`:""}</div></section>
- ${feat("categories")?`<h2>Categories</h2><div class="chips">${S.cats.map(c=>`<button class="chip" data-act="cat" data-id="${esc(c.id)}">${esc(c.icon||"📦")} ${esc(c.name)}</button>`).join("")}</div>`:""}
- ${feat("promotions")?spons():""}
- ${feat("latest")?`<h2>Latest listings</h2><div class="grid">${S.products.slice(0,8).map(pcard).join("")||'<div class="empty">No listings yet. Be the first to sell something.</div>'}</div>`:""}`)};
-R.explore=()=>{const f=S.f;V(`<h1 class="t">Explore</h1><p class="sub">Products from sellers across Dire Dawa.</p><div class="filters"><input data-f="q" type="search" placeholder="Search products" value="${esc(f.q)}"><select data-f="cat"><option value="">All categories</option>${S.cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select><select data-f="sort"><option value="new">Newest</option><option value="low" ${f.sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${f.sort==="high"?"selected":""}>Price: high to low</option></select></div><div class="grid" id="grid"></div>`);grid()};
-function grid(){const f=S.f,q=f.q.toLowerCase();let l=S.products.filter(p=>(!f.cat||p.category_id===f.cat)&&(!q||`${p.title} ${p.description}`.toLowerCase().includes(q)));
- if(f.sort==="low")l.sort((a,b)=>a.price_etb-b.price_etb);if(f.sort==="high")l.sort((a,b)=>b.price_etb-a.price_etb);
- if(f.sort==="new"){const pr=[],seen=new Set();for(const p of l){if(S.promo.p.has(p.id)&&!seen.has(p.seller_id)&&pr.length<4){pr.push(p);seen.add(p.seller_id)}}l=[...pr,...l.filter(p=>!pr.includes(p))]}
- $("#grid").innerHTML=l.map(pcard).join("")||'<div class="empty">No products match. Try a different search or category.</div>'}
-document.addEventListener("input",e=>{const k=e.target.dataset?.f;if(k){S.f[k]=e.target.value;grid()}});
-$("#gs").addEventListener("keydown",e=>{if(e.key==="Enter"){S.f.q=e.target.value;location.hash!=="#/explore"?location.hash="#/explore":route()}});
+  <nav id="nav" aria-label="Bottom Navigation"></nav>
 
-R.post=async()=>{if(!S.user){V(`<div class="empty">Sign in to post a listing.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- const ms=(await sb.from("shops").select("id,name").eq("owner_id",S.user.id)).data||[];
- V(`<h1 class="t">Post a product</h1><p class="sub">Clear photos and an honest description sell faster.</p><form class="card fl" data-form="post">
-<div class="fld"><label>Post as</label><select name="shop" data-ps="1"><option value="">Myself (individual seller)</option>${ms.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select><div class="pm" id="pstat"></div></div>
-<div class="fld"><label>Title</label><input name="title" required maxlength="100"></div>
-<div class="fl f2"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,500.50"></div><div class="fld"><label>Pricing</label><select name="pt"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div>
-<div class="fld"><label>Category</label><select name="cat" required><option value="">Choose</option>${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
-<div class="fld"><label>Condition</label><select name="cond"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div>
-<div class="fld"><label>City</label><select name="city">${[...new Map(S.cities.map(c=>[c.city_name,c])).values()].map(c=>`<option value="${esc(c.id)}">${esc(c.city_name)}</option>`).join("")}</select></div>
-<div class="fld"><label>Neighborhood</label><input name="nb" required maxlength="80"></div></div>
-<div class="fld"><label>Description</label><textarea name="d" required maxlength="3000"></textarea></div>
-<div class="fld"><label>Photos (up to 10)</label><input name="img" type="file" accept="image/*" multiple></div><button class="btn pri">Publish listing</button></form>`);pstat()};
+  <div id="mb" role="dialog" aria-modal="true">
+    <div id="md"></div>
+  </div>
 
-R.shops=async()=>{let mine=[];if(S.user){const m=await sb.from("shops").select("*").eq("owner_id",S.user.id);mine=m.data||[]}
- V(`<div class="row"><div class="sp"><h1 class="t">Shops &amp; businesses</h1><p class="sub">Verified shops are checked by our team. All others are shown as unverified.</p></div><button class="btn pri" data-act="newshop">Register a shop</button></div>
- ${mine.length?`<h2>Your shops</h2><div class="grid shg">${mine.map(x=>`<div>${scard(x)}<a class="btn sm" href="#/manage/${esc(x.id)}" style="margin-top:6px">Manage shop</a>${isV(x)?"":`<div style="margin-top:6px">${btn("Request verification","reqv",{id:x.id})}</div>`}</div>`).join("")}</div>`:""}
- <div class="filters" style="grid-template-columns:1fr"><input data-s="1" type="search" placeholder="Search shops"></div><div class="grid shg" id="sg">${S.shops.map(scard).join("")||'<div class="empty">No shops yet.</div>'}</div>`)};
-document.addEventListener("input",e=>{if(e.target.dataset?.s){const q=e.target.value.toLowerCase();$("#sg").innerHTML=S.shops.filter(s=>s.name.toLowerCase().includes(q)).map(scard).join("")||'<div class="empty">No shops match.</div>'}});
+  <script>
+    (function () {
+      "use strict";
 
-const aq=p=>({t:String(p.content).replace(/\s+/g," ").slice(0,70)});
-R.ask=async()=>{V(`<h1 class="t">Ask DireDawa</h1><p class="sub">Looking for something? Ask your neighbors.</p><div class="cols"><div class="card" id="al">${sk(3)}</div><form class="card fl" data-form="ask"><h3 style="margin:0">Write a post</h3><div class="fld"><textarea name="t" required maxlength="2000" placeholder="Looking for something? Write it here."></textarea></div><button class="btn pri">${S.user?"Post":"Sign in to post"}</button></form></div>`);await asks()};
-async function asks(){const {data,error}=await sb.from("looking_for_posts").select("*").order("created_at",{ascending:false}).limit(50);
- if(error){console.error("looking_for_posts",error.code,error.message,error.details,error.hint);$("#al").innerHTML=`<div class="empty">We couldn't load requests. Please try again.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
- const now=Date.now();S.asks=(data||[]).filter(r=>S.admin||(!r.deleted_at&&new Date(r.expires_at)>now));S.cm={};S.nm={};
- if(S.asks.length){const c=await sb.from("post_comments").select("id,post_id,user_id,content,created_at").in("post_id",S.asks.map(r=>r.id)).is("deleted_at",null).order("created_at");
-  (c.data||[]).forEach(x=>(S.cm[x.post_id]=S.cm[x.post_id]||[]).push(x));
-  const u=[...new Set([...S.asks.map(r=>r.author_id),...(c.data||[]).map(x=>x.user_id)])];
-  const p=await sb.from("profiles").select("id,full_name,telegram_username").in("id",u);(p.data||[]).forEach(x=>S.nm[x.id]=x)}
- $("#al").innerHTML=S.asks.map(r=>{const a=aq(r),o=S.nm[r.author_id]||{};return`<div class="ask">${r.deleted_at?badge("removed"):""}<p>${esc(r.content)}</p><div class="pm">${esc(o.full_name||"Member")} ${vt(S.sv.has(r.author_id))} ${tgl(o.telegram_username)} · ${date(r.created_at)}</div>
- ${(S.cm[r.id]||[]).map(c=>`<div class="pm" style="margin-top:8px"><b>${esc((S.nm[c.user_id]||{}).full_name||"Member")}</b>: ${esc(c.content)}</div>`).join("")}
- <form class="row" style="margin-top:10px" data-form="reply" data-id="${esc(r.id)}"><input name="c" required maxlength="500" placeholder="Reply" style="flex:1"><button class="btn sm">Reply</button>${S.admin?btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger"):""}</form></div>`}).join("")||'<div class="empty">No requests yet. Post the first one.</div>'}
+      if (window.Telegram && window.Telegram.WebApp) {
+        try {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        } catch (_) {}
+      }
 
-R.profile=()=>{if(!S.user){V(`<div class="empty">Sign in to manage your profile.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- const p=S.profile||{};V(`<h1 class="t">Profile</h1>${roleBox()}<p class="sub">${esc(S.user.email||"")} ${S.admin?badge("administrator"):""}</p><p><a class="btn pri" href="#/dashboard">Open dashboard</a></p><form class="card fl" style="max-width:520px" data-form="prof"><div class="fld"><label>Display name</label><input name="n" required value="${esc(p.full_name||"")}"></div><div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(p.telegram_username||"")}"></div><button class="btn pri">Save changes</button></form>`)};
+      var CFG = {
+        url: "https://rcbwsmghwodmhdyskgwf.supabase.co",
+        key: "sb_publishable_oZRV0I1pfgxRjUvHPk0mIQ_EbPCqqVA",
+        bucket: "product-images",
+        handle: "diredawaonlinee"
+      };
+      var DEFAULT_SITE = {
+        telegram_handle: CFG.handle,
+        hero_title: "Find it. Sell it. Right here in Dire Dawa.",
+        hero_text: "Local products, verified shops and trusted neighbors.",
+        banner_size: "small", banner_image: "", announcement: "", sell_label: "Sell something",
+        payment_instructions: "Pay the badge fee to the account the administrator shows you, then submit the transaction reference here."
+      };
 
-/* product detail + favorites */
-async function openP(id){const p=S.products.find(x=>x.id===id);if(!p)return;
- S.seen=S.seen||new Set();if(!S.seen.has(id)){S.seen.add(id);sb.rpc("record_view",{p_product:id,p_source:"web"}).then(()=>{},()=>{})}
- const imgs=[...(p.product_images||[])].sort((a,b)=>a.display_order-b.display_order).map(i=>sb.storage.from(CFG.bucket).getPublicUrl(i.storage_path).data.publicUrl);
- modal(`<div class="dimg">${imgs[0]?`<img alt="" src="${esc(imgs[0])}">`:esc(cat(p.category_id)?.icon||"📦")}</div><h3>${esc(p.title)}</h3><div class="pp">${money(p.price_etb)} ${badge(p.availability)}</div><p>${esc(p.description)}</p><p class="pm">${esc(cat(p.category_id)?.name||"")} · ${esc(String(p.condition).replace(/_/g," "))} · ${esc(p.neighborhood)}, ${esc(city(p.city_id))}</p><div id="sl" class="pm">Loading seller…</div><div class="row end"><button class="btn" data-act="no">Close</button></div>`);
- const {data}=await pubProfile(p.seller_id);
- if($("#sl"))$("#sl").innerHTML=data?`Seller: <b>${esc(data.full_name)}</b> ${vt(S.sv.has(p.seller_id))} ${tgl(data.telegram_username)} ${S.user?`· <button class="btn sm" data-act="showContact" data-kind="profile" data-id="${esc(p.seller_id)}">📞 Show contact</button>`:"· Sign in to see contact"}`:""}
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var app = $("#app");
 
-/* actions */
-const roleBox=()=>{const r=S.profile?.active_role||localStorage.getItem("dg-role")||"buyer";return `<div class="card" style="margin:12px 0"><b>I am a</b><div class="row" style="margin-top:8px"><button class="btn ${r==="buyer"?"pri":""}" data-act="setRole" data-r="buyer">Buyer</button><button class="btn ${r==="seller"?"pri":""}" data-act="setRole" data-r="seller">Seller</button></div><p class="sub" style="margin:8px 0 0">Buyers browse shops and send requests. Sellers manage listings and orders.</p></div>`};
-const A={
- visit:d=>{location.hash="#/shop/"+encodeURIComponent(d.id)},
- mstat:async d=>{const {error}=await sb.from("products").update({availability:d.v}).eq("id",d.id).eq("seller_id",S.user.id);if(error)return fail("status",error);toast("Status updated.");route()},
- mprice:d=>modal(`<h3>Update price</h3><form class="fl" data-form="mprice" data-id="${esc(d.id)}"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" required value="${esc(d.p)}"></div><div class="row end"><button type="button" class="btn" data-act="no">Cancel</button><button class="btn pri">Save price</button></div></form>`),
- mdel:async d=>{if(!await sure("Delete this listing? Buyers will no longer see it."))return;const {error}=await sb.from("products").update({deleted_at:new Date().toISOString()}).eq("id",d.id).eq("seller_id",S.user.id);if(error)return fail("delete",error);toast("Listing deleted.");route()},
- mpin:async d=>{const {data:s}=await sb.from("shops").select("settings,verification_status,verified_until").eq("id",d.shop).maybeSingle();if(!s||!isV(s))return toast("Get verified to pin products.",1);const st={...(s.settings||{})};const pin=new Set(st.pinned||[]);pin.has(d.id)?pin.delete(d.id):pin.add(d.id);st.pinned=[...pin].slice(0,12);const {error}=await sb.from("shops").update({settings:st}).eq("id",d.shop);if(error)return fail("pin",error);route()},
- likePost:async d=>{if(!S.user)return A.login();const on=feedState.likes.has(d.id);
-  const {error}=on?await sb.from("community_post_likes").delete().eq("post_id",d.id).eq("user_id",S.user.id):await sb.from("community_post_likes").upsert({post_id:d.id,user_id:S.user.id},{onConflict:"post_id,user_id"});
-  if(error)return feedFail("like",error);route()},
- applyJob:async d=>{if(!S.user)return A.login();const {error}=await sb.from("job_applications").insert({post_id:d.id,applicant_id:S.user.id,message:"I am interested in this vacancy."});
-  if(error){if(error.code==="23505")return toast("You already applied to this vacancy.");return feedFail("apply",error)}toast("Application sent.");route()},
- deletePost:async d=>{if(!await sure("Delete this post?"))return;const {error}=await sb.from("community_posts").delete().eq("id",d.id).eq("author_id",S.user.id);if(error)return feedFail("delete",error);toast("Post deleted.");route()},
- reportPost:async d=>{if(!S.user)return A.login();const {error}=await sb.from("reports").insert({reporter_id:S.user.id,target_type:"community_post",target_id:d.id,reason:"Reported from Addis Neger",status:"pending"});
-  if(error)return fail("report",error);toast("Thank you. The team will review this post.")},
- soonFeature:d=>toast("Coming soon. This feature activates when its database setup is added.",1),
- setRole:async d=>{localStorage.setItem("dg-role",d.r);S.profile={...(S.profile||{}),active_role:d.r};
-  if(S.user&&sb){const {error}=await sb.from("profiles").update({active_role:d.r}).eq("id",S.user.id);if(error){toast("Saved on this device. Account sync activates after setup.");route();return}}
-  toast(d.r==="seller"?"You are now a seller.":"You are now a buyer.");route()},
- login:async()=>{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)fail("oauth",error)},
- logout:async()=>{await sb.auth.signOut();S.user=null;S.admin=false;S.profile=null;prev="";await identity()},
- theme:()=>theme(TH[(TH.indexOf(document.documentElement.dataset.theme)+1)%3]),
- admin:()=>location.hash="#/admin/dashboard",no:()=>{if(window._c){const r=_c;_c=null;closeM();r(false)}else closeM()},yes:()=>{const r=_c;_c=null;closeM();r&&r(true)},
- cat:d=>{S.f.cat=d.id;location.hash!=="#/explore"?location.hash="#/explore":route()},
- open:d=>openP(d.id),
- fav:async(d,t,e)=>{e.stopPropagation();if(!S.user)return toast("Sign in to save favorites.");const on=S.favs.has(d.id);
-  const {error}=on?await sb.from("product_favorites").delete().eq("user_id",S.user.id).eq("product_id",d.id):await sb.from("product_favorites").insert({user_id:S.user.id,product_id:d.id});
-  if(error)return fail("favorite",error);on?S.favs.delete(d.id):S.favs.add(d.id);t.classList.toggle("on",!on)},
- newshop:async()=>{if(!S.user)return A.login();{const {error}=await sb.rpc("become_merchant");if(error)return fail("become_merchant",error)}modal(`<h3>Register your shop</h3><p class="sub">Shops are reviewed before they receive a verified badge.</p><form class="fl" data-form="shop"><div class="fld"><label>Shop name</label><input name="n" required maxlength="100"></div><div class="fld"><label>Category</label><select name="c">${S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div><div class="fld"><label>Phone</label><input name="p" type="tel" required placeholder="+2519…"></div><div class="fld"><label>Neighborhood</label><input name="nb" required></div><div class="fld"><label>About</label><textarea name="d" maxlength="800"></textarea></div><button class="btn pri">Submit for review</button></form>`)},
- apost:async d=>{const rm=d.rm==="true";if(!await sure(rm?"Remove this request?":"Restore this request?"))return;const {error}=await sb.rpc("admin_set_post_removed",{p_id:d.id,p_removed:rm});if(error)return fail("admin_set_post_removed",error);toast(rm?"Request removed.":"Request restored.");R[S.route]===R.ask?asks():adminTable()},
- aprod:async d=>{if(!await sure(`Set listing to "${d.s}"?`))return;const {error}=await sb.rpc("admin_set_product_status",{p_id:d.id,p_status:d.s});if(error)return fail("admin_set_product_status",error);toast("Listing updated.");adminTable()},
- ashop:async d=>{if(!await sure(`Apply "${d.v||d.s}" to this shop?`))return;const {error}=await sb.rpc("admin_set_shop_status",{p_id:d.id,p_shop_status:d.s||null,p_verification_status:d.v||null});if(error)return fail("admin_set_shop_status",error);toast("Shop updated.");adminTable()},
- auser:async d=>{if(!await sure(`Set this account to "${d.s}"?`))return;const {error}=await sb.rpc("admin_set_account_status",{p_user:d.id,p_status:d.s});if(error)return fail("admin_set_account_status",error);toast("Account updated.");adminTable()},
- arep:async d=>{if(!await sure(`Mark this report as ${d.s}?`))return;const {error}=await sb.rpc("admin_resolve_report",{p_id:d.id,p_status:d.s});if(error)return fail("admin_resolve_report",error);toast("Report "+d.s+".");adminTable()},
- aai:async d=>{if(!await sure(`${d.s==="approved"?"Approve":"Dismiss"} this recommendation? Approval records your decision only; nothing runs automatically.`))return;const {error}=await sb.from("ai_recommendations").update({status:d.s,reviewed_by:S.user.id,reviewed_at:new Date().toISOString()}).eq("id",d.id);if(error)return fail("ai_recommendations",error);toast("Decision saved.");ai()},
- reqv:async d=>{if(!await sure("Send a verification request for this shop? An administrator will review it. Any fee is arranged directly with the administrator, outside this app."))return;const {error}=await sb.from("shop_verifications").insert({shop_id:d.id,submitted_by:S.user.id,status:"pending"});if(error)return fail("shop_verifications",error);toast("Verification requested.")},
- agrant:d=>modal(`<h3>Grant verified badge</h3><p class="sub">Use this after payment is confirmed outside the platform.</p><form class="fl" data-form="grant" data-id="${esc(d.id)}" data-kind="${esc(d.kind)}"><div class="fld"><label>Duration in days (blank = no expiry)</label><input name="d" inputmode="numeric" value="365"></div><div class="fld"><label>Note (e.g. payment reference)</label><input name="n" maxlength="200"></div><button class="btn pri">Grant verified badge</button></form>`),
- arevoke:async d=>{if(!await sure("Remove the verified badge?"))return;const {error}=await sb.rpc(d.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:d.id,p_revoke:true});if(error)return fail("revoke verification",error);toast("Badge removed.");await loadPublic();adminTable()},
- apg:d=>{S.ad.page=Math.max(0,S.ad.page+Number(d.d));adminTable()}
-};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t&&A[t.dataset.act]){if(t.tagName==="A")e.preventDefault();A[t.dataset.act](t.dataset,t,e)}});
-const phone=v=>{let p=v.replace(/[\s()-]/g,"");if(/^0[97]\d{8}$/.test(p))p="+251"+p.slice(1);return/^\+[1-9]\d{7,14}$/.test(p)?p:null};
-const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)+"-"+Math.random().toString(36).slice(2,7);
-const F={
- mprice:async f=>{const pr=num(new FormData(f).get("price"));if(pr===null||pr<0)return toast("Enter a valid price.",1);const {error}=await sb.from("products").update({price_etb:pr}).eq("id",f.dataset.id).eq("seller_id",S.user.id);if(error)return fail("price",error);closeM();toast("Price updated.");route()},
- shopInfo:async f=>{const v=Object.fromEntries(new FormData(f));const name=cleanText(v.name,100);if(name.length<2)return toast("Enter a shop name.",1);
-  const up={name,neighborhood:cleanText(v.nb,80)||null,address_text:cleanText(v.addr,200)||null,description:cleanText(v.desc,800)||null,telegram_url:tg(v.tg)?"https://t.me/"+tg(v.tg):null};
-  if(v.phone){const p=phone(cleanText(v.phone,30));if(!p)return toast("Enter a valid phone number.",1);up.phone_e164=p}
-  const {error}=await sb.from("shops").update(up).eq("id",f.dataset.id);if(error)return fail("shop details",error);toast("Shop details saved.");route()},
- feedPost:async f=>{if(!S.user)return A.login();const v=Object.fromEntries(new FormData(f));
-  const body=cleanText(v.body,2000),kind=v.kind||"general",title=cleanText(v.jobtitle,120);
-  if(body.length<5)return toast("Write at least a few words.",1);
-  if(kind==="job"&&!title)return toast("Enter the job title.",1);
-  const {error}=await sb.from("community_posts").insert({author_id:S.user.id,post_type:kind,content:body,job_title:kind==="job"?title:null,location_text:cleanText(v.location,120)||null,contact_text:cleanText(v.contact,120)||null,status:"published"});
-  if(error)return feedFail("post",error);f.reset();toast("Posted to Addis Neger.");route()},
- setup:async f=>{const v=Object.fromEntries(new FormData(f)),p=phone(v.p);if(!p)return toast("Enter a valid phone number, like +2519XXXXXXXX.",1);
-  const {error}=await sb.rpc("complete_my_profile",{p_full_name:v.n.trim(),p_phone_e164:p,p_role:v.r});if(error)return fail("complete_my_profile",error);
-  const t=tg(v.t)||null;if(t){const x=await sb.from("profiles").update({telegram_username:t}).eq("id",S.user.id);if(x.error)fail("telegram",x.error)}
-  closeM();toast("Profile saved.");prev="";identity()},
- prof:async f=>{const v=Object.fromEntries(new FormData(f)),{error}=await sb.from("profiles").update({full_name:v.n.trim(),telegram_username:tg(v.t)||null}).eq("id",S.user.id);if(error)return fail("profile update",error);toast("Profile updated.");prev="";identity()},
- ask:async f=>{if(!S.user)return A.login();const t=new FormData(f).get("t").trim();if(!t)return;const {error}=await sb.from("looking_for_posts").insert({author_id:S.user.id,content:t,expires_at:new Date(Date.now()+30*864e5).toISOString()});if(error)return fail("ask insert",error);f.reset();toast("Posted.");asks()},
- reply:async f=>{if(!S.user)return A.login();const c=new FormData(f).get("c").trim();const {error}=await sb.from("post_comments").insert({post_id:f.dataset.id,user_id:S.user.id,content:c});if(error)return fail("comment",error);toast("Reply posted.");asks()},
- shop:async f=>{const v=Object.fromEntries(new FormData(f)),p=phone(v.p);if(!p)return toast("Enter a valid phone number.",1);
-  const {error}=await sb.from("shops").insert({owner_id:S.user.id,name:v.n.trim(),slug:slug(v.n),description:v.d.trim()||null,category_id:v.c,phone_e164:p,neighborhood:v.nb.trim()});
-  if(error)return fail("shop insert",error);closeM();toast("Shop submitted for review.");route()},
- post:async f=>{const b=f.querySelector("button"),v=Object.fromEntries(new FormData(f)),files=[...f.img.files];
-  if(files.length>10||files.some(x=>x.size>20971520))return toast("Use up to 10 photos, 20 MB each.",1);
-  const pr=v.pt==="free"?0:num(v.price);if(pr===null||pr<0)return toast("Enter a valid price, like 12,500 or 12500.50.",1);
-  b.disabled=true;const now=new Date();
-  const {data,error}=await sb.from("products").insert({seller_id:S.user.id,shop_id:v.shop||null,title:v.title.trim(),slug:slug(v.title),description:v.d.trim(),price_etb:pr,pricing_type:v.pt,category_id:v.cat,condition:v.cond,city_id:v.city||null,neighborhood:v.nb.trim(),availability:"available",listing_status:"active",published_at:now.toISOString(),expires_at:new Date(+now+60*864e5).toISOString(),view_count:0}).select("id").single();
-  if(error){b.disabled=false;if(/POST_LIMIT/.test(error.message))return limitModal(v.shop);return fail("product insert",error)}
-  let bad=0,why="";for(let i=0;i<files.length;i++){const path=`${S.user.id}/${data.id}/${i}.jpg`;
-   const u=await sb.storage.from(CFG.bucket).upload(path,await shrink(files[i]),{contentType:"image/jpeg"});if(u.error){bad++;why=u.error.message;console.error("upload",u.error);continue}
-   const r=await sb.from("product_images").insert({product_id:data.id,storage_path:path,display_order:i});if(r.error){bad++;why=r.error.message;console.error("image row",r.error)}}
-  b.disabled=false;toast(bad?`Listing published, but ${bad} photo(s) failed to upload.${DEV?" "+why:""}`:"Listing published.",!!bad);await loadPublic();location.hash="#/explore"},
- grant:async f=>{const v=Object.fromEntries(new FormData(f)),d=v.d.trim()===""?null:parseInt(v.d,10);if(d!==null&&(isNaN(d)||d<1))return toast("Enter a number of days, or leave it blank for no expiry.",1);
-  const {error}=await sb.rpc(f.dataset.kind==="shop"?"admin_grant_shop_verification":"admin_grant_seller_verification",{p_id:f.dataset.id,p_days:d,p_note:v.n.trim()||null});
-  if(error)return fail("grant verification",error);closeM();toast("Verified badge granted.");await loadPublic();adminTable()},
- asearch:f=>{S.ad.q=new FormData(f).get("q").trim();S.ad.page=0;adminTable()}
-};
-document.addEventListener("submit",async e=>{const f=e.target;if(f.dataset.form&&F[f.dataset.form]){e.preventDefault();try{await F[f.dataset.form](f)}catch(x){console.error(x);toast("Something went wrong. Please try again.",1)}}});
+      function esc(v) {
+        return String(v === null || v === undefined ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function money(n) { return "ETB " + Number(n || 0).toLocaleString("en-US"); }
+      function dateStr(d) { return new Date(d).toLocaleDateString("en-GB"); }
+      function ago(d) {
+        var m = Math.floor((Date.now() - new Date(d).getTime()) / 60000);
+        if (m < 1) return "just now"; if (m < 60) return m + "m ago";
+        var h = Math.floor(m / 60); return h < 24 ? h + "h ago" : Math.floor(h / 24) + "d ago";
+      }
+      function safeHttps(u) { try { var x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } }
+      function tgUser(u) { return String(u || "").replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "").replace(/[^A-Za-z0-9_]/g, ""); }
+      function tgLink(u) { var h = tgUser(u); return /^[A-Za-z0-9_]{5,32}$/.test(h) ? "https://t.me/" + h : ""; }
+      function telUrl(p) { return "tel:" + String(p || "").replace(/[^+\d]/g, ""); }
+      function phoneOk(v) {
+        var p = String(v || "").replace(/[\s()\-]/g, "");
+        if (/^0[97]\d{8}$/.test(p)) p = "+251" + p.slice(1);
+        return /^\+[1-9]\d{7,14}$/.test(p) ? p : "";
+      }
+      function slugify(t) {
+        return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+      function badgeOpen(x) { return !!x && !!x.verified_until && new Date(x.verified_until) > new Date(); }
+      function badgeHtml(x) { return badgeOpen(x) ? '<span class="vt">✓ Verified</span>' : '<span class="bd">Unverified</span>'; }
+      function availLabel(a) { return String(a || "").replace(/_/g, " ").toUpperCase(); }
+      function photoUrl(p) {
+        var imgs = (p.product_images || []).slice().sort(function (a, b) { return a.display_order - b.display_order; });
+        if (!imgs.length) return "";
+        return sb.storage.from(CFG.bucket).getPublicUrl(imgs[0].storage_path).data.publicUrl;
+      }
+      function errText(e) {
+        var m = (e && e.message) || "";
+        if (e && e.code === "42501") return "You do not have permission for that.";
+        if (/already submitted/i.test(m)) return "This payment reference was already submitted.";
+        if (/POST_LIMIT/.test(m)) return "You have used your free listings.";
+        if (e && e.code === "23505") return "This already exists.";
+        if (e && (e.code === "23514" || e.code === "23502")) return "One of the values is not accepted. Check the form.";
+        if (e && e.code === "22P02") return "A value has the wrong format.";
+        return "Something went wrong. Please try again.";
+      }
+      function fail(e) { console.error(e); toast(errText(e), true); }
 
-/* admin center */
-const AD={ 
- users:{t:"profiles",sel:"id,full_name,account_status,created_at",q:"full_name",cols:[["Name",r=>esc(r.full_name)+" "+vt(S.sv.has(r.id))],["Status",r=>badge(r.account_status)],["Joined",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"seller"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"seller"})+" "+btn("Grant posts","agive",{user:r.id})+" "+(r.id===S.user.id?"":btn(r.account_status==="suspended"?"Reactivate":"Suspend","auser",{id:r.id,s:r.account_status==="suspended"?"active":"suspended"}))},
- products:{t:"products",sel:"id,title,price_etb,listing_status,availability,published_at",q:"title",ord:"published_at",cols:[["Title",r=>esc(r.title)],["Price",r=>money(r.price_etb)],["Status",r=>badge(r.listing_status)],["Availability",r=>esc(r.availability)],["Posted",r=>date(r.published_at)]],act:r=>r.listing_status==="removed"?btn("Restore","aprod",{id:r.id,s:"active"}):btn("Remove","aprod",{id:r.id,s:"removed"},"danger")}, 
- shops:{t:"shops",sel:"id,owner_id,name,verification_status,verified_until,shop_status,created_at",q:"name",cols:[["Shop",r=>esc(r.name)],["Verification",r=>vt(isV(r))+(r.verified_until?` until ${date(r.verified_until)}`:"")],["Shop status",r=>badge(r.shop_status)],["Created",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.id,kind:"shop"})+" "+btn("Revoke","arevoke",{id:r.id,kind:"shop"})+" "+btn("Grant posts","agive",{user:r.owner_id,shop:r.id})+" "+(r.shop_status==="suspended"?btn("Reactivate","ashop",{id:r.id,s:"active"}):btn("Suspend","ashop",{id:r.id,s:"suspended"},"danger"))},
- verif:{t:"shop_verifications",sel:"id,shop_id,status,created_at",cols:[["Shop",r=>esc(S.shops.find(x=>x.id===r.shop_id)?.name||String(r.shop_id).slice(0,8))],["Status",r=>badge(r.status)],["Requested",r=>date(r.created_at)]],act:r=>btn("Grant verified","agrant",{id:r.shop_id,kind:"shop"})},
- asks:{t:"looking_for_posts",sel:"id,content,status,deleted_at,created_at",q:"content",cols:[["Request",r=>esc(aq(r).t)],["Status",r=>badge(r.deleted_at?"removed":r.status)],["Posted",r=>date(r.created_at)]],act:r=>btn(r.deleted_at?"Restore":"Remove","apost",{id:r.id,rm:!r.deleted_at},r.deleted_at?"":"danger")},
- reports:{t:"reports",sel:"id,target_type,reason,status,created_at",q:"reason",cols:[["Type",r=>esc(r.target_type)],["Reason",r=>esc(r.reason)],["Status",r=>badge(r.status)],["Reported",r=>date(r.created_at)]],act:r=>/pending|new|open/i.test(r.status)?btn("Resolve","arep",{id:r.id,s:"resolved"})+" "+btn("Reject","arep",{id:r.id,s:"rejected"}):""},
- logs:{t:"admin_activity_logs",sel:"id,action,target_type,created_at",cols:[["Action",r=>esc(String(r.action).replace(/_/g," "))],["Target",r=>esc(r.target_type||"—")],["When",r=>new Date(r.created_at).toLocaleString()]]}
-};
-R.admin=async sub=>{sub=sub||"dashboard";S.ad={kind:sub,page:0,q:""};
- const T=[["dashboard","Dashboard"],["site","Site & features"],["tiers","Shops & tiers"],["users","Users"],["products","Products"],["shops","Shops & directory"],["verif","Verification requests"],["revenue","Revenue"],["payments","Payments"],["packages","Packages & prices"],["services","Active services"],["credits","Posting usage"],["finance","Financial audit"],["asks","Ask DireDawa"],["reports","Reports"],["settings","Settings"],["ai","AI insights"],["logs","Activity"]];
- V(`<h1 class="t">Admin Center</h1><p class="sub">Every action here is checked on the server and logged.</p><nav class="tabs">${T.map(t=>`<a href="#/admin/${t[0]}" class="${t[0]===sub?"on":""}">${t[1]}</a>`).join("")}</nav><div id="adm">${sk(3)}</div>`);
- if(sub==="tiers")return shopTiersAdmin();if(sub==="site")return siteAdminV2();if(sub==="revenue")return revenue();if(sub==="payments")return payments();if(sub==="packages")return packages();if(sub==="services")return services();if(sub==="credits")return credits();if(sub==="settings")return settings();if(sub==="ai")return ai();if(AD[sub])return adminTable();return dash()};
-async function siteAdmin(){
- const {data}=await sb.from("platform_settings").select("setting_value").eq("setting_key","site_content").maybeSingle();
- const c={...SITE_DEFAULTS,...(data?.setting_value||{})};const ff={...SITE_DEFAULTS.features,...(c.features||{})};
- $("#adm").innerHTML=`<p class="sub">Changes apply to visitors after you save.</p>
- <form class="card fl" data-form="siteSave" style="max-width:680px">
-  <div class="fld"><label>Hero title</label><input name="heroTitle" maxlength="90" value="${esc(c.heroTitle)}"></div>
-  <div class="fld"><label>Hero text</label><textarea name="heroText" maxlength="240">${esc(c.heroText)}</textarea></div>
-  <div class="fld"><label>Sell button label</label><input name="sellLabel" maxlength="40" value="${esc(c.sellLabel)}"></div>
-  <div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="${esc(c.announcement)}"></div>
-  <h3 style="margin:8px 0 0">Features on or off</h3>
-  <div class="admin-control-grid">${FEATURE_LABELS.map(([k,l])=>`<label class="admin-control"><span><strong>${esc(l)}</strong><small>${esc(k)}</small></span><input type="checkbox" class="toggle" name="f_${k}" ${ff[k]?"checked":""}></label>`).join("")}</div>
-  <p class="sub" style="margin:8px 0 0">Jobs, orders, AI and boosting switches will be added when their database setup is run.</p>
-  <div class="row end"><button class="btn pri">Save</button></div>
- </form>`;
-}
-F.siteSave=async f=>{const v=Object.fromEntries(new FormData(f));
- const features={};FEATURE_LABELS.forEach(([k])=>{features[k]=!!v["f_"+k]});
- const val={heroTitle:cleanText(v.heroTitle,90),heroText:cleanText(v.heroText,240),sellLabel:cleanText(v.sellLabel,40)||"Sell something",announcement:cleanText(v.announcement,160),features};
- if(!await sure("Publish these changes to all visitors?"))return;
- const {error}=await sb.rpc("admin_set_setting",{p_key:"site_content",p_value:val});if(error)return fail("site",error);
- toast("Saved.");await loadPublic();chrome();route()};
-let logged=false;
-async function dash(){const {data,error}=await sb.rpc("admin_dashboard_stats");if(error){console.error("admin_dashboard_stats",error.code,error.message);$("#adm").innerHTML=`<div class="empty">Statistics are unavailable. Run the admin migration first.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
- const L={users_total:"Registered users",users_active:"Active users",individual_sellers:"Individual sellers",merchants:"Merchants",products_total:"Products",products_active:"Active listings",products_reserved:"Reserved",products_sold:"Sold",shops_total:"Shops",shops_pending:"Pending shops",asks_total:"Ask DireDawa posts",reports_pending:"Pending reports"};
- $("#adm").innerHTML=`<div class="stats">${Object.entries(L).map(([k,l])=>`<div class="stat"><b>${Number(data[k]??0).toLocaleString()}</b><span>${l}</span></div>`).join("")}</div>`;
- if(!logged){logged=true;sb.rpc("admin_record_login")}}
-async function adminTable(){const k=S.ad.kind,c=AD[k],a=S.ad;if(!c)return;$("#adm").innerHTML=sk(4);
- let q=sb.from(c.t).select(c.sel,{count:"exact"}).order(c.ord||"created_at",{ascending:false}).range(a.page*25,a.page*25+24);
- if(a.q&&c.q)q=q.ilike(c.q,`%${a.q.replace(/[%,]/g,"")}%`);
- const {data,error,count}=await q;if(error){console.error(c.t,error.code,error.message);$("#adm").innerHTML=`<div class="empty">Could not load this list.${DEV?`<br><small>${esc(error.code)} ${esc(error.message)}</small>`:""}</div>`;return}
- const n=count||0;$("#adm").innerHTML=`${c.q?`<form class="row" data-form="asearch" style="margin-bottom:12px"><input name="q" type="search" placeholder="Search" value="${esc(a.q)}" style="max-width:320px"><button class="btn">Search</button></form>`:""}
- <div class="tw"><table><thead><tr>${c.cols.map(x=>`<th>${x[0]}</th>`).join("")}${c.act?"<th>Actions</th>":""}</tr></thead><tbody>${(data||[]).map(r=>`<tr>${c.cols.map(x=>`<td>${x[1](r)}</td>`).join("")}${c.act?`<td>${c.act(r)}</td>`:""}</tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--mu);padding:30px">Nothing here yet.</td></tr>`}</tbody></table></div>
- <div class="row end" style="margin-top:12px"><span class="pm">${n?a.page*25+1:0}–${Math.min(n,a.page*25+25)} of ${n}</span>${btn("Previous","apg",{d:-1})}${btn("Next","apg",{d:1})}</div>`}
-const SET=[["free_posts_individual","Free posts per individual seller","number",5],["free_posts_merchant","Free posts per merchant shop","number",10],["announcement_text","Announcement banner text","text",""],["listing_rules","Listing rules","textarea",""],["payment_instructions","Payment instructions shown to sellers (accounts, how to pay)","textarea",""]];
-async function settings(){const {data,error}=await sb.from("platform_settings").select("setting_key,setting_value");if(error){fail("platform_settings",error);$("#adm").innerHTML='<div class="empty">Could not load settings.</div>';return}
- const m=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));
- $("#adm").innerHTML=`<form class="card fl" style="max-width:620px" data-form="sets">${SET.map(([k,l,t,d])=>`<div class="fld"><label>${l}</label>${t==="textarea"?`<textarea name="${k}">${esc(m[k]??d)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(m[k]??d)}">`}</div>`).join("")}<button class="btn pri">Save settings</button></form>`}
-F.sets=async f=>{const v=Object.fromEntries(new FormData(f));if(!await sure("Save platform settings?"))return;
- for(const [k,,t] of SET){const {error}=await sb.rpc("admin_set_setting",{p_key:k,p_value:t==="number"?Number(v[k]):v[k]});if(error)return fail("admin_set_setting",error)}toast("Settings saved.")};
-async function ai(){const {data,error}=await sb.from("ai_recommendations").select("*").order("created_at",{ascending:false}).limit(30);if(error){fail("ai_recommendations",error);return}
- $("#adm").innerHTML=`<div class="row" style="margin-bottom:14px"><p class="sub sp" style="margin:0">Recommendations come from aggregated activity only. You decide what happens next.</p></div>${(data||[]).map(r=>`<div class="card" style="margin-bottom:10px"><div class="row"><b class="sp">${esc(r.title)}</b>${badge(r.status)}<span class="bd">${esc(r.priority)}</span></div><p>${esc(r.summary)}</p>${r.suggested_action?`<p class="pm">Suggested: ${esc(r.suggested_action)}</p>`:""}${/pending|new/i.test(r.status)?`<div class="row">${btn("Approve","aai",{id:r.id,s:"approved"})} ${btn("Dismiss","aai",{id:r.id,s:"dismissed"})}</div>`:""}</div>`).join("")||'<div class="empty">No recommendations yet.</div>'}`}
+      var toastEl = $("#toast"), toastT;
+      function toast(msg, err) {
+        toastEl.textContent = msg;
+        toastEl.className = "toast show" + (err ? " err" : "");
+        clearTimeout(toastT);
+        toastT = setTimeout(function () { toastEl.className = "toast"; }, 3200);
+      }
+      var mb = $("#mb"), md = $("#md");
+      function modal(html) { md.innerHTML = html; mb.classList.add("open"); }
+      function closeModal() {
+        mb.classList.remove("open");
+        if (window._confirm) { var r = window._confirm; window._confirm = null; r(false); }
+      }
+      function confirmBox(msg) {
+        return new Promise(function (resolve) {
+          window._confirm = resolve;
+          modal('<h3>Please confirm</h3><p>' + esc(msg) + '</p><div class="row end"><button class="btn" data-act="cancel">Cancel</button><button class="btn pri" data-act="yes">Confirm</button></div>');
+        });
+      }
+      mb.addEventListener("click", function (e) { if (e.target === mb) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-/* ===== business model: posting limits, payments, packages, promotions, revenue ===== */
-const spons=()=>{const seen=new Set(),l=[];for(const p of S.products){if(S.promo.p.has(p.id)&&!seen.has(p.seller_id)&&l.length<6){seen.add(p.seller_id);l.push(p)}}return l.length?`<h2>Sponsored</h2><div class="grid">${l.map(pcard).join("")}</div>`:""};
-const limitModal=sh=>modal(`<h3>Free listings used</h3><p>You have used all your free listings. Buy additional posts to publish more.</p><div class="row end"><button class="btn" data-act="no">Not now</button><button class="btn pri" data-act="buy" data-kind="publishing" data-shop="${esc(sh||"")}">Buy more posts</button></div>`);
-async function pstat(){const el=$("#pstat"),sel=document.querySelector("[name=shop]");if(!el||!sel)return;const {data}=await sb.rpc("my_posting_status",{p_shop:sel.value||null});if(!data){el.textContent="";return}
- el.innerHTML=`Free posts used: <b>${data.free_used} of ${data.free_limit}</b>${data.credits>0?` · Paid posts left: <b>${data.credits}</b>`:""}${data.free_used>=data.free_limit&&data.credits<=0?` · <a href="#" data-act="buy" data-kind="publishing" data-shop="${esc(sel.value)}">Buy more posts</a>`:""}`}
-document.addEventListener("change",e=>{if(e.target.dataset?.ps)pstat()});
-R.p=async id=>{R.home();if(S.products.some(x=>x.id===id))openP(id)};
-const tbl=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="9" style="text-align:center;color:var(--mu);padding:26px">Nothing here yet.</td></tr>`}</tbody></table></div>`;
-const live=x=>x.status==="active"&&(!x.expires_at||new Date(x.expires_at)>Date.now());
-R.dashboard=async()=>{
- if(!S.user){V(`<div class="empty">Sign in to see your dashboard.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- V(sk(4));
- const sh=(await sb.from("shops").select("*").eq("owner_id",S.user.id)).data||[];
- const [ind,pay,act,prods,...ss]=await Promise.all([sb.rpc("my_posting_status",{p_shop:null}),
-  sb.from("payment_submissions").select("id,package_type,amount_etb,status,reference_number,created_at,admin_note").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(20),
-  sb.from("active_packages").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(20),
-  sb.from("products").select("id,title,listing_status,availability,view_count").eq("seller_id",S.user.id).is("deleted_at",null).order("published_at",{ascending:false}).limit(50),
-  ...sh.map(x=>sb.rpc("my_posting_status",{p_shop:x.id}))]);
- const line=(d,l)=>d.data?`<p style="margin:8px 0">${l}: <b>${d.data.free_used} of ${d.data.free_limit}</b>${d.data.credits>0?` · Paid posts left: <b>${d.data.credits}</b>`:""}</p>${d.data.free_used>=d.data.free_limit&&d.data.credits<=0?'<p class="pm">You have used all your free listings. Buy additional posts to publish more.</p>':""}`:"";
- V(`<div class="row"><div class="sp"><h1 class="t">Your dashboard</h1><p class="sub">Listings, posting allowance and paid services.</p></div><a class="btn pri" href="#/post">Post a product</a></div>
- <div class="grid shg"><div class="card"><b>You</b> ${vt(S.sv.has(S.user.id))}${line(ind,"Free posts used")}<div class="row">${btn("Buy posts","buy",{kind:"publishing"})}${S.sv.has(S.user.id)?"":btn("Get verified","buy",{kind:"verification"})}</div></div>
- ${sh.map((x,i)=>`<div class="card"><b>${esc(x.name)}</b> ${vt(isV(x))}${line(ss[i],"Free shop listings used")}<div class="row">${btn("Buy posts","buy",{kind:"publishing",shop:x.id})}${isV(x)?"":btn("Get verified","buy",{kind:"verification",shop:x.id})}${btn("Feature shop","buy",{kind:"promotion",shop:x.id})}</div></div>`).join("")}</div>
- <h2>My listings</h2>${tbl(["Listing","Status","Views","Availability","Actions"],(prods.data||[]).map(p=>`<tr><td>${esc(p.title)}</td><td>${badge(p.listing_status)}</td><td>${Number(p.view_count||0)}</td><td>${esc(p.availability)}</td><td>${["available","reserved","sold"].filter(v=>v!==p.availability).map(v=>btn(v,"avail",{id:p.id,v})).join(" ")} ${btn("Promote","buy",{kind:"promotion",product:p.id})}</td></tr>`).join(""))}
- <h2>Active services</h2>${tbl(["Service","Details","Until","Status"],(act.data||[]).map(a=>`<tr><td>${esc(a.package_type)}</td><td>${a.package_type==="publishing"?a.posts_remaining+" posts left":a.package_type==="verification"?"Verified badge":"Promotion"}</td><td>${a.expires_at?date(a.expires_at):"No expiry"}</td><td>${badge(live(a)?"active":a.status)}</td></tr>`).join(""))}
- <h2>Payment requests</h2>${tbl(["Service","Amount","Reference","Date","Status","Note"],(pay.data||[]).map(p=>`<tr><td>${esc(p.package_type)}</td><td>${money(p.amount_etb)}</td><td>${esc(p.reference_number)}</td><td>${date(p.created_at)}</td><td>${badge(p.status)}</td><td>${esc(p.admin_note||"")}</td></tr>`).join(""))}`)};
-async function revenue(){const {data:d,error}=await sb.rpc("admin_revenue_stats");if(error){fail("admin_revenue_stats",error);$("#adm").innerHTML='<div class="empty">Revenue figures are unavailable. Run the business migration first.</div>';return}
- const M=[["Approved revenue",d.total],["This month",d.month],["This week",d.week],["Additional posts",d.publishing],["Verification",d.verification],["Promotions",d.promotion],["Pending (not counted)",d.pending_amount]],N=[["Pending payments",d.pending_count],["Rejected payments",d.rejected],["Active verifications",d.active_subs],["Active promotions",d.active_promos]],mx=Math.max(1,...(d.months||[]).map(x=>Number(x.amt)));
- $("#adm").innerHTML=`<div class="stats">${M.map(([l,v])=>`<div class="stat"><b>${money(v)}</b><span>${l}</span></div>`).join("")}${N.map(([l,v])=>`<div class="stat"><b>${Number(v||0)}</b><span>${l}</span></div>`).join("")}</div><h2>Approved revenue by month</h2><div class="card">${(d.months||[]).map(x=>`<div class="row" style="margin:6px 0"><span style="width:70px">${esc(x.m)}</span><div style="flex:1;background:var(--s2);border-radius:8px"><div style="width:${Math.round(Number(x.amt)/mx*100)}%;background:var(--ac);height:14px;border-radius:8px"></div></div><b>${money(x.amt)}</b></div>`).join("")||'<p class="pm">No approved payments yet.</p>'}</div>`}
-const chips=(l,cur,a,k)=>`<div class="chips" style="margin-bottom:12px">${l.map(x=>`<button class="chip" data-act="${a}" data-${k}="${x}" ${x===cur?'style="border-color:var(--ac);color:var(--ac)"':""}>${x}</button>`).join("")}</div>`;
-async function payments(st){st=st||"pending";S.ad.pst=st;const {data,error}=await sb.rpc("admin_list_payments",{p_status:st==="all"?null:st,p_limit:50,p_offset:0});
- if(error){fail("admin_list_payments",error);$("#adm").innerHTML='<div class="empty">Could not load payments. Run the business migration first.</div>';return}
- $("#adm").innerHTML=chips(["pending","approved","rejected","all"],st,"pst","s")+tbl(["From","Service","Target","Amount","Method","Reference","Date","Status","Actions"],(data.rows||[]).map(r=>`<tr><td>${esc(r.user_name||"—")}</td><td>${esc(r.package_type)}</td><td>${esc(r.product_title||r.shop_name||"Account")}</td><td>${money(r.amount_etb)}</td><td>${esc(r.payment_method)}</td><td>${esc(r.reference_number)}</td><td>${date(r.created_at)}</td><td>${badge(r.status)}</td><td>${r.receipt_path?btn("Receipt","rcpt",{p:r.receipt_path})+" ":""}${r.status==="pending"?btn("Approve","rev",{id:r.id,ok:1})+" "+btn("Reject","rev",{id:r.id,ok:0},"danger"):esc(r.admin_note||"")}</td></tr>`).join(""))}
-async function packages(){const {data,error}=await sb.rpc("admin_list_packages");if(error){fail("admin_list_packages",error);$("#adm").innerHTML='<div class="empty">Could not load packages. Run the business migration first.</div>';return}S.pk=data;
- const sec=(k,l)=>`<div class="row" style="margin:18px 0 8px"><h2 class="sp" style="margin:0">${l}</h2>${btn("New package","apkg",{k})}</div>`+tbl(["Name","Price","Days",k==="publishing"?"Posts":k==="promotion"?"Placement":"","Status",""],(data[k]||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.price_etb)}</td><td>${r.duration_days??"—"}</td><td>${k==="publishing"?r.additional_posts:k==="promotion"?esc(r.placement||""):""}</td><td>${badge(r.is_active?"active":"inactive")}</td><td>${btn("Edit","apkg",{k,id:r.id})}</td></tr>`).join(""));
- $("#adm").innerHTML='<p class="sub">You set every price. Nothing is hardcoded.</p>'+sec("publishing","Additional post packages")+sec("verification","Verification packages")+sec("promotion","Promotion and featured packages")}
-async function services(t){t=t||"promotion";S.ad.svc=t;const {data,error}=await sb.rpc("admin_list_active",{p_type:t});if(error){fail("admin_list_active",error);$("#adm").innerHTML='<div class="empty">Could not load services.</div>';return}
- $("#adm").innerHTML=chips(["promotion","verification","publishing"],t,"svt","t")+tbl(["Owner","Target","Left","Until","Status","Actions"],(data||[]).map(r=>`<tr><td>${esc(r.owner_name||"—")}</td><td>${esc(r.product_title||r.shop_name||"Account")}</td><td>${t==="publishing"?r.posts_remaining:"—"}</td><td>${r.expires_at?date(r.expires_at):"No expiry"}</td><td>${badge(live(r)?"active":r.status)}</td><td>${r.status==="active"?btn("Suspend","asvc",{id:r.id,s:"suspended"},"danger"):btn("Reactivate","asvc",{id:r.id,s:"active"})}</td></tr>`).join(""))}
-async function credits(){const {data,error}=await sb.rpc("admin_posting_usage");if(error){fail("admin_posting_usage",error);$("#adm").innerHTML='<div class="empty">Could not load usage.</div>';return}
- $("#adm").innerHTML='<p class="sub">Accounts with the most listings. High counts can signal spam.</p>'+tbl(["Account","Scope","Free used","Paid used","Total",""],(data||[]).map(r=>`<tr><td>${esc(r.full_name||"—")}</td><td>${esc(r.shop_name||"Individual")}</td><td>${r.free_used}</td><td>${r.paid_used}</td><td>${r.total}</td><td>${btn("Grant posts","agive",{user:r.user_id,shop:r.shop_id||""})}</td></tr>`).join(""))}
-Object.assign(AD,{finance:{t:"payment_events",sel:"id,payment_id,event_type,note,created_at",cols:[["Event",r=>esc(r.event_type)],["Payment",r=>esc(String(r.payment_id).slice(0,8))],["Note",r=>esc(r.note||"—")],["When",r=>new Date(r.created_at).toLocaleString()]]}});
-Object.assign(A,{
- share:async d=>{const p=S.products.find(x=>x.id===d.id);if(!p)return toast("Listing not found.",1);
- const shop=p.shop_id?S.shops.find(x=>x.id===p.shop_id):null;
- let sel={};if(sb){const {data}=await pubProfile(p.seller_id);sel=data||{}}
- const contact=await getContact(shop?"shop":"profile",shop?shop.id:p.seller_id);const phone=contact.phone||"Not listed";
- const tgu=String(shop?.telegram_url||"").replace(/^https?:\/\/t\.me\//,"")||sel.telegram_username||"";
- const price=p.pricing_type==="free"?"Free":money(p.price_etb);
- const text=`${p.title}\nPrice: ${price}\nTelegram: ${tgu?"@"+String(tgu).replace(/^@/,""):"Not listed"}\nPhone: ${phone}`;
- let files=[];
- try{const pic=pimg(p);if(pic){const b=await fetch(pic).then(r=>r.blob());files=[new File([b],"item.jpg",{type:b.type||"image/jpeg"})]}}catch(_){files=[]}
- try{
-  if(navigator.share&&(!files.length||(navigator.canShare&&navigator.canShare({files})))){await navigator.share(files.length?{text,files}:{text});return}
- }catch(err){if(err&&err.name==="AbortError")return}
- try{await navigator.clipboard.writeText(text);toast("Card copied. Paste it in Telegram.")}catch(_){toast(text)}
-},
- avail:async d=>{const {error}=await sb.from("products").update({availability:d.v}).eq("id",d.id).eq("seller_id",S.user.id);if(error)return fail("availability",error);toast("Listing updated.");await loadPublic();R.dashboard()},
- buy:async d=>{if(!S.user)return A.login();const [tb,ti]={publishing:["publishing_packages","Buy additional posts"],verification:["verification_packages","Get verified"],promotion:["promotion_packages","Promote"]}[d.kind];
-  const {data,error}=await sb.from(tb).select("*").eq("is_active",true).order("price_etb");if(error)return fail(tb,error);
-  if(!data?.length)return toast("No packages are available for this service yet.",1);
-  modal(`<h3>${ti}</h3><form class="fl" data-form="pay" data-kind="${esc(d.kind)}" data-shop="${esc(d.shop||"")}" data-product="${esc(d.product||"")}"><div class="fld"><label>Package</label><select name="pk">${data.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${money(p.price_etb)}${p.additional_posts?` · ${p.additional_posts} posts`:""}${p.duration_days?` · ${p.duration_days} days`:""}</option>`).join("")}</select></div>
-  <div class="card" style="background:var(--s2)"><b>How to pay</b><p class="pm" style="white-space:pre-wrap;margin:4px 0 0">${esc(S.pub.payment_instructions||"Payment is made outside this app. Contact the administrator for account details.")}</p></div>
-  <div class="fld"><label>Payment method</label><select name="m"><option>Telebirr</option><option>CBE Birr</option><option>Bank transfer</option><option>Cash to administrator</option><option>Other</option></select></div>
-  <div class="fld"><label>Payment reference or transaction ID</label><input name="r" required maxlength="80"></div>
-  <div class="fld"><label>Receipt photo (optional)</label><input name="f" type="file" accept="image/*"></div><button class="btn pri">Submit for review</button><p class="pm">An administrator reviews your payment. Nothing is activated until it is confirmed.</p></form>`)},
- pst:d=>payments(d.s),svt:d=>services(d.t),
- rev:d=>{const ok=d.ok==="1";modal(`<h3>${ok?"Approve":"Reject"} payment</h3><form class="fl" data-form="rev" data-id="${esc(d.id)}" data-ok="${ok?1:0}"><div class="fld"><label>${ok?"Note (optional)":"Reason"}</label><input name="n" ${ok?"":"required"} maxlength="300"></div><button class="btn pri">${ok?"Approve and activate":"Reject payment"}</button></form>`)},
- rcpt:async d=>{const {data,error}=await sb.storage.from("payment-receipts").createSignedUrl(d.p,120);if(error)return fail("receipt",error);window.open(data.signedUrl,"_blank","noopener")},
- asvc:async d=>{if(!await sure(`Set this service to "${d.s}"?`))return;const {error}=await sb.rpc("admin_set_package_status",{p_id:d.id,p_status:d.s});if(error)return fail("admin_set_package_status",error);toast("Service updated.");await loadPublic();services(S.ad.svc)},
- agive:d=>modal(`<h3>Grant posting credits</h3><form class="fl" data-form="give" data-user="${esc(d.user)}" data-shop="${esc(d.shop||"")}"><div class="fld"><label>Number of posts</label><input name="p" inputmode="numeric" value="5" required></div><div class="fld"><label>Valid for days (blank = no expiry)</label><input name="d" inputmode="numeric"></div><div class="fld"><label>Reason</label><input name="n" required maxlength="200"></div><button class="btn pri">Grant posts</button></form>`),
- apkg:d=>{const r=d.id?((S.pk||{})[d.k]||[]).find(x=>x.id===d.id)||{}:{};modal(`<h3>${d.id?"Edit":"New"} package</h3><form class="fl" data-form="pkg" data-k="${esc(d.k)}" data-id="${esc(d.id||"")}"><div class="fld"><label>Name</label><input name="name" required maxlength="80" value="${esc(r.name||"")}"></div><div class="fld"><label>Description</label><input name="d" maxlength="300" value="${esc(r.description||"")}"></div><div class="fl f2"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" required value="${esc(r.price_etb??"")}"></div><div class="fld"><label>Days (blank = no expiry)</label><input name="days" inputmode="numeric" value="${esc(r.duration_days??"")}"></div></div>${d.k==="publishing"?`<div class="fld"><label>Number of posts</label><input name="posts" inputmode="numeric" required value="${esc(r.additional_posts??"")}"></div>`:""}${d.k==="promotion"?`<div class="fld"><label>Placement</label><input name="pl" maxlength="40" placeholder="e.g. home" value="${esc(r.placement||"")}"></div>`:""}<label class="row"><input type="checkbox" name="act" style="width:auto" ${r.is_active!==false?"checked":""}> Active (available to sellers)</label><button class="btn pri">Save package</button></form>`)}
-});
-Object.assign(F,{
- pay:async f=>{const v=Object.fromEntries(new FormData(f)),b=f.querySelector("button.pri"),file=f.f.files[0];b.disabled=true;let rp=null;
-  if(file){rp=`${S.user.id}/${Date.now()}.jpg`;const u=await sb.storage.from("payment-receipts").upload(rp,await shrink(file),{contentType:"image/jpeg"});if(u.error){b.disabled=false;return fail("receipt upload",u.error)}}
-  const {error}=await sb.rpc("submit_payment",{p_kind:f.dataset.kind,p_package:v.pk,p_shop:f.dataset.shop||null,p_product:f.dataset.product||null,p_method:v.m,p_reference:v.r,p_receipt:rp});
-  b.disabled=false;if(error){if(/already submitted/.test(error.message))return toast("That payment reference was already submitted.",1);return fail("submit_payment",error)}
-  closeM();toast("Submitted. An administrator will review your payment.");if(S.route==="dashboard")route()},
- rev:async f=>{const {error}=await sb.rpc("admin_review_payment",{p_id:f.dataset.id,p_approve:f.dataset.ok==="1",p_note:new FormData(f).get("n").trim()||null});if(error)return fail("admin_review_payment",error);closeM();toast(f.dataset.ok==="1"?"Payment approved and service activated.":"Payment rejected.");await loadPublic();payments(S.ad.pst)},
- give:async f=>{const v=Object.fromEntries(new FormData(f)),p=parseInt(v.p,10),d=v.d.trim()?parseInt(v.d,10):null;if(!(p>0))return toast("Enter a number of posts.",1);
-  const {error}=await sb.rpc("admin_grant_posting_credits",{p_user:f.dataset.user,p_shop:f.dataset.shop||null,p_posts:p,p_days:d,p_note:v.n.trim()});if(error)return fail("admin_grant_posting_credits",error);closeM();toast("Posting credits granted.")},
- pkg:async f=>{const v=Object.fromEntries(new FormData(f)),pr=num(v.price);if(pr===null)return toast("Enter a valid price.",1);
-  const {error}=await sb.rpc("admin_save_package",{p_kind:f.dataset.k,p_data:{id:f.dataset.id||null,name:v.name.trim(),description:v.d.trim(),price:pr,days:v.days?parseInt(v.days,10):null,posts:v.posts?parseInt(v.posts,10):null,placement:v.pl||null,active:!!v.act}});
-  if(error)return fail("admin_save_package",error);closeM();toast("Package saved.");packages()}
-});
+      if (!window.supabase) {
+        app.innerHTML = '<div class="empty">The page could not connect. Check your internet connection and refresh.</div>';
+        return;
+      }
+      var sb = window.supabase.createClient(CFG.url, CFG.key, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+      });
 
-/* start */
-sb.auth.onAuthStateChange(ev=>{if(ev==="TOKEN_REFRESHED")return;setTimeout(identity,0)});
-(async()=>{chrome();V(sk(4));await loadPublic();await identity();route()})();
+      var S = { user: null, profile: null, isAdmin: false, site: DEFAULT_SITE, cats: [] };
 
-/* ===== Addis Neger feed ===== */
-const SETUP_HINT="Coming soon. This section will open shortly.";
-const isSetupError=e=>!!e&&(e.code==="42P01"||e.code==="PGRST205"||/does not exist|Could not find the table|schema cache/i.test(e.message||""));
-let feedState={posts:[],likes:new Set(),names:{},err:null};
-async function loadFeed(){
- const {data,error}=await sb.from("community_posts").select("id,author_id,post_type,content,job_title,location_text,contact_text,like_count,created_at,expires_at").eq("status","published").order("created_at",{ascending:false}).limit(60);
- feedState={posts:[],likes:new Set(),names:{},err:null};
- if(error){feedState.err=error;return}
- feedState.posts=(data||[]).filter(p=>!p.expires_at||new Date(p.expires_at)>new Date());
- const ids=feedState.posts.map(p=>p.id);
- if(S.user&&ids.length){const {data:l}=await sb.from("community_post_likes").select("post_id").eq("user_id",S.user.id).in("post_id",ids);(l||[]).forEach(x=>feedState.likes.add(x.post_id))}
- const authors=[...new Set(feedState.posts.map(p=>p.author_id))];
- if(authors.length){const {data:pr}=await pubProfiles(authors);(pr||[]).forEach(x=>feedState.names[x.id]=x)}
-}
-const postCard=p=>{
- const a=feedState.names[p.author_id]||{},mine=!!S.user&&S.user.id===p.author_id,liked=feedState.likes.has(p.id),handle=tg(a.telegram_username);
- return `<article class="card feed-post">
-  <div class="row" style="justify-content:space-between"><span class="kind kind-${esc(p.post_type)}">${esc(KINDS[p.post_type]||"Post")}</span><span class="sub" style="margin:0">${timeAgo(p.created_at)}</span></div>
-  ${p.job_title?`<h3 style="margin:8px 0 2px">${esc(p.job_title)}</h3>`:""}
-  <p style="margin:6px 0;white-space:pre-wrap">${esc(p.content)}</p>
-  <div class="sub" style="margin:0 0 8px">${p.location_text?`📍 ${esc(p.location_text)} · `:""}${esc(a.full_name||"Member")}${p.contact_text?` · ☎ ${esc(p.contact_text)}`:""}</div>
-  <div class="row">
-   <button class="btn sm ${liked?"pri":""}" data-act="likePost" data-id="${esc(p.id)}">♥ ${Number(p.like_count||0)}</button>
-   ${p.post_type==="job"&&!mine?`<button class="btn sm" data-act="applyJob" data-id="${esc(p.id)}">Apply</button>`:""}
-   ${handle?`<a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(handle)}">Telegram</a>`:""}
-   ${mine?`<button class="btn sm danger" data-act="deletePost" data-id="${esc(p.id)}">Delete</button>`:`<button class="btn sm" data-act="reportPost" data-id="${esc(p.id)}">Report</button>`}
-  </div></article>`;
-};
-const composer=()=>`<details class="card" style="margin-bottom:12px"><summary style="cursor:pointer"><b>✏️ Write a post</b></summary>
- <form class="fl" data-form="feedPost" style="margin-top:10px">
-  <div class="fld"><label>Type</label><select name="kind">${Object.entries(KINDS).map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></div>
-  <div class="fld"><label>Job title (for vacancies)</label><input name="jobtitle" maxlength="120"></div>
-  <div class="fld"><label>What is happening</label><textarea name="body" required minlength="5" maxlength="2000"></textarea></div>
-  <div class="fl" style="grid-template-columns:1fr 1fr"><div class="fld"><label>Neighborhood</label><input name="location" maxlength="120" placeholder="Kezira, Sabian…"></div><div class="fld"><label>Contact</label><input name="contact" maxlength="120" placeholder="Phone or Telegram"></div></div>
-  <div class="row end"><button class="btn pri">Post</button></div>
- </form></details>`;
-R.ask=async()=>{
- V(`<h1 class="t">Addis Neger</h1><p class="sub">Local news, offers, requests, jobs and announcements from Dire Dawa.</p>
- ${S.user?composer():`<div class="card" style="margin-bottom:12px"><b>Sign in to post</b> <button class="btn pri sm" data-act="login">Sign in with Google</button></div>`}
- <div id="feed">${sk(3)}</div>`);
- await loadFeed();
- $("#feed").innerHTML=feedState.err?`<div class="card">${isSetupError(feedState.err)?esc(SETUP_HINT):"Posts could not load. Please try again."}</div>`:(feedState.posts.map(postCard).join("")||'<div class="empty">No posts yet. Be the first to post.</div>');
-};
-const feedFail=(label,e)=>{if(isSetupError(e))return toast(SETUP_HINT,1);return fail(label,e)};
+      async function loadSite() {
+        var r = await sb.from("app_settings").select("value").eq("key", "site").maybeSingle();
+        S.site = Object.assign({}, DEFAULT_SITE, (r.data && r.data.value) || {});
+      }
+      async function loadCats() {
+        var r = await sb.from("categories").select("id,name,icon,sort_order").eq("is_active", true).order("sort_order");
+        S.cats = r.data || [];
+      }
+      async function loadMe() {
+        var s = await sb.auth.getSession();
+        S.user = (s.data && s.data.session && s.data.session.user) || null;
+        S.profile = null; S.isAdmin = false;
+        if (!S.user) return;
+        var p = await sb.rpc("get_my_profile");
+        S.profile = p.data || null;
+        if (!S.profile) {
+          var meta = S.user.user_metadata || {};
+          await sb.from("profiles").insert({ id: S.user.id, full_name: String(meta.full_name || meta.name || "").slice(0, 100) });
+          var p2 = await sb.rpc("get_my_profile");
+          S.profile = p2.data || null;
+        }
+        var a = await sb.rpc("is_admin");
+        S.isAdmin = a.data === true;
+      }
+      function needsPhone() { return !!S.user && !(S.profile && S.profile.phone_e164); }
+      function signedOutBox(text) {
+        return '<div class="empty"><p>' + esc(text) + '</p><button class="btn pri" data-act="signin">Continue with Google</button></div>';
+      }
 
+      async function shopMapFor(ids) {
+        var uniq = Array.from(new Set((ids || []).filter(Boolean)));
+        var map = {};
+        if (!uniq.length) return map;
+        var r = await sb.from("shops").select("id,name,neighborhood,verified_until,slug").in("id", uniq);
+        (r.data || []).forEach(function (s) { map[s.id] = s; });
+        return map;
+      }
+      function prodCard(p, shops) {
+        var sh = shops[p.shop_id];
+        var pic = photoUrl(p);
+        var where = sh ? sh.name : (p.neighborhood || "Dire Dawa");
+        return '<a class="pcard" href="#/product/' + esc(p.id) + '">' +
+          '<div class="pimg">' + (pic ? '<img loading="lazy" alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') +
+          (p.availability !== "available" ? '<span class="stamp">' + esc(availLabel(p.availability)) + '</span>' : '') + '</div>' +
+          '<div class="pbody"><div class="ptitle">' + esc(p.title) + '</div>' +
+          '<div class="pprice">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + '</div>' +
+          '<div class="pmeta">' + esc(where) + (badgeOpen(sh) ? ' ✓' : '') + '</div></div></a>';
+      }
+      function shopCard(s) {
+        return '<a class="scard" href="#/shop/' + esc(s.id) + '"><div class="av">' + esc((s.name || "S").charAt(0).toUpperCase()) + '</div>' +
+          '<div class="sbody"><b>' + esc(s.name) + '</b> ' + badgeHtml(s) + '<div class="sub">' + esc(s.neighborhood || "Dire Dawa") + '</div></div></a>';
+      }
+      function joinButton(cls) {
+        var link = tgLink(S.site.telegram_handle || CFG.handle) || tgLink(CFG.handle);
+        return '<a class="' + (cls || "tgjoin") + '" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">✈️ Join @' + esc(tgUser(S.site.telegram_handle || CFG.handle)) + '</a>';
+      }
+      function statusPill(s) {
+        var cls = s === "active" ? "ok" : s === "pending" ? "wn" : "bad";
+        return '<span class="bd ' + cls + '">' + esc(s) + '</span>';
+      }
 
-/* ===== Storefront (visitable shops) and owner management ===== */
-const safeTel=p=>"tel:"+String(p||"").replace(/[^+\d]/g,"");
-R.shop=async key=>{
- const isU=/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(key||"");
- let s=S.shops.find(x=>x.id===key||x.slug===key);
- if(!s){const q=sb.from("shops_public").select("*");let r=await(isU?q.eq("id",key):q.eq("slug",key)).maybeSingle();if(r.error){const q2=sb.from("shops").select("*");r=await(isU?q2.eq("id",key):q2.eq("slug",key)).maybeSingle()}s=r.data||null}
- if(!s)return V(`<div class="empty">This shop is not available. <a href="#/shops">Back to shops</a></div>`);
- const {data:ps}=await sb.from("products").select("*,product_images(storage_path,display_order)").eq("shop_id",s.id).eq("listing_status","active").is("deleted_at",null).order("published_at",{ascending:false}).limit(120);
- (ps||[]).forEach(p=>{if(!S.products.some(x=>x.id===p.id))S.products.push(p)});
- const st=s.settings||{},pinned=st.pinned||[];
- const items=(ps||[]).slice().sort((a,b)=>{const ia=pinned.indexOf(a.id),ib=pinned.indexOf(b.id);return(ia<0?99:ia)-(ib<0?99:ib)});
- const cover=s.cover_path?sb.storage.from(CFG.bucket).getPublicUrl(s.cover_path).data.publicUrl:"";
- const logo=s.logo_path?sb.storage.from(CFG.bucket).getPublicUrl(s.logo_path).data.publicUrl:"";
- const isOwner=!!S.user&&S.user.id===s.owner_id;
- V(`${cover?`<img src="${esc(cover)}" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:18px">`:""}
- <div class="card" style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:${cover?"-30px":"0"}">
-  ${logo?`<img src="${esc(logo)}" alt="" style="width:64px;height:64px;border-radius:16px;object-fit:cover">`:`<div class="av">${esc(s.name.charAt(0).toUpperCase())}</div>`}
-  <div style="flex:1;min-width:0"><h1 class="t" style="margin:0">${esc(s.name)} ${tierBadge(s)}</h1>
-  <p class="sub" style="margin:4px 0">${esc(s.neighborhood||"Dire Dawa")} · ${esc(cat(s.category_id)?.name||"Local shop")}${st.hours?` · 🕒 ${esc(st.hours)}`:""}</p>
-  ${s.description?`<p style="margin:0 0 8px">${esc(s.description)}</p>`:""}
-  ${st.announce?`<div class="card" style="margin:0 0 8px;background:var(--s2)">📢 ${esc(st.announce)}</div>`:""}
-  <div class="row">${S.user?`<button class="btn" data-act="showContact" data-kind="shop" data-id="${esc(s.id)}">📞 Show contact</button>`:`<button class="btn" data-act="login">Sign in to see contact</button>`}${isOwner?`<a class="btn pri" href="#/manage/${esc(s.id)}">Manage shop</a>`:""}</div></div>
- </div>
- <h2>Products (${items.length})</h2>
- <div class="grid">${items.map(pcard).join("")||'<div class="empty">No active listings yet.</div>'}</div>`);
-};
-R.manage=async id=>{
- if(!S.user)return V(`<div class="empty">Sign in to manage your shop.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);
- const {data:s}=await sb.from("shops").select("*").eq("id",id).maybeSingle();
- if(!s||s.owner_id!==S.user.id)return V(`<div class="empty">This shop was not found or does not belong to you.</div>`);
- const {data:ps}=await sb.from("products").select("id,title,price_etb,pricing_type,availability,listing_status,view_count,published_at").eq("shop_id",s.id).is("deleted_at",null).order("published_at",{ascending:false}).limit(200);
- const list=ps||[],v=isV(s),st=s.settings||{},pinned=new Set(st.pinned||[]);
- const count=k=>list.filter(p=>p.availability===k).length;
- const views=list.reduce((a,p)=>a+Number(p.view_count||0),0);
- const ALL=["available","reserved","sold","not_available"];
- const rows=list.map(p=>`<tr><td>${pinned.has(p.id)?"📌 ":""}${esc(p.title)}</td><td>${p.pricing_type==="free"?"Free":money(p.price_etb)}</td><td>${Number(p.view_count||0)}</td><td>${badge(p.availability)}</td><td>${ALL.filter(x=>x!==p.availability).map(x=>btn(x.replace(/_/g," "),"mstat",{id:p.id,v:x})).join(" ")} ${btn("Price","mprice",{id:p.id,p:p.price_etb})} ${v?btn(pinned.has(p.id)?"Unpin":"Pin","mpin",{id:p.id,shop:s.id}):""} ${btn("Delete","mdel",{id:p.id},"danger")}</td></tr>`).join("");
- V(`<div class="row"><a class="btn sm" href="#/profile">← My Account</a><span style="flex:1"></span></div>
- <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="av">${esc(s.name.charAt(0).toUpperCase())}</div>
-  <div style="flex:1"><h1 class="t" style="margin:0">${esc(s.name)}</h1><div class="row" style="margin-top:6px">${tierBadge(s)}<span class="sub" style="margin:0">${v?"Verified shop":"Unverified shop. Verification is handled by the team."}</span></div></div>
-  <a class="btn pri" href="#/post">+ Add product</a></div>
- <div class="stats" style="margin:14px 0"><div class="stat"><b>${list.length}</b><span>Listings</span></div><div class="stat"><b>${count("available")}</b><span>Available</span></div><div class="stat"><b>${count("reserved")}</b><span>Reserved</span></div><div class="stat"><b>${count("sold")}</b><span>Sold</span></div><div class="stat"><b>${views.toLocaleString()}</b><span>Total views</span></div></div>
- <h2>Products</h2>
- <div class="tw"><table><thead><tr><th>Product</th><th>Price</th><th>Views</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No listings yet. <a href="#/post">Add your first product</a></td></tr>'}</tbody></table></div>
- <h2>Shop details</h2>
- <form class="card fl" data-form="shopInfo" data-id="${esc(s.id)}">
-  <div class="fl" style="grid-template-columns:1fr 1fr"><div class="fld"><label>Shop name</label><input name="name" required maxlength="100" value="${esc(s.name)}"></div><div class="fld"><label>Neighborhood</label><input name="nb" maxlength="80" value="${esc(s.neighborhood||"")}"></div></div>
-  <div class="fl" style="grid-template-columns:1fr 1fr"><div class="fld"><label>Phone (for buyers)</label><input name="phone" inputmode="tel" value="${esc(s.phone_e164||"")}"></div><div class="fld"><label>Telegram username</label><input name="tg" maxlength="33" value="${esc(tg(String(s.telegram_url||"").split("/").pop()))}"></div></div>
-  <div class="fld"><label>Address</label><input name="addr" maxlength="200" value="${esc(s.address_text||"")}"></div>
-  <div class="fld"><label>About the shop</label><textarea name="desc" maxlength="800">${esc(s.description||"")}</textarea></div>
-  <div class="row end"><button class="btn pri">Save details</button></div>
- </form>`);
-};
+      async function pageHome() {
+        var c = S.site;
+        var bg = safeHttps(c.banner_image);
+        var heroStyle = bg ? ' style="background-image:linear-gradient(90deg,rgba(11,15,23,.92),rgba(11,15,23,.55)),url(\'' + esc(encodeURI(bg).replace(/'/g, "%27")) + '\')"' : '';
+        app.innerHTML = skeleton();
+        var r = await Promise.all([
+          sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
+            .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(12),
+          sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(8)
+        ]);
+        var prods = r[0].data || [], shops = r[1].data || [];
+        var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        var cats = S.cats.map(function (x) {
+          return '<a class="cat" href="#/explore/' + esc(x.id) + '"><span>' + esc(x.icon || "📦") + '</span><small>' + esc(x.name) + '</small></a>';
+        }).join("");
+        app.innerHTML =
+          (c.announcement ? '<div class="notice">📢 ' + esc(c.announcement) + '</div>' : '') +
+          '<section class="hero hero-' + esc(c.banner_size || "small") + '"' + heroStyle + '>' +
+            '<div class="hero-top">' + joinButton("tgjoin sm") + '</div>' +
+            '<h1>' + esc(c.hero_title) + '</h1><p>' + esc(c.hero_text) + '</p>' +
+            '<div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn" href="#/shops">Shops</a></div>' +
+          '</section>' +
+          '<div class="row between sellrow"><span class="sub">Have something to sell?</span><a class="btn pri sm" href="#/sell">＋ ' + esc(c.sell_label || "Sell") + '</a></div>' +
+          '<h2>Categories</h2><div class="cats">' + (cats || '<p class="sub">No categories yet.</p>') + '</div>' +
+          '<h2>Verified and active shops</h2><div class="stack">' + (shops.map(shopCard).join("") || '<div class="empty">No shops yet. <a href="#/account/shop">Register your shop</a></div>') + '</div>' +
+          '<h2>Latest listings</h2><div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. Be the first to sell something.</div>') + '</div>';
+      }
 
-/* ===== Banner settings ===== */
-const heroBg=()=>{const u=siteCfg().bannerImage;return(u&&/^https:\/\//.test(u))?`background-image:linear-gradient(90deg,rgba(67,20,7,.88),rgba(67,20,7,.45)),url('${encodeURI(u).replace(/'/g,"%27")}');background-size:cover;background-position:center`:""};
-const BANNER_SIZES=[["small","Small"],["medium","Medium"],["large","Large"]];
+      async function pageExplore(catId) {
+        app.innerHTML = skeleton();
+        var q = sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
+          .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(120);
+        if (catId) q = q.eq("category_id", catId);
+        var r = await q;
+        var prods = r.data || [];
+        var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        var chips = '<a class="chip ' + (!catId ? 'on' : '') + '" href="#/explore">All</a>' + S.cats.map(function (x) {
+          return '<a class="chip ' + (catId === x.id ? 'on' : '') + '" href="#/explore/' + esc(x.id) + '">' + esc(x.icon || "") + ' ' + esc(x.name) + '</a>';
+        }).join("");
+        app.innerHTML = '<h1 class="t">Explore</h1>' +
+          '<input id="search" class="search" type="search" placeholder="Search products" autocomplete="off">' +
+          '<div class="chips">' + chips + '</div>' +
+          '<div id="grid" class="grid" style="margin-top:12px">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No products here yet.</div>') + '</div>';
+        var input = $("#search");
+        input.addEventListener("input", function () {
+          var term = input.value.trim().toLowerCase();
+          var out = prods.filter(function (p) {
+            return !term || (p.title + " " + (p.neighborhood || "")).toLowerCase().indexOf(term) !== -1;
+          }).map(function (p) { return prodCard(p, map); }).join("");
+          $("#grid").innerHTML = out || '<div class="empty">No matching products.</div>';
+        });
+      }
 
-/* ===== Admin: site content, banner and announcements ===== */
-async function siteAdminV2(){
- const {data}=await sb.from("platform_settings").select("setting_value").eq("setting_key","site_content").maybeSingle();
- const c={...SITE_DEFAULTS,...(data?.setting_value||{})};const ff={...SITE_DEFAULTS.features,...(c.features||{})};
- const anns=(c.announcements||[]).map(a=>`${a.title} | ${a.text||""}`).join("\n");
- $("#adm").innerHTML=`<p class="sub">Changes apply to visitors after you save.</p>
- <form class="card fl" data-form="siteSave" style="max-width:720px">
-  <h3 style="margin:0">Home banner</h3>
-  <div class="fl" style="grid-template-columns:1fr 1fr"><div class="fld"><label>Banner size</label><select name="banner">${BANNER_SIZES.map(([k,l])=>`<option value="${k}" ${(c.banner||"small")===k?"selected":""}>${l}</option>`).join("")}</select></div><div class="fld"><label>Banner image (optional, https link)</label><input name="bannerImage" maxlength="300" value="${esc(c.bannerImage||"")}"></div></div>
-  <div class="fld"><label>Banner title</label><input name="heroTitle" maxlength="90" value="${esc(c.heroTitle)}"></div>
-  <div class="fld"><label>Banner text</label><textarea name="heroText" maxlength="240">${esc(c.heroText)}</textarea></div>
-  <div class="fld"><label>Sell button label</label><input name="sellLabel" maxlength="40" value="${esc(c.sellLabel)}"></div>
-  <div class="fld"><label>Announcement bar on home (empty = hidden)</label><input name="announcement" maxlength="160" value="${esc(c.announcement)}"></div>
-  <div class="fld"><label>Announcements for My Account (one per line: Title | text, up to 10)</label><textarea name="announcements" maxlength="3000">${esc(anns)}</textarea></div>
-  <h3 style="margin:8px 0 0">Features on or off</h3>
-  <div class="admin-control-grid">${FEATURE_LABELS.map(([k,l])=>`<label class="admin-control"><span><strong>${esc(l)}</strong><small>${esc(k)}</small></span><input type="checkbox" class="toggle" name="f_${k}" ${ff[k]?"checked":""}></label>`).join("")}</div>
-  <div class="row end"><button class="btn pri">Save</button></div>
- </form>`;
-}
-F.siteSave=async f=>{const v=Object.fromEntries(new FormData(f));
- const bi=cleanText(v.bannerImage,300);
- if(bi&&!/^https:\/\//.test(bi))return toast("The banner image link must start with https://",1);
- const features={};FEATURE_LABELS.forEach(([k])=>{features[k]=!!v["f_"+k]});
- const announcements=String(v.announcements||"").split("\n").map(l=>l.split("|")).filter(p=>p[0]&&p[0].trim()).slice(0,10).map(p=>({title:cleanText(p[0],80),text:cleanText(p[1]||"",300)}));
- const val={banner:["small","medium","large"].includes(v.banner)?v.banner:"small",bannerImage:bi,heroTitle:cleanText(v.heroTitle,90),heroText:cleanText(v.heroText,240),sellLabel:cleanText(v.sellLabel,40)||"Sell something",announcement:cleanText(v.announcement,160),announcements,features};
- if(!await sure("Publish these changes to all visitors?"))return;
- const {error}=await sb.rpc("admin_set_setting",{p_key:"site_content",p_value:val});if(error)return fail("site",error);
- toast("Saved.");await loadPublic();chrome();route()};
+      async function pageProduct(id) {
+        var r = await sb.from("products").select("*,product_images(storage_path,display_order)").eq("id", id).maybeSingle();
+        var p = r.data;
+        if (!p || p.moderation !== "approved" || p.deleted_at) return notFound();
+        sb.rpc("record_view", { p_product: id }).then(function () {}, function () {});
+        var shops = await shopMapFor([p.shop_id]);
+        var sh = shops[p.shop_id];
+        var pic = photoUrl(p);
+        var contact = S.user
+          ? '<button class="btn pri" data-act="contact" data-kind="product" data-id="' + esc(p.id) + '">📞 Show contact</button>'
+          : '<button class="btn pri" data-act="signin">Sign in to see contact</button>';
+        app.innerHTML =
+          '<a class="back" href="#/explore">← Back</a>' +
+          '<section class="card">' +
+            '<div class="pbig">' + (pic ? '<img alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') + '</div>' +
+            '<h1 class="t" style="font-size:22px">' + esc(p.title) + '</h1>' +
+            '<div class="pprice big">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + ' <span class="sub">' + esc(p.pricing) + '</span></div>' +
+            '<p class="sub">' + esc(availLabel(p.availability)) + ' · ' + esc(p.condition.replace(/_/g, " ")) + ' · 📍 ' + esc(p.neighborhood) + '</p>' +
+            (p.description ? '<p style="white-space:pre-wrap">' + esc(p.description) + '</p>' : '') +
+            (sh ? '<p>Sold by <a href="#/shop/' + esc(sh.id) + '"><b>' + esc(sh.name) + '</b></a> ' + badgeHtml(sh) + '</p>' : '') +
+            '<div class="row" style="margin-top:12px">' + contact + '</div>' +
+          '</section>';
+      }
 
-/* ===== My Account: profile, shops, listings, favorites, announcements, packages ===== */
-const tryList=(p)=>p.then(x=>x,()=>({data:null,error:true}));
-R.profile=async()=>{
- if(!S.user){V(`<div class="empty">Sign in to see your account.<br><br><button class="btn pri" data-act="login">Sign in with Google</button></div>`);return}
- V(sk(3));
- const uid=S.user.id,p=S.profile||{};
- const [shops,prods]=await Promise.all([
-  sb.from("shops").select("*").eq("owner_id",uid).order("created_at",{ascending:false}).then(x=>x,()=>({data:[]})),
-  sb.from("products").select("id,title,price_etb,availability,shop_id,view_count").eq("seller_id",uid).is("deleted_at",null).order("published_at",{ascending:false}).limit(50).then(x=>x,()=>({data:[]}))
- ]);
- const ann=siteCfg().announcements||[],mine=shops.data||[],items=prods.data||[];
- V(`<h1 class="t">My Account</h1>
- <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="av">${esc((p.full_name||S.user.email||"M").charAt(0).toUpperCase())}</div>
-  <div style="flex:1;min-width:0"><b>${esc(p.full_name||"Member")}</b> <span class="bd">${esc(p.active_role==="seller"?"Seller":"Buyer")}</span><div class="sub" style="margin:2px 0 0">${esc(S.user.email||"")}</div></div></div>
- ${roleBox()}
- ${ann.length?`<h2>Announcements</h2><div class="acct-list">${ann.map(a=>`<div class="ann"><b>${esc(a.title)}</b>${a.text?`<div class="sub" style="margin:2px 0 0">${esc(a.text)}</div>`:""}</div>`).join("")}</div>`:""}
- <h2>My shops</h2>
- ${mine.length?mine.map(x=>`<div class="card" style="margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><b>${esc(x.name)}</b> ${tierBadge(x)}<div class="sub" style="margin:2px 0 0">${esc(x.neighborhood||"Dire Dawa")} · ${esc(x.shop_status||"active")}</div></div><a class="btn sm pri" href="#/manage/${esc(x.id)}">Manage</a></div>`).join(""):`<div class="empty">You have no shop yet.</div>`}
- <div class="row" style="margin-top:8px"><button class="btn" data-act="newshop">＋ Open a shop</button></div>
- <h2>My listings</h2>
- ${items.length?items.map(x=>`<div class="card" style="margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><b>${esc(x.title)}</b><div class="sub" style="margin:2px 0 0">${money(x.price_etb)} · ${badge(x.availability)} · 👁 ${Number(x.view_count||0)}</div></div>${x.shop_id?`<a class="btn sm" href="#/manage/${esc(x.shop_id)}">Manage</a>`:""}</div>`).join(""):`<div class="empty">No listings yet. <a href="#/post">Post your first product</a></div>`}
- <h2>Profile</h2>
- <form class="card fl" data-form="acctProfile"><div class="fld"><label>Full name</label><input name="n" required minlength="2" maxlength="100" value="${esc(p.full_name||"")}"></div><div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(tg(p.telegram_username||""))}"></div><div class="row end"><button class="btn pri">Save profile</button></div></form>`)};
+      async function pageShops() {
+        app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
+          '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' + skeleton();
+        var r = await sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(100);
+        var list = (r.data || []).slice().sort(function (a, b) { return (badgeOpen(b) ? 1 : 0) - (badgeOpen(a) ? 1 : 0); });
+        app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
+          '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' +
+          '<div class="stack" style="margin-top:12px">' + (list.map(shopCard).join("") || '<div class="empty">No shops yet.</div>') + '</div>';
+      }
 
-const fmtOrderDate=d=>new Date(d).toLocaleDateString();
-const R_profileForm=()=>`<form class="fl" data-form="acctProfile" style="margin-top:8px"><div class="fld"><label>Full name</label><input name="n" required minlength="2" maxlength="100" value="${esc(S.profile?.full_name||"")}"></div><div class="fld"><label>Telegram username</label><input name="t" maxlength="33" value="${esc(tg(S.profile?.telegram_username||""))}"></div><div class="row end"><button class="btn pri">Save profile</button></div></form>`;
-F.acctProfile=async f=>{const v=Object.fromEntries(new FormData(f));const name=cleanText(v.n,100);if(name.length<2)return toast("Enter your name.",1);
- const {error}=await sb.from("profiles").update({full_name:name,telegram_username:tg(v.t)||null}).eq("id",S.user.id);if(error)return fail("profile",error);
- S.profile={...(S.profile||{}),full_name:name,telegram_username:tg(v.t)||null};toast("Profile saved.");route()};
+      async function pageShop(id) {
+        var r = await sb.from("shops").select("id,name,description,neighborhood,address_text,verified_until,owner_id,status,telegram_username").eq("id", id).maybeSingle();
+        var s = r.data;
+        if (!s || s.status !== "active") return notFound();
+        var ps = await sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
+          .eq("shop_id", id).is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(60);
+        var mine = S.user && S.user.id === s.owner_id;
+        var contact = S.user
+          ? '<button class="btn pri" data-act="contact" data-kind="shop" data-id="' + esc(s.id) + '">📞 Show contact</button>'
+          : '<button class="btn pri" data-act="signin">Sign in to see contact</button>';
+        var map = {}; map[s.id] = s;
+        app.innerHTML =
+          '<a class="back" href="#/shops">← Shops</a>' +
+          '<section class="card">' +
+            '<div class="row"><div class="av big">' + esc(s.name.charAt(0).toUpperCase()) + '</div>' +
+            '<div><h1 class="t" style="margin:0;font-size:22px">' + esc(s.name) + '</h1><div style="margin-top:4px">' + badgeHtml(s) + '</div></div></div>' +
+            (s.description ? '<p style="white-space:pre-wrap;margin-top:12px">' + esc(s.description) + '</p>' : '') +
+            '<p class="sub">📍 ' + esc(s.neighborhood || "Dire Dawa") + (s.address_text ? ' · ' + esc(s.address_text) : '') + '</p>' +
+            '<div class="row" style="margin-top:10px">' + contact +
+              (tgLink(s.telegram_username) ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tgLink(s.telegram_username)) + '">Telegram</a>' : '') +
+              (mine ? '<a class="btn" href="#/account/shop">Manage my shop</a>' : '') +
+            '</div>' +
+          '</section>' +
+          '<h2>Products</h2><div class="grid">' + ((ps.data || []).map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No active listings yet.</div>') + '</div>';
+      }
 
-/* ===== Privacy helpers: contact details are shown only on request, to signed-in users ===== */
-async function pubProfile(id){
- let r=await sb.from("profiles_public").select("full_name,telegram_username").eq("id",id).maybeSingle();
- if(r.error)r=await sb.from("profiles").select("full_name,telegram_username").eq("id",id).maybeSingle();
- return r;
-}
-async function pubProfiles(ids){
- let r=await sb.from("profiles_public").select("id,full_name,telegram_username").in("id",ids);
- if(r.error)r=await sb.from("profiles").select("id,full_name,telegram_username").in("id",ids);
- return r;
-}
-const pubShops=()=>sb.from("shops_public").select("*").order("created_at",{ascending:false}).limit(60).then(r=>r.error?sb.from("shops").select("*").order("created_at",{ascending:false}).limit(60):r);
-async function getContact(kind,id){
- if(!S.user||!sb)return {};
- const {data,error}=await sb.rpc("get_contact",{p_kind:kind,p_id:id});
- if(error)return {error};
- return {phone:data?.phone||null,telegram:data?.telegram||null};
-}
-Object.assign(A,{
- showContact:async d=>{if(!S.user)return A.login();const c=await getContact(d.kind,d.id);
-  if(c.error)return toast("Coming soon. Contact sharing opens shortly.",1);
-  modal(`<h3>Contact</h3><p>${c.phone?`📞 <a href="${safeTel(c.phone)}">${esc(c.phone)}</a>`:"No phone number listed."}</p>${c.telegram?`<p>💬 <a target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tg(c.telegram))}">@${esc(tg(c.telegram))}</a></p>`:""}<div class="row end"><button class="btn" data-act="no">Close</button></div>`)},
- setTier:async d=>{const {error}=await sb.rpc("admin_set_shop_tier",{p_id:d.id,p_tier:Number(d.t)});if(error)return fail("tier",error);toast("Tier updated.");route()},
- boostShop:async d=>{const {error}=await sb.rpc("admin_boost_shop",{p_id:d.id,p_days:Number(d.days)});if(error)return fail("boost",error);toast(Number(d.days)>0?"Shop boosted.":"Boost removed.");route()}
-});
-async function shopTiersAdmin(){
- const {data,error}=await sb.from("shops").select("id,name,tier,boost_until,verification_status,shop_status").order("created_at",{ascending:false}).limit(100);
- if(error){$("#adm").innerHTML='<div class="card">Coming soon. Shop tiers open shortly.</div>';return}
- const boosted=b=>b&&new Date(b)>new Date();
- $("#adm").innerHTML=`<p class="sub">Tier 0 = none, 1 Starter, 2 Growth, 3 Elite. Boosted shops are shown first.</p>
- <div class="tw"><table><thead><tr><th>Shop</th><th>Verification</th><th>Tier</th><th>Boost</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${badge(x.verification_status)}</td><td>${[0,1,2,3].map(t=>`<button class="btn sm ${Number(x.tier||0)===t?"pri":""}" data-act="setTier" data-id="${esc(x.id)}" data-t="${t}">${t}</button>`).join(" ")}</td><td>${boosted(x.boost_until)?`<span class="bd ok">Boosted</span> <button class="btn sm" data-act="boostShop" data-id="${esc(x.id)}" data-days="0">Remove</button>`:`<button class="btn sm" data-act="boostShop" data-id="${esc(x.id)}" data-days="7">Boost 7 days</button> <button class="btn sm" data-act="boostShop" data-id="${esc(x.id)}" data-days="30">30 days</button>`}</td></tr>`).join("")||'<tr><td colspan="4">No shops yet.</td></tr>'}</tbody></table></div>`;
-}
-</script>
+      async function pageChannel() {
+        var r = await sb.from("announcements").select("id,kind,title,body,link_url,pinned,created_at")
+          .eq("is_published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(50);
+        var kinds = { announcement: "Announcement", promotion: "Promotion", badge_offer: "Verified badge", news: "News" };
+        app.innerHTML = '<h1 class="t">Official channel</h1>' +
+          '<p class="sub">Updates, offers and verified-badge news from the DireGebeya team.</p>' +
+          '<div class="row" style="margin:10px 0 14px">' + joinButton("tgjoin") + '</div>' +
+          '<div class="stack">' + ((r.data || []).map(function (a) {
+            var link = safeHttps(a.link_url);
+            return '<article class="card"><div class="row between"><span class="kind">' + esc(kinds[a.kind] || "Post") + '</span>' +
+              '<span class="sub" style="margin:0">' + (a.pinned ? '📌 ' : '') + ago(a.created_at) + '</span></div>' +
+              '<h3 style="margin:8px 0 4px">' + esc(a.title) + '</h3>' +
+              (a.body ? '<p style="white-space:pre-wrap;margin:0">' + esc(a.body) + '</p>' : '') +
+              (link ? '<p style="margin:10px 0 0"><a class="btn sm" target="_blank" rel="noopener noreferrer" href="' + esc(link) + '">Open link</a></p>' : '') +
+              '</article>';
+          }).join("") || '<div class="empty">No posts yet. Join the channel to get updates first.</div>') + '</div>';
+      }
+
+      async function pageSell() {
+        if (!S.user) return (app.innerHTML = '<h1 class="t">Sell</h1>' + signedOutBox("Sign in with Google to post a product."));
+        if (needsPhone()) { profileModal(true); return (app.innerHTML = '<div class="empty">Add your phone number to continue.</div>'); }
+        var shops = await sb.from("shops").select("id,name,status").eq("owner_id", S.user.id);
+        var mine = (shops.data || []).filter(function (s) { return s.status === "active"; });
+        var cats = S.cats.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join("");
+        app.innerHTML = '<a class="back" href="#/account">← My Account</a><h1 class="t">Post a product</h1>' +
+          '<form class="card fl" data-form="product" style="margin-top:10px">' +
+            '<div class="fld"><label>Title</label><input name="title" required maxlength="140"></div>' +
+            '<div class="two"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" placeholder="e.g. 12500"></div>' +
+              '<div class="fld"><label>Pricing</label><select name="pricing"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div></div>' +
+            '<div class="two"><div class="fld"><label>Category</label><select name="category" required><option value="">Choose</option>' + cats + '</select></div>' +
+              '<div class="fld"><label>Condition</label><select name="condition"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div></div>' +
+            '<div class="two"><div class="fld"><label>Neighborhood</label><input name="neighborhood" required maxlength="80" placeholder="Kezira, Sabian…"></div>' +
+              '<div class="fld"><label>Sell as</label><select name="shop"><option value="">Myself</option>' + mine.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join("") + '</select></div></div>' +
+            '<div class="fld"><label>Description</label><textarea name="description" maxlength="2000"></textarea></div>' +
+            '<div class="fld"><label>Photo</label><input name="photo" type="file" accept="image/*"></div>' +
+            '<div class="row end"><button class="btn pri">Publish</button></div>' +
+          '</form>';
+      }
+
+      async function pageAccount() {
+        if (!S.user) return (app.innerHTML = '<h1 class="t">My Account</h1>' + signedOutBox("Sign in with Google to post products, register a shop and manage your account."));
+        app.innerHTML = skeleton();
+        var uid = S.user.id;
+        var r = await Promise.all([
+          sb.from("shops").select("id,name,status,verified_until,neighborhood").eq("owner_id", uid).maybeSingle(),
+          sb.from("products").select("id,title,price_etb,availability,pricing,moderation,deleted_at,shop_id").eq("seller_id", uid).is("deleted_at", null).order("created_at", { ascending: false }).limit(100)
+        ]);
+        var shop = r[0].data, prods = r[1].data || [];
+        var suspended = S.profile && S.profile.is_suspended;
+        var shopBlock;
+        if (!shop) {
+          shopBlock = '<div class="card"><p class="sub">You do not have a shop yet. A shop shows your name and contact on the Shops page after review.</p>' +
+            '<button class="btn pri" data-act="registerShop">＋ Register your shop</button></div>';
+        } else {
+          shopBlock = '<div class="card">' +
+            '<div class="row between"><div><b>' + esc(shop.name) + '</b> ' + badgeHtml(shop) + '</div>' + statusPill(shop.status) + '</div>' +
+            '<p class="sub">' + (shop.status === "pending" ? "Waiting for review by the team. It will appear on the Shops page once approved." :
+              shop.status === "suspended" ? "This shop is suspended. Contact the team on the official channel." :
+              "Your shop is live.") + '</p>' +
+            '<div class="row"><button class="btn sm" data-act="editShop">Edit shop</button>' +
+              '<a class="btn sm" href="#/shop/' + esc(shop.id) + '">View storefront</a></div>' +
+            '<div id="badgeBox">' + skeleton() + '</div></div>';
+        }
+        var prodRows = prods.map(function (p) {
+          var others = ["available", "reserved", "sold", "not_available"].filter(function (a) { return a !== p.availability; });
+          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(p.title) + '</b>' +
+            '<div class="sub">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + ' · ' + esc(availLabel(p.availability)) + (p.moderation === "hidden" ? ' · hidden by team' : '') + '</div></div></div>' +
+            '<div class="row" style="margin-top:8px">' +
+              others.map(function (a) { return '<button class="btn sm" data-act="setStatus" data-id="' + esc(p.id) + '" data-v="' + esc(a) + '">' + esc(a.replace(/_/g, " ")) + '</button>'; }).join("") +
+              '<button class="btn sm" data-act="editProduct" data-id="' + esc(p.id) + '">Edit</button>' +
+              '<button class="btn sm danger" data-act="deleteProduct" data-id="' + esc(p.id) + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+        app.innerHTML =
+          '<h1 class="t">My Account</h1>' +
+          (suspended ? '<div class="notice bad">Your account is suspended. Contact the team on the official channel.</div>' : '') +
+          '<section class="card row between">' +
+            '<div style="min-width:0"><b>' + esc((S.profile && S.profile.full_name) || S.user.email || "Member") + '</b>' +
+            '<div class="sub">' + esc(S.user.email || "") + ' · ' + esc((S.profile && S.profile.phone_e164) || "no phone yet") + '</div></div>' +
+            '<div class="row"><button class="btn sm" data-act="editProfile">Edit</button>' + (S.isAdmin ? '<a class="btn sm pri" href="#/admin">Admin</a>' : '') + '</div>' +
+          '</section>' +
+          '<h2>My shop</h2>' + shopBlock +
+          '<h2>My listings</h2>' +
+          '<div class="row" style="margin-bottom:10px"><a class="btn pri sm" href="#/sell">＋ Post a product</a></div>' +
+          '<div class="stack">' + (prodRows || '<div class="empty">No listings yet.</div>') + '</div>' +
+          '<div class="row" style="margin:22px 0"><button class="btn" data-act="signout">Sign out</button></div>';
+        if (shop) loadBadgeBox(shop);
+      }
+
+      async function loadBadgeBox(shop) {
+        var box = $("#badgeBox");
+        if (!box) return;
+        var pk = await sb.from("badge_packages").select("id,name,price_etb,duration_days,description").eq("is_active", true).order("sort_order");
+        var rq = await sb.from("badge_requests").select("id,package_name,amount_etb,method,reference,status,admin_note,created_at").eq("shop_id", shop.id).order("created_at", { ascending: false }).limit(10);
+        var packs = (pk.data || []).map(function (p) {
+          return '<div class="pkg"><div class="row between"><b>' + esc(p.name) + '</b><b>' + money(p.price_etb) + '</b></div>' +
+            '<div class="sub">' + esc(p.duration_days) + ' days of verified badge' + (p.description ? ' · ' + esc(p.description) : '') + '</div>' +
+            (badgeOpen(shop) ? '' : '<button class="btn sm pri" style="margin-top:8px" data-act="buyBadge" data-id="' + esc(p.id) + '" data-shop="' + esc(shop.id) + '">Get verified</button>') + '</div>';
+        }).join("") || '<p class="sub">No badge packages are open right now.</p>';
+        var reqs = (rq.data || []).map(function (x) {
+          return '<div class="row between sub" style="padding:6px 0;border-top:1px solid var(--ln)"><span>' + esc(x.package_name) + ' · ' + esc(x.reference) + ' · ' + dateStr(x.created_at) + (x.admin_note ? ' — ' + esc(x.admin_note) : '') + '</span>' + statusPill(x.status === "approved" ? "active" : x.status === "rejected" ? "suspended" : "pending") + '</div>';
+        }).join("");
+        box.innerHTML = '<h3 style="margin:14px 0 8px;font-size:15px">Verified badge</h3>' +
+          '<div class="notice">' + esc(S.site.payment_instructions) + '</div>' +
+          '<div class="stack">' + packs + '</div>' +
+          (reqs ? '<h3 style="margin:14px 0 4px;font-size:14px">Your requests</h3>' + reqs : '');
+      }
+
+      var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badge requests"], ["shops", "Shops"], ["products", "Products"], ["users", "Users"], ["channel", "Channel"], ["packages", "Badge prices"], ["categories", "Categories"], ["settings", "Settings"]];
+      async function pageAdmin(section) {
+        if (!S.isAdmin) return (app.innerHTML = '<div class="empty">Admin only.</div>');
+        section = section || "dashboard";
+        var tabs = '<div class="tabs">' + ADMIN_TABS.map(function (t) {
+          return '<a href="#/admin/' + t[0] + '" class="' + (section === t[0] ? "on" : "") + '">' + t[1] + '</a>';
+        }).join("") + '</div>';
+        app.innerHTML = '<h1 class="t">Admin</h1>' + tabs + '<div id="adm">' + skeleton() + '</div>';
+        var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
+        await fn();
+      }
+      function admBox(html) { var el = $("#adm"); if (el) el.innerHTML = html; }
+
+      async function adminDashboard() {
+        var r = await sb.rpc("admin_stats");
+        if (r.error) return fail(r.error);
+        var d = r.data || {};
+        var cards = [["Users", d.users], ["Active shops", d.shops_active], ["Pending shops", d.shops_pending], ["Verified shops", d.shops_verified],
+          ["Live products", d.products_live], ["Badge requests waiting", d.badge_pending], ["Badges approved", d.badge_approved], ["Badge revenue (ETB)", money(d.revenue_etb)]];
+        admBox('<div class="stats">' + cards.map(function (c) { return '<div class="stat"><b>' + esc(c[1] == null ? 0 : c[1]) + '</b><span>' + esc(c[0]) + '</span></div>'; }).join("") + '</div>');
+      }
+
+      async function adminBadges() {
+        var r = await sb.rpc("admin_list_badge_requests");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (x) {
+          var actions = x.status === "pending"
+            ? '<button class="btn sm pri" data-act="reviewBadge" data-id="' + esc(x.id) + '" data-ok="1">Approve</button> <button class="btn sm danger" data-act="reviewBadge" data-id="' + esc(x.id) + '" data-ok="0">Reject</button>'
+            : statusPill(x.status === "approved" ? "active" : "suspended");
+          return '<article class="card"><div class="row between"><div><b>' + esc(x.shop_name) + '</b> · ' + esc(x.package_name) + '</div>' + actions + '</div>' +
+            '<div class="sub">' + money(x.amount_etb) + ' · ' + esc(x.duration_days) + ' days · ' + esc(x.method) + ' · ref <b>' + esc(x.reference) + '</b> · ' + dateStr(x.created_at) + '</div></article>';
+        }).join("");
+        admBox('<p class="sub">Check each reference against your payment account before you approve.</p><div class="stack">' + (rows || '<div class="empty">No badge requests yet.</div>') + '</div>');
+      }
+
+      async function adminShops() {
+        var r = await sb.rpc("admin_list_shops");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (s) {
+          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(s.name) + '</b> ' + badgeHtml(s) + ' ' + statusPill(s.status) +
+            '<div class="sub">' + esc(s.neighborhood || "") + ' · phone ' + esc(s.phone_e164) + '</div></div></div>' +
+            '<div class="row" style="margin-top:8px">' +
+              (s.status !== "active" ? '<button class="btn sm pri" data-act="shopStatus" data-id="' + esc(s.id) + '" data-v="active">Approve</button>' : '') +
+              (s.status !== "suspended" ? '<button class="btn sm danger" data-act="shopStatus" data-id="' + esc(s.id) + '" data-v="suspended">Suspend</button>' : '') +
+              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="365">Badge 1 year</button>' +
+              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="0">Remove badge</button>' +
+            '</div></article>';
+        }).join("");
+        admBox('<div class="stack">' + (rows || '<div class="empty">No shops yet.</div>') + '</div>');
+      }
+
+      async function adminProducts() {
+        var r = await sb.from("products").select("id,title,price_etb,availability,moderation,deleted_at,created_at").order("created_at", { ascending: false }).limit(150);
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (p) {
+          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(p.title) + '</b><div class="sub">' + money(p.price_etb) + ' · ' + esc(availLabel(p.availability)) + ' · ' + esc(p.moderation) + (p.deleted_at ? ' · deleted by owner' : '') + '</div></div></div>' +
+            '<div class="row" style="margin-top:8px">' +
+              (p.moderation === "approved" ? '<button class="btn sm danger" data-act="modProduct" data-id="' + esc(p.id) + '" data-v="hidden">Hide</button>' : '<button class="btn sm pri" data-act="modProduct" data-id="' + esc(p.id) + '" data-v="approved">Show</button>') +
+              '<button class="btn sm danger" data-act="adminDeleteProduct" data-id="' + esc(p.id) + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+        admBox('<div class="stack">' + (rows || '<div class="empty">No listings.</div>') + '</div>');
+      }
+
+      async function adminUsers() {
+        var r = await sb.rpc("admin_list_profiles");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (u) {
+          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(u.full_name || "No name") + '</b>' +
+            '<div class="sub">' + esc(u.phone_e164 || "no phone") + ' · joined ' + dateStr(u.created_at) + '</div></div>' +
+            (u.id === (S.user && S.user.id) ? '<span class="sub">You</span>' :
+              u.is_suspended ? '<button class="btn sm" data-act="suspendUser" data-id="' + esc(u.id) + '" data-v="0">Reactivate</button>' :
+              '<button class="btn sm danger" data-act="suspendUser" data-id="' + esc(u.id) + '" data-v="1">Suspend</button>') +
+            '</div></article>';
+        }).join("");
+        admBox('<div class="stack">' + (rows || '<div class="empty">No users yet.</div>') + '</div>');
+      }
+
+      async function adminChannel() {
+        var r = await sb.from("announcements").select("*").order("created_at", { ascending: false }).limit(100);
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (a) {
+          return '<article class="card"><div class="row between"><div><b>' + esc(a.title) + '</b> <span class="kind">' + esc(a.kind) + '</span> ' +
+            (a.is_published ? '<span class="bd ok">published</span>' : '<span class="bd">draft</span>') + (a.pinned ? ' <span class="bd wn">pinned</span>' : '') + '</div></div>' +
+            '<div class="row" style="margin-top:8px">' +
+              '<button class="btn sm" data-act="postToggle" data-id="' + esc(a.id) + '" data-field="is_published" data-v="' + (a.is_published ? "0" : "1") + '">' + (a.is_published ? "Unpublish" : "Publish") + '</button>' +
+              '<button class="btn sm" data-act="postToggle" data-id="' + esc(a.id) + '" data-field="pinned" data-v="' + (a.pinned ? "0" : "1") + '">' + (a.pinned ? "Unpin" : "Pin") + '</button>' +
+              '<button class="btn sm danger" data-act="postDelete" data-id="' + esc(a.id) + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+        admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPost">＋ New channel post</button></div>' +
+          '<p class="sub">Use posts to promote verified badges, offers and news. Nothing goes public until you press Publish.</p>' +
+          '<div class="stack" style="margin-top:10px">' + (rows || '<div class="empty">No posts yet.</div>') + '</div>');
+      }
+
+      async function adminPackages() {
+        var r = await sb.from("badge_packages").select("*").order("sort_order");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (p) {
+          return '<article class="card"><div class="row between"><div><b>' + esc(p.name) + '</b> · ' + money(p.price_etb) + ' · ' + esc(p.duration_days) + ' days ' +
+            (p.is_active ? '<span class="bd ok">on sale</span>' : '<span class="bd">off</span>') + '</div>' +
+            '<div class="row"><button class="btn sm" data-act="editPackage" data-id="' + esc(p.id) + '">Edit</button>' +
+            '<button class="btn sm danger" data-act="deletePackage" data-id="' + esc(p.id) + '">Delete</button></div></div></article>';
+        }).join("");
+        admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPackage">＋ New badge package</button></div>' +
+          '<div class="stack">' + (rows || '<div class="empty">No packages yet. Add your prices here; nothing is set for you.</div>') + '</div>');
+      }
+
+      async function adminCategories() {
+        var r = await sb.from("categories").select("*").order("sort_order");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (c) {
+          return '<article class="card"><div class="row between"><div><b>' + esc(c.icon || "") + ' ' + esc(c.name) + '</b> <span class="sub">order ' + esc(c.sort_order) + '</span> ' +
+            (c.is_active ? '<span class="bd ok">shown</span>' : '<span class="bd">hidden</span>') + '</div>' +
+            '<div class="row"><button class="btn sm" data-act="editCategory" data-id="' + esc(c.id) + '">Edit</button>' +
+            '<button class="btn sm" data-act="toggleCategory" data-id="' + esc(c.id) + '" data-v="' + (c.is_active ? "0" : "1") + '">' + (c.is_active ? "Hide" : "Show") + '</button></div></div></article>';
+        }).join("");
+        admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newCategory">＋ New category</button></div>' +
+          '<div class="stack">' + (rows || '<div class="empty">No categories yet.</div>') + '</div>');
+      }
+
+      async function adminSettings() {
+        var s = S.site;
+        admBox('<form class="card fl" data-form="siteSettings">' +
+          '<div class="fld"><label>Telegram channel handle (without @)</label><input name="telegram_handle" maxlength="32" value="' + esc(s.telegram_handle) + '"></div>' +
+          '<div class="fld"><label>Banner title</label><input name="hero_title" maxlength="90" value="' + esc(s.hero_title) + '"></div>' +
+          '<div class="fld"><label>Banner text</label><textarea name="hero_text" maxlength="240">' + esc(s.hero_text) + '</textarea></div>' +
+          '<div class="two"><div class="fld"><label>Banner size</label><select name="banner_size">' +
+            ["small", "medium", "large"].map(function (k) { return '<option value="' + k + '"' + (s.banner_size === k ? ' selected' : '') + '>' + k + '</option>'; }).join("") + '</select></div>' +
+            '<div class="fld"><label>Banner image link (https)</label><input name="banner_image" maxlength="300" value="' + esc(s.banner_image) + '"></div></div>' +
+          '<div class="two"><div class="fld"><label>Sell button label</label><input name="sell_label" maxlength="40" value="' + esc(s.sell_label) + '"></div>' +
+            '<div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="' + esc(s.announcement) + '"></div></div>' +
+          '<div class="fld"><label>Payment instructions for badge buyers</label><textarea name="payment_instructions" maxlength="800">' + esc(s.payment_instructions) + '</textarea></div>' +
+          '<div class="row end"><button class="btn pri">Save settings</button></div></form>');
+      }
+
+      function profileModal(required) {
+        var p = S.profile || {};
+        modal('<h3>' + (required ? 'Complete your profile' : 'Edit profile') + '</h3><p class="sub">Buyers and sellers use this to contact you.</p>' +
+          '<form class="fl" data-form="profile" style="margin-top:10px">' +
+            '<div class="fld"><label>Full name</label><input name="name" required minlength="2" maxlength="100" value="' + esc(p.full_name || "") + '"></div>' +
+            '<div class="fld"><label>Phone number</label><input name="phone" type="tel" required placeholder="+2519…" value="' + esc(p.phone_e164 || "") + '"></div>' +
+            '<div class="fld"><label>Telegram username (optional)</label><input name="tg" maxlength="33" value="' + esc(p.telegram_username || "") + '"></div>' +
+            '<div class="row end"><button class="btn pri">Save</button></div></form>');
+      }
+      async function shopModal() {
+        var r = await sb.rpc("get_my_shop");
+        var s = r.data;
+        if (s && s.status === "suspended") return toast("Your shop is suspended.", true);
+        if (needsPhone()) return profileModal(true);
+        modal('<h3>' + (s ? "Edit your shop" : "Register your shop") + '</h3><p class="sub">' +
+          (s ? "Changes to your details are saved immediately." : "The team reviews new shops before they go live.") + '</p>' +
+          '<form class="fl" data-form="shop" style="margin-top:10px">' +
+            '<div class="fld"><label>Shop name</label><input name="name" required minlength="2" maxlength="100" value="' + esc(s ? s.name : "") + '"></div>' +
+            '<div class="two"><div class="fld"><label>Neighborhood</label><input name="nb" maxlength="80" value="' + esc(s ? s.neighborhood || "" : "") + '" placeholder="Kezira, Sabian…"></div>' +
+              '<div class="fld"><label>Category</label><select name="category"><option value="">Choose</option>' + S.cats.map(function (c) { return '<option value="' + esc(c.id) + '"' + (s && s.category_id === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join("") + '</select></div></div>' +
+            '<div class="fld"><label>Address (optional)</label><input name="addr" maxlength="200" value="' + esc(s ? s.address_text || "" : "") + '"></div>' +
+            '<div class="fld"><label>Shop phone</label><input name="phone" type="tel" required placeholder="+2519…" value="' + esc(s ? s.phone_e164 || "" : (S.profile && S.profile.phone_e164) || "") + '"></div>' +
+            '<div class="fld"><label>Telegram (optional)</label><input name="tg" maxlength="33" value="' + esc(s ? s.telegram_username || "" : (S.profile && S.profile.telegram_username) || "") + '"></div>' +
+            '<div class="fld"><label>About the shop</label><textarea name="desc" maxlength="800">' + esc(s ? s.description || "" : "") + '</textarea></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">' + (s ? "Save" : "Submit for review") + '</button></div>' +
+          '</form>');
+      }
+      async function editProductModal(id) {
+        var r = await sb.from("products").select("*").eq("id", id).maybeSingle();
+        var p = r.data;
+        if (!p) return toast("Listing not found.", true);
+        modal('<h3>Edit listing</h3><form class="fl" data-form="editProduct" data-id="' + esc(p.id) + '" style="margin-top:10px">' +
+          '<div class="fld"><label>Title</label><input name="title" required maxlength="140" value="' + esc(p.title) + '"></div>' +
+          '<div class="two"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" value="' + esc(p.price_etb) + '"></div>' +
+            '<div class="fld"><label>Pricing</label><select name="pricing">' + ["fixed", "negotiable", "free"].map(function (k) { return '<option value="' + k + '"' + (p.pricing === k ? ' selected' : '') + '>' + k + '</option>'; }).join("") + '</select></div></div>' +
+          '<div class="fld"><label>Description</label><textarea name="description" maxlength="2000">' + esc(p.description || "") + '</textarea></div>' +
+          '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div></form>');
+      }
+
+      var ACT = {
+        signin: function () {
+          sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } })
+            .then(function (r) { if (r.error) fail(r.error); });
+        },
+        signout: async function () { await sb.auth.signOut(); toast("Signed out."); location.hash = "#/home"; },
+        cancel: function () { closeModal(); },
+        yes: function () { var r = window._confirm; window._confirm = null; mb.classList.remove("open"); if (r) r(true); },
+        contact: async function (d) {
+          var r = d.kind === "shop" ? await sb.rpc("contact_for_shop", { p_shop: d.id }) : await sb.rpc("contact_for_product", { p_product: d.id });
+          if (r.error) return fail(r.error);
+          var c = r.data;
+          if (!c) return toast("Contact details are not available.", true);
+          var tg = tgLink(c.telegram);
+          modal('<h3>Contact ' + esc(c.is_shop ? "the shop" : "the seller") + '</h3><p><b>' + esc(c.name || "") + '</b></p>' +
+            (c.phone ? '<p><a class="btn pri" href="' + esc(telUrl(c.phone)) + '">📞 ' + esc(c.phone) + '</a></p>' : '<p class="sub">No phone number listed.</p>') +
+            (tg ? '<p><a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">Telegram @' + esc(tgUser(c.telegram)) + '</a></p>' : '') +
+            '<div class="row end"><button class="btn" data-act="cancel">Close</button></div>');
+        },
+        registerShop: function () { shopModal(); },
+        editShop: function () { shopModal(); },
+        editProfile: function () { profileModal(false); },
+        editProduct: function (d) { editProductModal(d.id); },
+        setStatus: async function (d) {
+          var r = await sb.from("products").update({ availability: d.v }).eq("id", d.id).eq("seller_id", S.user.id);
+          if (r.error) return fail(r.error);
+          toast("Status updated."); route();
+        },
+        deleteProduct: async function (d) {
+          if (!(await confirmBox("Delete this listing? Buyers will no longer see it."))) return;
+          var r = await sb.from("products").update({ deleted_at: new Date().toISOString() }).eq("id", d.id).eq("seller_id", S.user.id);
+          if (r.error) return fail(r.error);
+          toast("Listing deleted."); route();
+        },
+        buyBadge: function (d) { badgeRequestModal(d.shop, d.id); },
+        reviewBadge: async function (d) {
+          var approve = d.ok === "1";
+          if (!(await confirmBox(approve ? "Approve this payment and grant the badge?" : "Reject this request?"))) return;
+          var note = approve ? "" : "Reference could not be confirmed.";
+          var r = await sb.rpc("admin_review_badge", { p_request: d.id, p_approve: approve, p_note: note });
+          if (r.error) return fail(r.error);
+          toast(approve ? "Badge granted." : "Request rejected."); route();
+        },
+        shopStatus: async function (d) {
+          if (d.v === "suspended" && !(await confirmBox("Suspend this shop? It will be hidden from buyers."))) return;
+          var r = await sb.rpc("admin_set_shop_status", { p_shop: d.id, p_status: d.v });
+          if (r.error) return fail(r.error);
+          toast("Shop updated."); route();
+        },
+        shopBadge: async function (d) {
+          var days = Number(d.days);
+          if (days === 0 && !(await confirmBox("Remove the verified badge from this shop?"))) return;
+          var r = await sb.rpc("admin_set_badge", { p_shop: d.id, p_days: days });
+          if (r.error) return fail(r.error);
+          toast(days > 0 ? "Badge granted." : "Badge removed."); route();
+        },
+        modProduct: async function (d) {
+          var r = await sb.rpc("admin_set_product_moderation", { p_product: d.id, p_moderation: d.v });
+          if (r.error) return fail(r.error);
+          toast("Listing updated."); route();
+        },
+        adminDeleteProduct: async function (d) {
+          if (!(await confirmBox("Permanently delete this listing?"))) return;
+          var r = await sb.from("products").delete().eq("id", d.id);
+          if (r.error) return fail(r.error);
+          toast("Listing deleted."); route();
+        },
+        suspendUser: async function (d) {
+          var on = d.v === "1";
+          if (on && !(await confirmBox("Suspend this account? The person cannot post or register shops."))) return;
+          var r = await sb.rpc("admin_set_profile_suspended", { p_user: d.id, p_flag: on });
+          if (r.error) return fail(r.error);
+          toast(on ? "Account suspended." : "Account reactivated."); route();
+        },
+        postToggle: async function (d) {
+          var patch = {}; patch[d.field] = d.v === "1";
+          var r = await sb.from("announcements").update(patch).eq("id", d.id);
+          if (r.error) return fail(r.error);
+          route();
+        },
+        postDelete: async function (d) {
+          if (!(await confirmBox("Delete this post?"))) return;
+          var r = await sb.from("announcements").delete().eq("id", d.id);
+          if (r.error) return fail(r.error);
+          toast("Post deleted."); route();
+        },
+        newPost: function () { postModal(null); },
+        editPackage: async function (d) {
+          var r = await sb.from("badge_packages").select("*").eq("id", d.id).maybeSingle();
+          packageModal(r.data);
+        },
+        newPackage: function () { packageModal(null); },
+        newCategory: function () { categoryModal(null); },
+        editCategory: async function (d) {
+          var r = await sb.from("categories").select("*").eq("id", d.id).maybeSingle();
+          categoryModal(r.data);
+        },
+        toggleCategory: async function (d) {
+          var r = await sb.from("categories").update({ is_active: d.v === "1" }).eq("id", d.id);
+          if (r.error) return fail(r.error);
+          toast("Category updated."); route();
+        },
+        deletePackage: async function (d) {
+          if (!(await confirmBox("Delete this package? Existing requests keep their history."))) return;
+          var r = await sb.from("badge_packages").delete().eq("id", d.id);
+          if (r.error) return fail(r.error);
+          toast("Package deleted."); route();
+        }
+      };
+
+      function postModal(a) {
+        modal('<h3>' + (a ? "Edit post" : "New channel post") + '</h3><form class="fl" data-form="post" style="margin-top:10px">' +
+          '<div class="fld"><label>Type</label><select name="kind">' + [["announcement", "Announcement"], ["promotion", "Promotion"], ["badge_offer", "Verified badge offer"], ["news", "News"]].map(function (k) { return '<option value="' + k[0] + '">' + k[1] + '</option>'; }).join("") + '</select></div>' +
+          '<div class="fld"><label>Title</label><input name="title" required maxlength="140"></div>' +
+          '<div class="fld"><label>Text</label><textarea name="body" maxlength="2000"></textarea></div>' +
+          '<div class="fld"><label>Link (https, optional)</label><input name="link" maxlength="300" placeholder="https://"></div>' +
+          '<label class="row"><input type="checkbox" name="published" style="width:auto"> Publish now</label>' +
+          '<label class="row"><input type="checkbox" name="pinned" style="width:auto"> Pin to top</label>' +
+          '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save post</button></div></form>');
+      }
+      function packageModal(p) {
+        p = p || {};
+        modal('<h3>' + (p.id ? "Edit badge package" : "New badge package") + '</h3><form class="fl" data-form="package" data-id="' + esc(p.id || "") + '" style="margin-top:10px">' +
+          '<div class="fld"><label>Name</label><input name="name" required maxlength="80" value="' + esc(p.name || "") + '"></div>' +
+          '<div class="two"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" required value="' + esc(p.price_etb == null ? "" : p.price_etb) + '"></div>' +
+            '<div class="fld"><label>Days of badge</label><input name="days" inputmode="numeric" required value="' + esc(p.duration_days || "") + '"></div></div>' +
+          '<div class="fld"><label>Description (optional)</label><input name="description" maxlength="200" value="' + esc(p.description || "") + '"></div>' +
+          '<label class="row"><input type="checkbox" name="active" style="width:auto" ' + (p.is_active === false ? '' : 'checked') + '> On sale</label>' +
+          '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div></form>');
+      }
+      function categoryModal(c) {
+        c = c || {};
+        modal('<h3>' + (c.id ? "Edit category" : "New category") + '</h3><form class="fl" data-form="category" data-id="' + esc(c.id || "") + '" style="margin-top:10px">' +
+          '<div class="two"><div class="fld"><label>Name</label><input name="name" required minlength="2" maxlength="60" value="' + esc(c.name || "") + '"></div>' +
+            '<div class="fld"><label>Icon (emoji)</label><input name="icon" maxlength="8" value="' + esc(c.icon || "") + '"></div></div>' +
+          '<div class="fld"><label>Display order (smaller first)</label><input name="order" inputmode="numeric" value="' + esc(c.sort_order == null ? 50 : c.sort_order) + '"></div>' +
+          '<label class="row"><input type="checkbox" name="active" style="width:auto" ' + (c.is_active === false ? '' : 'checked') + '> Shown to people</label>' +
+          '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div></form>');
+      }
+      function badgeRequestModal(shopId, packageId) {
+        modal('<h3>Get verified</h3><p class="sub">Pay outside the app, then send the payment reference. The team checks it and grants your badge.</p>' +
+          '<div class="notice">' + esc(S.site.payment_instructions) + '</div>' +
+          '<form class="fl" data-form="badgeRequest" data-shop="' + esc(shopId) + '" data-package="' + esc(packageId) + '" style="margin-top:10px">' +
+            '<div class="fld"><label>How did you pay?</label><select name="method"><option>Telebirr</option><option>CBE Birr</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select></div>' +
+            '<div class="fld"><label>Payment reference or transaction ID</label><input name="reference" required minlength="3" maxlength="80"></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Send reference</button></div></form>');
+      }
+
+      var FORM = {
+        profile: async function (f) {
+          if (!S.user) return ACT.signin();
+          var v = formData(f);
+          var name = v.name.trim(), phone = phoneOk(v.phone);
+          if (name.length < 2) return toast("Enter your name.", true);
+          if (!phone) return toast("Enter a valid phone number, like +2519XXXXXXXX.", true);
+          var tg = tgUser(v.tg);
+          var r = await sb.from("profiles").update({ full_name: name, phone_e164: phone, telegram_username: tg || null }).eq("id", S.user.id);
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Profile saved.");
+          await loadMe(); route();
+        },
+        shop: async function (f) {
+          if (!S.user) return ACT.signin();
+          var v = formData(f);
+          var name = v.name.trim(), phone = phoneOk(v.phone);
+          if (name.length < 2) return toast("Enter a shop name.", true);
+          if (!phone) return toast("Enter a valid phone number.", true);
+          var existing = await sb.rpc("get_my_shop");
+          if (existing.data) {
+            var up = await sb.from("shops").update({ name: name, neighborhood: v.nb.trim() || null, address_text: v.addr.trim() || null,
+              description: v.desc.trim() || null, category_id: v.category || null, phone_e164: phone, telegram_username: tgUser(v.tg) || null })
+              .eq("id", existing.data.id);
+            if (up.error) return fail(up.error);
+            closeModal(); toast("Shop saved."); return route();
+          }
+          var ins = await sb.from("shops").insert({ owner_id: S.user.id, name: name, slug: slugify(name), description: v.desc.trim() || null,
+            category_id: v.category || null, neighborhood: v.nb.trim() || null, address_text: v.addr.trim() || null,
+            phone_e164: phone, telegram_username: tgUser(v.tg) || null });
+          if (ins.error) return fail(ins.error);
+          closeModal(); toast("Shop submitted for review."); location.hash = "#/account";
+        },
+        product: async function (f) {
+          if (!S.user) return ACT.signin();
+          if (needsPhone()) return profileModal(true);
+          var v = formData(f);
+          var title = v.title.trim(), pricing = v.pricing || "fixed";
+          var price = pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
+          if (title.length < 2) return toast("Enter a title.", true);
+          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          if (!v.category) return toast("Choose a category.", true);
+          var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
+          if (!id) return toast("Your browser is too old for this. Please update it.", true);
+          var ins = await sb.from("products").insert({ id: id, seller_id: S.user.id, shop_id: v.shop || null, category_id: v.category,
+            title: title, description: v.description.trim() || null, price_etb: price, pricing: pricing,
+            condition: v.condition || "used", neighborhood: v.neighborhood.trim(), availability: "available" });
+          if (ins.error) return fail(ins.error);
+          var file = f.photo && f.photo.files && f.photo.files[0];
+          var photoOk = true;
+          if (file) {
+            var blob = await shrink(file);
+            var path = S.user.id + "/" + id + "/0.jpg";
+            var up = await sb.storage.from(CFG.bucket).upload(path, blob, { contentType: "image/jpeg", upsert: true });
+            if (up.error) photoOk = false;
+            else await sb.from("product_images").insert({ product_id: id, storage_path: path, display_order: 0 });
+          }
+          toast(photoOk ? "Listing published." : "Listed, but the photo could not be uploaded.", !photoOk);
+          location.hash = "#/account";
+        },
+        editProduct: async function (f) {
+          var v = formData(f);
+          var price = v.pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
+          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          var r = await sb.from("products").update({ title: v.title.trim(), price_etb: price, pricing: v.pricing, description: v.description.trim() || null })
+            .eq("id", f.dataset.id);
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Listing saved."); route();
+        },
+        badgeRequest: async function (f) {
+          var v = formData(f);
+          var r = await sb.rpc("request_badge", { p_shop: f.dataset.shop, p_package: f.dataset.package, p_method: v.method, p_reference: v.reference.trim() });
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Reference sent. The team will review it."); route();
+        },
+        siteSettings: async function (f) {
+          var v = formData(f);
+          var handle = tgUser(v.telegram_handle);
+          if (!/^[A-Za-z0-9_]{5,32}$/.test(handle)) return toast("The Telegram handle must be 5-32 letters, numbers or underscores.", true);
+          var img = v.banner_image.trim();
+          if (img && !safeHttps(img)) return toast("The banner image link must start with https://", true);
+          var value = Object.assign({}, S.site, {
+            telegram_handle: handle, hero_title: v.hero_title.trim().slice(0, 90), hero_text: v.hero_text.trim().slice(0, 240),
+            banner_size: ["small", "medium", "large"].indexOf(v.banner_size) >= 0 ? v.banner_size : "small",
+            banner_image: img, sell_label: v.sell_label.trim().slice(0, 40) || "Sell", announcement: v.announcement.trim().slice(0, 160),
+            payment_instructions: v.payment_instructions.trim().slice(0, 800)
+          });
+          var r = await sb.from("app_settings").update({ value: value, updated_at: new Date().toISOString() }).eq("key", "site");
+          if (r.error) return fail(r.error);
+          S.site = value; toast("Settings saved."); route();
+        },
+        post: async function (f) {
+          var v = formData(f);
+          var title = v.title.trim(), link = v.link.trim();
+          if (title.length < 2) return toast("Enter a title.", true);
+          if (link && !safeHttps(link)) return toast("The link must start with https://", true);
+          var r = await sb.from("announcements").insert({ kind: v.kind, title: title, body: v.body.trim() || null,
+            link_url: link ? safeHttps(link) : null, is_published: !!f.published.checked, pinned: !!f.pinned.checked });
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Post saved."); route();
+        },
+        category: async function (f) {
+          var v = formData(f);
+          if (v.name.trim().length < 2) return toast("Enter a name.", true);
+          var row = { name: v.name.trim(), icon: v.icon.trim() || null, sort_order: parseInt(v.order, 10) || 0, is_active: !!f.active.checked };
+          var r = f.dataset.id ? await sb.from("categories").update(row).eq("id", f.dataset.id) : await sb.from("categories").insert(row);
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Category saved."); await loadCats(); route();
+        },
+        "package": async function (f) {
+          var v = formData(f);
+          var price = Number(String(v.price || "").replace(/[^\d.]/g, "")), days = parseInt(v.days, 10);
+          if (!v.name.trim()) return toast("Enter a name.", true);
+          if (!isFinite(price) || price < 0) return toast("Enter a valid price.", true);
+          if (!(days >= 1 && days <= 3650)) return toast("Days must be between 1 and 3650.", true);
+          var row = { name: v.name.trim(), price_etb: price, duration_days: days, description: v.description.trim() || null, is_active: !!f.active.checked };
+          var r = f.dataset.id ? await sb.from("badge_packages").update(row).eq("id", f.dataset.id)
+                               : await sb.from("badge_packages").insert(row);
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Package saved."); route();
+        }
+      };
+
+      function formData(f) {
+        var o = {};
+        Array.prototype.forEach.call(f.elements, function (el) {
+          if (!el.name) return;
+          o[el.name] = el.type === "checkbox" ? el.checked : (el.value || "");
+        });
+        return o;
+      }
+
+      function shrink(file) {
+        return new Promise(function (res) {
+          var i = new Image(), u = URL.createObjectURL(file);
+          i.onload = function () {
+            var k = Math.min(1, 1600 / Math.max(i.width, i.height));
+            var c = document.createElement("canvas");
+            c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+            c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(u);
+            c.toBlob(function (b) { res(b || file); }, "image/jpeg", 0.82);
+          };
+          i.onerror = function () { res(file); };
+          i.src = u;
+        });
+      }
+
+      var ROUTES = {
+        home: function () { return pageHome(); },
+        explore: function (a) { return pageExplore(a); },
+        product: function (a) { return pageProduct(a); },
+        shops: function () { return pageShops(); },
+        shop: function (a) { return pageShop(a); },
+        sell: function () { return pageSell(); },
+        channel: function () { return pageChannel(); },
+        account: function (a) { return a === "shop" ? pageAccount(true) : pageAccount(); },
+        admin: function (a) { return pageAdmin(a); }
+      };
+      function notFound() { app.innerHTML = '<div class="empty">This page is not available. <a href="#/home">Go home</a></div>'; }
+      function skeleton() { return '<div class="skel"></div><div class="skel"></div>'; }
+
+      async function route() {
+        var parts = (location.hash || "#/home").replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+        var name = ROUTES[parts[0]] ? parts[0] : "home";
+        if (name === "admin" && !S.isAdmin) { toast("Admin access only.", true); location.hash = "#/home"; return; }
+        var nav = document.querySelectorAll("[data-nav]");
+        Array.prototype.forEach.call(nav, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === name); });
+        window.scrollTo(0, 0);
+        try {
+          if (name === "account" && parts[1] === "shop") await pageAccount();
+          else if (name === "account" && parts[1] === "sell") location.hash = "#/sell";
+          else if (name === "explore") await pageExplore(parts[1] || "");
+          else if (name === "product" || name === "shop" || name === "admin") await ROUTES[name](parts[1] || "");
+          else await ROUTES[name]();
+          if (name === "account" && parts[1] === "shop" && S.user) {
+            var s = await sb.rpc("get_my_shop");
+            if (!s.data) shopModal();
+          }
+        } catch (e) { fail(e); app.innerHTML = '<div class="empty">This page could not load. Please try again.</div>'; }
+      }
+
+      function renderNav() {
+        var items = [["home", "Home", "⌂"], ["explore", "Explore", "⌕"], ["sell", "Sell", "＋"], ["shops", "Shops", "▦"], ["channel", "Channel", "✈"], ["account", "Account", "◉"]];
+        var html = items.map(function (it) {
+          if (it[0] === "sell") return '<a class="fab" href="#/sell" data-nav="sell" aria-label="Sell">' + it[2] + '</a>';
+          return '<a href="#/' + it[0] + '" data-nav="' + it[0] + '"><span>' + it[2] + '</span>' + it[1] + '</a>';
+        }).join("");
+        $("#nav").innerHTML = html;
+        var adminLink = $("#adminLink");
+        if (adminLink) adminLink.style.display = S.isAdmin ? "" : "none";
+      }
+
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-act]");
+        if (!el) return;
+        var fn = ACT[el.getAttribute("data-act")];
+        if (!fn) return;
+        e.preventDefault();
+        fn(el.dataset);
+      });
+      document.addEventListener("submit", async function (e) {
+        var f = e.target;
+        if (!f.getAttribute || !f.getAttribute("data-form")) return;
+        e.preventDefault();
+        var fn = FORM[f.getAttribute("data-form")];
+        if (!fn) return;
+        var btn = f.querySelector("button.pri");
+        if (btn) btn.disabled = true;
+        try { await fn(f); } catch (x) { fail(x); }
+        finally { if (btn) btn.disabled = false; }
+      });
+      window.addEventListener("hashchange", route);
+
+      sb.auth.onAuthStateChange(function (event) {
+        if (event === "TOKEN_REFRESHED") return;
+        setTimeout(async function () { await loadMe(); renderNav(); await route(); }, 0);
+      });
+
+      (async function start() {
+        try { await Promise.all([loadSite(), loadCats()]); } catch (e) { console.error(e); }
+        try { await loadMe(); } catch (e) { console.error(e); }
+        var si = $("#authBtn");
+        if (si) {
+          si.textContent = S.user ? "Sign out" : "Sign in";
+          si.setAttribute("data-act", S.user ? "signout" : "signin");
+        }
+        if (S.user && needsPhone()) profileModal(true);
+        renderNav();
+        await route();
+      })();
+    })();
+  </script>
 </body>
 </html>
