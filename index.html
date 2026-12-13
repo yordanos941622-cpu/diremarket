@@ -19,7 +19,7 @@
       --bg2: #121826;
       --card: #161e2e;
       --elev: #1e283d;
-      --ln: rgba(255, 255, 255, 0.08);
+      --ln: rgba(255, 255, 255, 0.09);
       --tx: #f8fafc;
       --mut: #94a3b8;
       --pri: #10b981;
@@ -28,9 +28,30 @@
       --warn: #f59e0b;
       --bad: #f43f5e;
       --gold: #fbbf24;
-      --rad: 16px;
-      --sh3d: 0 12px 26px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --rad: 18px;
+      --lift-1: 0 4px 10px -3px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --lift-2: 0 12px 24px -8px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --lift-3: 0 20px 42px -12px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       --sb: env(safe-area-inset-bottom, 12px);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg2: #ffffff;
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --ln: rgba(15, 23, 42, 0.1);
+      --tx: #0f172a;
+      --mut: #475569;
+      --pri: #059669;
+      --pri2: #047857;
+      --acc: #0284c7;
+      --warn: #d97706;
+      --bad: #e11d48;
+      --gold: #d97706;
+      --lift-1: 0 4px 10px -3px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --lift-2: 0 10px 22px -7px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --lift-3: 0 18px 36px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
     * {
@@ -48,6 +69,9 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
+    html[data-theme="light"], html[data-theme="light"] body {
+      background: radial-gradient(circle at 50% 0%, #e2e8f0 0%, var(--bg) 55%);
+    }
 
     h1, h2, h3, h4, .t {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -55,16 +79,36 @@
     }
 
     h1.t {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    h2 {
-      font-size: 15px;
+    .sec-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .sec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 40, 61, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--ln);
+      box-shadow: var(--lift-1);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
       font-weight: 800;
-      margin: 16px 0 8px;
-      color: #e2e8f0;
+      color: var(--tx);
+    }
+    html[data-theme="light"] .sec-chip {
+      background: rgba(255, 255, 255, 0.85);
     }
 
     a {
@@ -78,7 +122,7 @@
       z-index: 40;
       max-width: 640px;
       margin: 0 auto;
-      background: rgba(11, 15, 23, 0.88);
+      background: rgba(11, 15, 23, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--ln);
@@ -88,19 +132,22 @@
       justify-content: space-between;
       gap: 8px;
     }
+    html[data-theme="light"] .hdr {
+      background: rgba(255, 255, 255, 0.88);
+    }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       color: var(--tx);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .brand-am {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--pri);
       margin-left: 4px;
@@ -112,10 +159,50 @@
       gap: 6px;
     }
 
+    .deliv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--elev);
+      border: 1px solid var(--ln);
+      box-shadow: var(--lift-1);
+      color: var(--mut);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .deliv-pill b {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warn);
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      text-transform: uppercase;
+    }
+
+    #connBanner {
+      display: none;
+      max-width: 640px;
+      margin: 8px auto 0;
+      padding: 9px 14px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-align: center;
+    }
+    html[data-theme="light"] #connBanner { color: #be123c; }
+    #connBanner.show { display: block; }
+
     #app {
       max-width: 640px;
       margin: 0 auto;
-      padding: 12px 14px calc(92px + var(--sb));
+      padding: 12px 14px calc(104px + var(--sb));
       min-height: 75vh;
     }
 
@@ -127,71 +214,109 @@
     }
     .between { justify-content: space-between; }
     .end { justify-content: flex-end; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 11px; }
     .sub { font-size: 12.5px; color: var(--mut); margin: 2px 0; }
-    .back { display: inline-block; font-size: 13px; font-weight: 600; color: var(--mut); margin-bottom: 10px; }
+    .back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--mut); margin-bottom: 10px; }
 
     .card {
       background: linear-gradient(165deg, var(--elev) 0%, var(--card) 100%);
       border: 1px solid var(--ln);
       border-radius: var(--rad);
       padding: 14px;
-      box-shadow: var(--sh3d);
-      transform-style: preserve-3d;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      box-shadow: var(--lift-2);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
-    .card:active { transform: scale(0.985) translateZ(-4px); }
+    .card:active { transform: translateY(1px) scale(0.988); }
 
     .hero {
       position: relative;
       background: linear-gradient(145deg, #1b2a44 0%, #101725 65%, #08271f 100%);
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 20px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 22px;
       padding: 16px;
-      box-shadow: var(--sh3d);
+      box-shadow: var(--lift-3);
       display: flex;
       flex-direction: column;
       gap: 8px;
+      color: #f8fafc;
     }
     .hero-small { padding: 14px; }
     .hero-medium { padding: 20px 16px; }
     .hero-large { padding: 26px 18px; }
     .hero h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
     .hero p { margin: 0; font-size: 13px; color: #cbd5e1; }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
     .sellrow {
       margin-top: 10px;
-      background: var(--card);
+      background: linear-gradient(165deg, var(--elev), var(--card));
       border: 1px solid var(--ln);
       border-radius: var(--rad);
-      padding: 10px 12px;
-      box-shadow: var(--sh3d);
+      padding: 10px 13px;
+      box-shadow: var(--lift-1);
     }
 
-    .notice {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      color: #d1fae5;
+    .feed-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .feed-btn {
+      background: linear-gradient(155deg, var(--elev) 0%, var(--card) 100%);
+      border: 1px solid var(--ln);
+      border-radius: 18px;
+      padding: 12px;
+      color: var(--tx);
+      box-shadow: var(--lift-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.16s ease;
+    }
+    .feed-btn:active { transform: translateY(1px) scale(0.98); }
+    .feed-ico {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: var(--lift-1);
+    }
+    .feed-ico.an { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.25)); }
+    .feed-ico.jb { background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(251, 191, 36, 0.22)); }
+    .feed-btn b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+    .feed-btn small { display: block; font-size: 11px; color: var(--mut); }
+
+    .notice {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+      border-radius: 14px;
       padding: 10px 12px;
       font-size: 12.5px;
       margin-bottom: 10px;
+      box-shadow: var(--lift-1);
     }
+    html[data-theme="light"] .notice { color: #065f46; }
     .notice.bad {
       background: rgba(244, 63, 94, 0.14);
-      border-color: rgba(244, 63, 94, 0.4);
+      border-color: rgba(244, 63, 94, 0.42);
       color: #fecdd3;
     }
+    html[data-theme="light"] .notice.bad { color: #be123c; }
 
     .btn {
-      background: var(--elev);
+      background: linear-gradient(180deg, var(--elev), var(--card));
       color: var(--tx);
       border: 1px solid var(--ln);
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 999px;
+      padding: 9px 15px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 13px;
@@ -200,28 +325,30 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.15s ease, background 0.2s ease;
+      box-shadow: var(--lift-1);
+      transition: transform 0.14s ease, filter 0.18s ease;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.985); }
     .btn.pri {
       background: linear-gradient(135deg, var(--pri), var(--pri2));
       color: #022c22;
       border-color: transparent;
-      box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+    html[data-theme="light"] .btn.pri { color: #ffffff; }
     .btn.danger {
-      background: rgba(244, 63, 94, 0.18);
+      background: rgba(244, 63, 94, 0.16);
       color: #fda4af;
       border-color: rgba(244, 63, 94, 0.4);
     }
-    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+    html[data-theme="light"] .btn.danger { color: #be123c; }
+    .btn.sm { padding: 6px 11px; font-size: 11.5px; }
 
     .tgjoin {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
@@ -229,6 +356,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      box-shadow: var(--lift-1);
     }
     .tgjoin.sm { padding: 4px 10px; font-size: 11px; }
 
@@ -238,9 +366,9 @@
       gap: 8px;
     }
     .cat {
-      background: var(--card);
+      background: linear-gradient(165deg, var(--elev), var(--card));
       border: 1px solid var(--ln);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px 6px;
       text-align: center;
       color: var(--tx);
@@ -248,50 +376,67 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      box-shadow: var(--sh3d);
-      transition: transform 0.18s ease;
+      box-shadow: var(--lift-1);
+      transition: transform 0.16s ease;
     }
-    .cat:active { transform: scale(0.95); }
-    .cat span { font-size: 18px; }
-    .cat small { font-size: 11px; font-weight: 600; color: #cbd5e1; }
+    .cat:active { transform: translateY(1px) scale(0.96); }
+    .cat span { font-size: 19px; }
+    .cat small { font-size: 11px; font-weight: 700; color: var(--tx); }
 
     .search {
       width: 100%;
       background: var(--card);
       border: 1px solid var(--ln);
-      border-radius: 12px;
-      padding: 10px 13px;
+      border-radius: 999px;
+      padding: 11px 15px;
       color: var(--tx);
       font-size: 14px;
       margin: 10px 0 8px;
       outline: none;
+      box-shadow: var(--lift-1);
     }
     .search:focus { border-color: var(--pri); }
 
-    .chips {
+    .chips, .foryou-strip {
       display: flex;
-      gap: 7px;
+      gap: 9px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 2px 2px 6px;
       scrollbar-width: none;
     }
-    .chips::-webkit-scrollbar { display: none; }
+    .chips::-webkit-scrollbar, .foryou-strip::-webkit-scrollbar { display: none; }
     .chip {
       background: var(--card);
       color: var(--mut);
       border: 1px solid var(--ln);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
+      box-shadow: var(--lift-1);
+      cursor: pointer;
     }
     .chip.on {
-      background: var(--pri);
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
       color: #022c22;
-      border-color: var(--pri);
-      font-weight: 700;
+      border-color: transparent;
     }
+    html[data-theme="light"] .chip.on { color: #ffffff; }
+
+    .fy-card {
+      flex: 0 0 156px;
+      background: linear-gradient(165deg, var(--elev), var(--card));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--tx);
+      box-shadow: var(--lift-2);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease;
+    }
+    .fy-card:active { transform: translateY(1px) scale(0.98); }
 
     .grid {
       display: grid;
@@ -306,10 +451,11 @@
       color: var(--tx);
       display: flex;
       flex-direction: column;
-      box-shadow: var(--sh3d);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--lift-2);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .pcard:active { transform: scale(0.97); }
+    .pcard.prem-item { border-color: rgba(251, 191, 36, 0.32); }
+    .pcard:active { transform: translateY(1px) scale(0.98); }
     .pimg {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -325,22 +471,35 @@
       position: absolute;
       top: 7px;
       left: 7px;
-      background: rgba(245, 158, 11, 0.92);
+      background: rgba(245, 158, 11, 0.94);
       color: #271300;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: var(--lift-1);
+    }
+    .disc-pill {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
       font-size: 10px;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--lift-1);
     }
     .pbody { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .ptitle { font-size: 13px; font-weight: 700; line-height: 1.28; }
     .pprice { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: var(--pri); }
-    .pprice.big { font-size: 18px; }
+    .pprice.big { font-size: 19px; }
+    .old-price { font-size: 11px; color: var(--mut); text-decoration: line-through; margin-left: 5px; font-weight: 600; }
     .pmeta { font-size: 11px; color: var(--mut); margin-top: auto; }
     .pbig {
       aspect-ratio: 4 / 3;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #0d1320;
       display: flex;
@@ -351,35 +510,194 @@
     }
     .pbig img { width: 100%; height: 100%; object-fit: cover; touch-action: pinch-zoom; }
 
-    .scard {
-      background: linear-gradient(160deg, var(--elev), var(--card));
+    /* Redesigned 3D Shop Cards */
+    .shop-card3d {
+      background: linear-gradient(165deg, var(--elev), var(--card));
       border: 1px solid var(--ln);
-      border-radius: var(--rad);
-      padding: 12px;
-      color: var(--tx);
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      box-shadow: var(--sh3d);
-      transition: transform 0.2s ease;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--lift-2);
+      transition: transform 0.18s ease;
     }
-    .scard:active { transform: scale(0.98); }
+    .shop-card3d.is-prem { border-color: rgba(251, 191, 36, 0.42); }
+    .shop-card3d:active { transform: translateY(1px) scale(0.99); }
+    .shop-cover {
+      height: 76px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .shop-cover-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+    }
+    .shop-main {
+      padding: 0 14px 13px;
+      position: relative;
+    }
+    .shop-av-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -22px;
+      margin-bottom: 8px;
+    }
     .av {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
       background: linear-gradient(135deg, var(--pri), var(--acc));
       color: #022c22;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 3px solid var(--card);
+      box-shadow: var(--lift-1);
       flex-shrink: 0;
     }
-    .av.big { width: 54px; height: 54px; font-size: 20px; border-radius: 16px; }
-    .sbody b { font-size: 14px; }
+    .av.big { width: 58px; height: 58px; font-size: 22px; border-radius: 18px; }
+    .shop-title-link { color: var(--tx); display: block; }
+    .shop-title-link h3 { font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .shop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--ln);
+    }
+
+    /* Storefront Hero & Sticky Header */
+    .sf-hero {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--ln);
+      box-shadow: var(--lift-3);
+      background: linear-gradient(165deg, var(--elev), var(--card));
+    }
+    .sf-banner {
+      height: 126px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .prem-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #271300;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: var(--lift-1);
+    }
+    .sf-sticky {
+      position: sticky;
+      top: 52px;
+      z-index: 25;
+      background: rgba(18, 24, 38, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ln);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    html[data-theme="light"] .sf-sticky { background: rgba(255, 255, 255, 0.92); }
+    .sf-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sf-stat {
+      background: var(--bg2);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .sf-stat b { display: block; font-size: 14px; color: var(--pri); }
+    .sf-stat span { font-size: 11px; color: var(--mut); }
+
+    .featured-list { display: flex; flex-direction: column; gap: 11px; }
+    .featured-list .pcard { flex-direction: row; }
+    .featured-list .pcard .pimg { width: 132px; aspect-ratio: 1 / 1; flex-shrink: 0; }
+
+    /* Segmented 3D Control */
+    .seg {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--mut);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button.on {
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
+      color: #022c22;
+      box-shadow: var(--lift-1);
+    }
+    html[data-theme="light"] .seg button.on { color: #ffffff; }
+
+    .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: var(--lift-1);
+    }
+    .swatch.on { border-color: #ffffff; transform: scale(1.1); }
+    html[data-theme="light"] .swatch.on { border-color: #0f172a; }
+
+    .pm-card {
+      background: linear-gradient(165deg, var(--elev), var(--card));
+      border: 1.5px solid var(--ln);
+      border-radius: 16px;
+      padding: 11px 12px;
+      box-shadow: var(--lift-1);
+      cursor: pointer;
+    }
+    .pm-card.on {
+      border-color: var(--pri);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), var(--lift-2);
+    }
+
+    .clamp2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
     .vt {
       display: inline-flex;
@@ -392,22 +710,36 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
+    html[data-theme="light"] .vt { color: #92400e; }
+    .prem-chip {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #271300;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
     .bd {
       display: inline-flex;
       align-items: center;
       background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
+      color: var(--mut);
       border: 1px solid var(--ln);
       font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
     .bd.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    html[data-theme="light"] .bd.ok { color: #047857; }
     .bd.wn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    html[data-theme="light"] .bd.wn { color: #b45309; }
     .bd.bad { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+    html[data-theme="light"] .bd.bad { color: #be123c; }
     .kind {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--acc);
@@ -429,17 +761,19 @@
       background: var(--card);
       color: var(--mut);
       border: 1px solid var(--ln);
-      border-radius: 10px;
-      padding: 7px 11px;
+      border-radius: 999px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      box-shadow: var(--lift-1);
     }
     .tabs a.on {
-      background: var(--pri);
+      background: linear-gradient(135deg, var(--pri), var(--pri2));
       color: #022c22;
-      border-color: var(--pri);
+      border-color: transparent;
     }
+    html[data-theme="light"] .tabs a.on { color: #ffffff; }
 
     .stats {
       display: grid;
@@ -447,11 +781,11 @@
       gap: 10px;
     }
     .stat {
-      background: var(--card);
+      background: linear-gradient(165deg, var(--elev), var(--card));
       border: 1px solid var(--ln);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px;
-      box-shadow: var(--sh3d);
+      box-shadow: var(--lift-2);
     }
     .stat b { display: block; font-size: 17px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--pri); }
     .stat span { font-size: 11.5px; color: var(--mut); }
@@ -459,8 +793,9 @@
     .pkg {
       background: var(--bg2);
       border: 1px solid var(--ln);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 12px;
+      box-shadow: var(--lift-1);
     }
 
     .fl { display: flex; flex-direction: column; gap: 10px; }
@@ -471,7 +806,7 @@
       background: var(--bg);
       color: var(--tx);
       border: 1px solid var(--ln);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 9px 11px;
       font-family: inherit;
       font-size: 13.5px;
@@ -488,6 +823,7 @@
       border: 1px dashed var(--ln);
       border-radius: var(--rad);
       font-size: 13px;
+      box-shadow: var(--lift-1);
     }
     .skel {
       height: 76px;
@@ -502,23 +838,27 @@
       100% { background-position: -200% 0; }
     }
 
+    /* Floating Pill Bottom Nav */
     #nav {
       position: fixed;
-      bottom: 0;
+      bottom: calc(10px + var(--sb));
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 640px;
+      width: calc(100% - 24px);
+      max-width: 520px;
       z-index: 50;
-      background: rgba(14, 19, 30, 0.94);
+      background: rgba(18, 24, 38, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--ln);
+      border: 1px solid var(--ln);
+      border-radius: 999px;
+      box-shadow: var(--lift-3);
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 7px 6px calc(7px + var(--sb));
+      padding: 6px 8px;
     }
+    html[data-theme="light"] #nav { background: rgba(255, 255, 255, 0.94); }
     #nav a {
       color: var(--mut);
       font-size: 10.5px;
@@ -527,21 +867,28 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 4px 8px;
-      border-radius: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
     }
     #nav a span { font-size: 16px; line-height: 1; }
-    #nav a.on { color: var(--pri); }
+    #nav a.on {
+      color: var(--pri);
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.28);
+    }
     #nav a.fab {
       width: 44px;
       height: 44px;
-      border-radius: 15px;
+      padding: 0;
+      border-radius: 999px;
       background: linear-gradient(135deg, var(--pri), var(--pri2));
       color: #022c22;
       font-size: 22px;
       justify-content: center;
-      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+    html[data-theme="light"] #nav a.fab { color: #ffffff; }
 
     #mb {
       position: fixed;
@@ -553,6 +900,7 @@
       align-items: flex-end;
       justify-content: center;
       padding: 12px;
+      perspective: 900px;
     }
     #mb.open { display: flex; }
     #md {
@@ -561,15 +909,15 @@
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg2);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
+      border: 1px solid var(--ln);
+      border-radius: 22px;
       padding: 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8);
-      animation: modUp 0.22s ease;
+      box-shadow: var(--lift-3);
+      animation: modUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes modUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      from { transform: translateY(24px) rotateX(6deg); opacity: 0; }
+      to { transform: translateY(0) rotateX(0deg); opacity: 1; }
     }
 
     #toast {
@@ -588,10 +936,21 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
-      white-space: nowrap;
+      max-width: calc(100% - 28px);
+      text-align: center;
+      box-shadow: var(--lift-2);
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     #toast.err { background: #4c0519; color: #ffe4e6; border-color: var(--bad); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -613,11 +972,13 @@
     </a>
 
     <div class="hdr-r">
+      <button type="button" class="deliv-pill" data-act="deliverySoon">🚚 Delivery <b>Soon</b></button>
       <a id="adminLink" class="btn sm pri" href="#/admin" style="display:none">Admin</a>
       <button id="authBtn" class="btn sm" data-act="signin">Sign in</button>
     </div>
   </header>
 
+  <div id="connBanner" role="alert">Connection lost. Please check your internet and try again.</div>
   <div id="toast" role="status" aria-live="polite"></div>
 
   <main id="app">
@@ -635,10 +996,21 @@
     (function () {
       "use strict";
 
+      function applyTgTheme() {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        var scheme = (tg && tg.colorScheme) || "dark";
+        document.documentElement.setAttribute("data-theme", scheme === "light" ? "light" : "dark");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", scheme === "light" ? "#f1f5f9" : "#0b0f17");
+      }
+      applyTgTheme();
       if (window.Telegram && window.Telegram.WebApp) {
         try {
           window.Telegram.WebApp.ready();
           window.Telegram.WebApp.expand();
+          if (window.Telegram.WebApp.onEvent) {
+            window.Telegram.WebApp.onEvent("themeChanged", applyTgTheme);
+          }
         } catch (_) {}
       }
 
@@ -653,11 +1025,21 @@
         hero_title: "Find it. Sell it. Right here in Dire Dawa.",
         hero_text: "Local products, verified shops and trusted neighbors.",
         banner_size: "small", banner_image: "", announcement: "", sell_label: "Sell something",
-        payment_instructions: "Pay the badge fee to the account the administrator shows you, then submit the transaction reference here."
+        payment_instructions: "Pay the badge fee to the account shown below, then submit your transaction reference.",
+        delivery_enabled: false
       };
+      var ACCENT_PRESETS = ["#10b981", "#38bdf8", "#f59e0b", "#f43f5e", "#a855f7", "#14b8a6"];
 
       var $ = function (s, r) { return (r || document).querySelector(s); };
       var app = $("#app");
+      var connBanner = $("#connBanner");
+
+      function setConnLost(lost) {
+        if (!connBanner) return;
+        connBanner.classList.toggle("show", !!lost);
+      }
+      window.addEventListener("offline", function () { setConnLost(true); });
+      window.addEventListener("online", function () { setConnLost(false); });
 
       function esc(v) {
         return String(v === null || v === undefined ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -672,6 +1054,7 @@
         var h = Math.floor(m / 60); return h < 24 ? h + "h ago" : Math.floor(h / 24) + "d ago";
       }
       function safeHttps(u) { try { var x = new URL(String(u || "")); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } }
+      function safeHex(c) { return /^#[0-9A-Fa-f]{6}$/.test(String(c || "")) ? c : ""; }
       function tgUser(u) { return String(u || "").replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "").replace(/[^A-Za-z0-9_]/g, ""); }
       function tgLink(u) { var h = tgUser(u); return /^[A-Za-z0-9_]{5,32}$/.test(h) ? "https://t.me/" + h : ""; }
       function telUrl(p) { return "tel:" + String(p || "").replace(/[^+\d]/g, ""); }
@@ -684,16 +1067,32 @@
         return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + "-" + Math.random().toString(36).slice(2, 7);
       }
       function badgeOpen(x) { return !!x && !!x.verified_until && new Date(x.verified_until) > new Date(); }
-      function badgeHtml(x) { return badgeOpen(x) ? '<span class="vt">✓ Verified</span>' : '<span class="bd">Unverified</span>'; }
+      function isPremiumShop(x) {
+        return !!x && x.tier === "premium" && !!x.premium_until && new Date(x.premium_until) > new Date();
+      }
+      function badgeHtml(x) {
+        if (isPremiumShop(x)) return '<span class="prem-chip">★ Premium</span>';
+        return badgeOpen(x) ? '<span class="vt">✓ Verified</span>' : '<span class="bd">Unverified</span>';
+      }
       function availLabel(a) { return String(a || "").replace(/_/g, " ").toUpperCase(); }
       function photoUrl(p) {
         var imgs = (p.product_images || []).slice().sort(function (a, b) { return a.display_order - b.display_order; });
         if (!imgs.length) return "";
         return sb.storage.from(CFG.bucket).getPublicUrl(imgs[0].storage_path).data.publicUrl;
       }
+      function secHeader(title, rightHtml) {
+        return '<div class="sec-hdr"><span class="sec-chip">' + title + '</span>' + (rightHtml || '') + '</div>';
+      }
       function errText(e) {
         var m = (e && e.message) || "";
-        if (e && e.code === "42501") return "You do not have permission for that.";
+        if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(m)) {
+          setConnLost(true);
+          return "Connection lost. Please check your internet.";
+        }
+        if ((e && e.code === "42501") || /permission|Administrator access|Premium shop required|Not your listing|Sign in required/i.test(m)) {
+          return "You don't have permission for this.";
+        }
+        if (/Photo limit reached/i.test(m)) return m;
         if (/already submitted/i.test(m)) return "This payment reference was already submitted.";
         if (/POST_LIMIT/.test(m)) return "You have used your free listings.";
         if (e && e.code === "23505") return "This already exists.";
@@ -781,6 +1180,7 @@
           return;
         }
         var r = await withTimeout(sb.from("app_settings").select("value").eq("key", "site").maybeSingle(), 4500, { data: null });
+        if (r && r.error) setConnLost(true); else setConnLost(false);
         S.site = Object.assign({}, DEFAULT_SITE, (r && r.data && r.data.value) || {});
         S.cache.site = S.site;
         S.cache.siteAt = Date.now();
@@ -843,7 +1243,7 @@
           else missing.push(id);
         });
         if (missing.length) {
-          var r = await sb.from("shops").select("id,name,neighborhood,verified_until,slug").in("id", missing);
+          var r = await sb.from("shops").select("id,name,neighborhood,verified_until,slug,tier,premium_until,accent_color,cover_image_url,tagline").in("id", missing);
           (r.data || []).forEach(function (s) {
             S.cache.shops[s.id] = { data: s, at: Date.now() };
             map[s.id] = s;
@@ -851,21 +1251,92 @@
         }
         return map;
       }
-      function prodCard(p, shops) {
+
+      function priceHtml(p) {
+        if (p.pricing === "free") return "Free";
+        var base = money(p.price_etb);
+        if (p.discount_percent > 0 && p.original_price_etb > p.price_etb) {
+          return base + '<span class="old-price">' + money(p.original_price_etb) + '</span>';
+        }
+        return base;
+      }
+
+      function prodCard(p, shops, extraCls) {
         var sh = shops[p.shop_id];
         var pic = photoUrl(p);
         var where = sh ? sh.name : (p.neighborhood || "Dire Dawa");
-        return '<a class="pcard" href="#/product/' + esc(p.id) + '">' +
+        var prem = isPremiumShop(sh);
+        return '<a class="pcard ' + (prem ? 'prem-item ' : '') + (extraCls || '') + '" href="#/product/' + esc(p.id) + '">' +
           '<div class="pimg">' + (pic ? '<img loading="lazy" alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') +
-          (p.availability !== "available" ? '<span class="stamp">' + esc(availLabel(p.availability)) + '</span>' : '') + '</div>' +
+          (p.availability !== "available" ? '<span class="stamp">' + esc(availLabel(p.availability)) + '</span>' : '') +
+          (p.discount_percent > 0 ? '<span class="disc-pill">-' + esc(p.discount_percent) + '%</span>' : '') + '</div>' +
           '<div class="pbody"><div class="ptitle">' + esc(p.title) + '</div>' +
-          '<div class="pprice">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + '</div>' +
-          '<div class="pmeta">' + esc(where) + (badgeOpen(sh) ? ' ✓' : '') + '</div></div></a>';
+          '<div class="pprice">' + priceHtml(p) + '</div>' +
+          '<div class="pmeta">' + esc(where) + (prem ? ' ★' : badgeOpen(sh) ? ' ✓' : '') + '</div></div></a>';
       }
-      function shopCard(s) {
-        return '<a class="scard" href="#/shop/' + esc(s.id) + '"><div class="av">' + esc((s.name || "S").charAt(0).toUpperCase()) + '</div>' +
-          '<div class="sbody"><b>' + esc(s.name) + '</b> ' + badgeHtml(s) + '<div class="sub">' + esc(s.neighborhood || "Dire Dawa") + '</div></div></a>';
+
+      function shopCard3d(s, meta) {
+        meta = meta || {};
+        var prem = isPremiumShop(s);
+        var cover = safeHttps(s.cover_image_url) || meta.fallbackImg || "";
+        var accent = safeHex(s.accent_color) || (prem ? "#f59e0b" : "#10b981");
+        var coverStyle = cover
+          ? 'background-image:linear-gradient(180deg,rgba(11,15,23,.2),rgba(11,15,23,.78)),url(\'' + esc(encodeURI(cover).replace(/'/g, "%27")) + '\')'
+          : 'background:linear-gradient(135deg,' + esc(accent) + '55 0%, #161e2e 100%)';
+        var catName = meta.catName || "";
+        var subLine = s.tagline ? esc(s.tagline) : (catName ? esc(catName) + " • Dire Dawa" : "Local storefront");
+        var count = meta.count || 0;
+        var loc = esc(s.neighborhood || "Dire Dawa") + (s.address_text ? " · " + esc(s.address_text) : "");
+        return '<article class="shop-card3d ' + (prem ? 'is-prem' : '') + '">' +
+          '<a href="#/shop/' + esc(s.id) + '" style="display:block;color:inherit">' +
+            '<div class="shop-cover" style="' + coverStyle + '">' +
+              '<div class="shop-cover-badge">' + badgeHtml(s) + '</div>' +
+            '</div>' +
+          '</a>' +
+          '<div class="shop-main">' +
+            '<div class="shop-av-wrap">' +
+              '<a href="#/shop/' + esc(s.id) + '" class="av" style="background:linear-gradient(135deg,' + esc(accent) + ',#38bdf8)">' + esc((s.name || "S").charAt(0).toUpperCase()) + '</a>' +
+              '<span class="bd">' + esc(count) + ' listing' + (count === 1 ? '' : 's') + '</span>' +
+            '</div>' +
+            '<a class="shop-title-link" href="#/shop/' + esc(s.id) + '"><h3>' + esc(s.name) + '</h3></a>' +
+            '<div class="sub">' + subLine + '</div>' +
+            '<div class="sub">📍 ' + loc + '</div>' +
+            '<div class="shop-foot">' +
+              '<a class="btn sm" href="#/shop/' + esc(s.id) + '">Visit shop</a>' +
+              '<button type="button" class="btn sm pri" data-act="contact" data-kind="shop" data-id="' + esc(s.id) + '">📞 Call / Contact</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
       }
+
+      async function buildShopMetas(shops) {
+        var metas = {};
+        if (!shops || !shops.length) return metas;
+        var ids = shops.map(function (s) { return s.id; });
+        var catMap = {};
+        S.cats.forEach(function (c) { catMap[c.id] = c.name; });
+        shops.forEach(function (s) {
+          metas[s.id] = { count: 0, fallbackImg: "", catName: catMap[s.category_id] || "" };
+        });
+        var r = await sb.from("products")
+          .select("id,shop_id,product_images(storage_path,display_order)")
+          .in("shop_id", ids)
+          .is("deleted_at", null)
+          .eq("moderation", "approved")
+          .order("created_at", { ascending: false })
+          .limit(300);
+        (r.data || []).forEach(function (p) {
+          var m = metas[p.shop_id];
+          if (!m) return;
+          m.count++;
+          if (!m.fallbackImg) {
+            var u = photoUrl(p);
+            if (u) m.fallbackImg = u;
+          }
+        });
+        return metas;
+      }
+
       function joinButton(cls) {
         var link = tgLink(S.site.telegram_handle || CFG.handle) || tgLink(CFG.handle);
         return '<a class="' + (cls || "tgjoin") + '" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">✈️ Join @' + esc(tgUser(S.site.telegram_handle || CFG.handle)) + '</a>';
@@ -880,46 +1351,82 @@
         var bg = safeHttps(c.banner_image);
         var heroStyle = bg ? ' style="background-image:linear-gradient(90deg,rgba(11,15,23,.92),rgba(11,15,23,.55)),url(\'' + esc(encodeURI(bg).replace(/'/g, "%27")) + '\')"' : '';
         app.innerHTML = skeleton();
+        var nowIso = new Date().toISOString();
         var r = await Promise.all([
-          sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
-            .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(12),
-          sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(8)
+          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,product_images(storage_path,display_order)")
+            .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(14),
+          sb.from("shops").select("id,name,neighborhood,address_text,verified_until,tier,premium_until,tagline,accent_color,cover_image_url,category_id")
+            .eq("status", "active").order("created_at", { ascending: false }).limit(10),
+          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,product_images(storage_path,display_order)")
+            .is("deleted_at", null).eq("moderation", "approved").gt("featured_until", nowIso).order("featured_until", { ascending: false }).limit(10)
         ]);
         if (seq !== routeSeq) return;
-        var prods = r[0].data || [], shops = (r[1].data || []).slice().sort(function (a, b) { return (badgeOpen(b) ? 1 : 0) - (badgeOpen(a) ? 1 : 0); });
-        var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        var prods = r[0].data || [];
+        var shops = (r[1].data || []).slice().sort(function (a, b) {
+          var pa = isPremiumShop(a) ? 2 : badgeOpen(a) ? 1 : 0;
+          var pb = isPremiumShop(b) ? 2 : badgeOpen(b) ? 1 : 0;
+          return pb - pa;
+        }).slice(0, 6);
+        var featured = r[2].data || [];
+        var allShopIds = prods.concat(featured).map(function (p) { return p.shop_id; });
+        var resExtra = await Promise.all([shopMapFor(allShopIds), buildShopMetas(shops)]);
         if (seq !== routeSeq) return;
+        var map = resExtra[0], shopMetas = resExtra[1];
+
         var cats = S.cats.map(function (x) {
           return '<a class="cat" href="#/explore/' + esc(x.id) + '"><span>' + esc(x.icon || "📦") + '</span><small>' + esc(x.name) + '</small></a>';
         }).join("");
+
+        var forYouHtml = featured.length ? (
+          secHeader("✨ For You", '<a class="sub" href="#/explore">See all →</a>') +
+          '<div class="foryou-strip">' + featured.map(function (p) { return prodCard(p, map, "fy-card"); }).join("") + '</div>'
+        ) : '';
+
         app.innerHTML =
           (c.announcement ? '<div class="notice">📢 ' + esc(c.announcement) + '</div>' : '') +
           '<section class="hero hero-' + esc(c.banner_size || "small") + '"' + heroStyle + '>' +
-            '<div class="hero-top">' + joinButton("tgjoin sm") + '</div>' +
+            '<div class="hero-top">' + joinButton("tgjoin sm") +
+              '<button type="button" class="deliv-pill" data-act="deliverySoon">🚚 Delivery <b>Soon</b></button>' +
+            '</div>' +
             '<h1>' + esc(c.hero_title) + '</h1><p>' + esc(c.hero_text) + '</p>' +
             '<div class="row"><a class="btn pri" href="#/explore">Browse products</a><a class="btn" href="#/shops">Shops</a></div>' +
           '</section>' +
           '<div class="row between sellrow"><span class="sub">Have something to sell?</span><a class="btn pri sm" href="#/sell">＋ ' + esc(c.sell_label || "Sell") + '</a></div>' +
-          '<h2>Categories</h2><div class="cats">' + (cats || '<p class="sub">No categories yet.</p>') + '</div>' +
-          '<h2>Verified and active shops</h2><div class="stack">' + (shops.map(shopCard).join("") || '<div class="empty">No shops yet. <a href="#/account/shop">Register your shop</a></div>') + '</div>' +
-          '<h2>Latest listings</h2><div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. Be the first to sell something.</div>') + '</div>';
+          '<div class="feed-duo">' +
+            '<a class="feed-btn" href="#/addis-neger"><div class="feed-ico an">🗞️</div><div><b>Addis Neger</b><small>Local updates & talk</small></div></a>' +
+            '<a class="feed-btn" href="#/jobs"><div class="feed-ico jb">💼</div><div><b>Jobs & Vacancy</b><small>Hiring & work</small></div></a>' +
+          '</div>' +
+          forYouHtml +
+          secHeader("📦 Categories") +
+          '<div class="cats">' + (cats || '<p class="sub">No categories yet.</p>') + '</div>' +
+          secHeader("🏪 Featured & Active Shops", '<a class="sub" href="#/shops">All shops →</a>') +
+          '<div class="stack">' + (shops.map(function (s) { return shopCard3d(s, shopMetas[s.id]); }).join("") || '<div class="empty">No shops yet. <a href="#/account/shop">Register your shop</a></div>') + '</div>' +
+          secHeader("🔥 Latest Listings", '<a class="sub" href="#/explore">Explore →</a>') +
+          '<div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. Be the first to sell something.</div>') + '</div>';
       }
 
       async function pageExplore(catId, seq) {
         app.innerHTML = skeleton();
-        var q = sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
-          .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(120);
+        var q = sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,created_at,product_images(storage_path,display_order)")
+          .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(140);
         if (catId) q = q.eq("category_id", catId);
         var r = await q;
         if (seq !== routeSeq) return;
-        var prods = r.data || [];
-        var map = await shopMapFor(prods.map(function (p) { return p.shop_id; }));
+        var raw = r.data || [];
+        var map = await shopMapFor(raw.map(function (p) { return p.shop_id; }));
         if (seq !== routeSeq) return;
+        // Sort premium shop listings first
+        var prods = raw.slice().sort(function (a, b) {
+          var pa = isPremiumShop(map[a.shop_id]) ? 1 : 0;
+          var pb = isPremiumShop(map[b.shop_id]) ? 1 : 0;
+          if (pb !== pa) return pb - pa;
+          return new Date(b.created_at) - new Date(a.created_at);
+        });
         var chips = '<a class="chip ' + (!catId ? 'on' : '') + '" href="#/explore">All</a>' + S.cats.map(function (x) {
           return '<a class="chip ' + (catId === x.id ? 'on' : '') + '" href="#/explore/' + esc(x.id) + '">' + esc(x.icon || "") + ' ' + esc(x.name) + '</a>';
         }).join("");
         app.innerHTML = '<h1 class="t">Explore</h1>' +
-          '<input id="search" class="search" type="search" placeholder="Search products" autocomplete="off">' +
+          '<input id="search" class="search" type="search" placeholder="Search products or neighborhoods" autocomplete="off">' +
           '<div class="chips">' + chips + '</div>' +
           '<div id="grid" class="grid" style="margin-top:12px">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No products here yet.</div>') + '</div>';
         var input = $("#search");
@@ -950,9 +1457,12 @@
         app.innerHTML =
           '<a class="back" href="#/explore">← Back</a>' +
           '<section class="card">' +
-            '<div class="pbig">' + (pic ? '<img alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') + '</div>' +
+            '<div class="pbig" style="position:relative">' +
+              (pic ? '<img alt="" src="' + esc(pic) + '">' : '<span class="ph">🛍️</span>') +
+              (p.discount_percent > 0 ? '<span class="disc-pill">-' + esc(p.discount_percent) + '% OFF</span>' : '') +
+            '</div>' +
             '<h1 class="t" style="font-size:22px">' + esc(p.title) + '</h1>' +
-            '<div class="pprice big">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + ' <span class="sub">' + esc(p.pricing) + '</span></div>' +
+            '<div class="pprice big">' + priceHtml(p) + ' <span class="sub">' + esc(p.pricing) + '</span></div>' +
             '<p class="sub">' + esc(availLabel(p.availability)) + ' · ' + esc(p.condition.replace(/_/g, " ")) + ' · 📍 ' + esc(p.neighborhood) + '</p>' +
             (p.description ? '<p style="white-space:pre-wrap">' + esc(p.description) + '</p>' : '') +
             (sh ? '<p>Sold by <a href="#/shop/' + esc(sh.id) + '"><b>' + esc(sh.name) + '</b></a> ' + badgeHtml(sh) + '</p>' : '') +
@@ -963,40 +1473,158 @@
       async function pageShops(seq) {
         app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
           '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' + skeleton();
-        var r = await sb.from("shops").select("id,name,neighborhood,verified_until").eq("status", "active").order("created_at", { ascending: false }).limit(100);
+        var r = await sb.from("shops").select("id,name,neighborhood,address_text,verified_until,tier,premium_until,tagline,accent_color,cover_image_url,category_id")
+          .eq("status", "active").order("created_at", { ascending: false }).limit(100);
         if (seq !== routeSeq) return;
-        var list = (r.data || []).slice().sort(function (a, b) { return (badgeOpen(b) ? 1 : 0) - (badgeOpen(a) ? 1 : 0); });
+        var list = (r.data || []).slice().sort(function (a, b) {
+          var pa = isPremiumShop(a) ? 2 : badgeOpen(a) ? 1 : 0;
+          var pb = isPremiumShop(b) ? 2 : badgeOpen(b) ? 1 : 0;
+          return pb - pa;
+        });
+        var metas = await buildShopMetas(list);
+        if (seq !== routeSeq) return;
         app.innerHTML = '<div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
           '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' +
-          '<div class="stack" style="margin-top:12px">' + (list.map(shopCard).join("") || '<div class="empty">No shops yet.</div>') + '</div>';
+          '<div class="stack" style="margin-top:12px">' + (list.map(function (s) { return shopCard3d(s, metas[s.id]); }).join("") || '<div class="empty">No shops yet.</div>') + '</div>';
       }
 
       async function pageShop(id, seq) {
-        var r = await sb.from("shops").select("id,name,description,neighborhood,address_text,verified_until,owner_id,status,telegram_username").eq("id", id).maybeSingle();
+        var r = await sb.from("shops").select("id,name,description,neighborhood,address_text,verified_until,owner_id,status,telegram_username,tier,premium_until,tagline,accent_color,cover_image_url,created_at").eq("id", id).maybeSingle();
         if (seq !== routeSeq) return;
         var s = r.data;
         if (!s || s.status !== "active") return notFound();
-        var ps = await sb.from("products").select("id,title,price_etb,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
-          .eq("shop_id", id).is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(60);
+        var ps = await sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,product_images(storage_path,display_order)")
+          .eq("shop_id", id).is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(80);
         if (seq !== routeSeq) return;
+        var prods = ps.data || [];
         var mine = S.user && S.user.id === s.owner_id;
+        var prem = isPremiumShop(s);
         var contact = S.user
           ? '<button class="btn pri" data-act="contact" data-kind="shop" data-id="' + esc(s.id) + '">📞 Show contact</button>'
           : '<button class="btn pri" data-act="signin">Sign in to see contact</button>';
         var map = {}; map[s.id] = s;
-        app.innerHTML =
-          '<a class="back" href="#/shops">← Shops</a>' +
-          '<section class="card">' +
-            '<div class="row"><div class="av big">' + esc(s.name.charAt(0).toUpperCase()) + '</div>' +
-            '<div><h1 class="t" style="margin:0;font-size:22px">' + esc(s.name) + '</h1><div style="margin-top:4px">' + badgeHtml(s) + '</div></div></div>' +
-            (s.description ? '<p style="white-space:pre-wrap;margin-top:12px">' + esc(s.description) + '</p>' : '') +
-            '<p class="sub">📍 ' + esc(s.neighborhood || "Dire Dawa") + (s.address_text ? ' · ' + esc(s.address_text) : '') + '</p>' +
-            '<div class="row" style="margin-top:10px">' + contact +
-              (tgLink(s.telegram_username) ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tgLink(s.telegram_username)) + '">Telegram</a>' : '') +
-              (mine ? '<a class="btn" href="#/account/shop">Manage my shop</a>' : '') +
+        var cover = safeHttps(s.cover_image_url);
+        var accent = safeHex(s.accent_color) || (prem ? "#f59e0b" : "#10b981");
+        var bannerStyle = cover
+          ? 'background-image:linear-gradient(180deg,rgba(11,15,23,.18),rgba(11,15,23,.85)),url(\'' + esc(encodeURI(cover).replace(/'/g, "%27")) + '\')'
+          : 'background:linear-gradient(135deg,' + esc(accent) + '66 0%, #101725 100%)';
+
+        var headerHtml;
+        if (prem) {
+          headerHtml =
+            '<div class="sf-sticky">' +
+              '<div class="row" style="gap:8px;min-width:0"><a class="back" style="margin:0" href="#/shops">←</a><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.name) + '</b></div>' +
+              contact +
             '</div>' +
-          '</section>' +
-          '<h2>Products</h2><div class="grid">' + ((ps.data || []).map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No active listings yet.</div>') + '</div>';
+            '<section class="sf-hero" style="margin-top:8px">' +
+              '<div class="sf-banner" style="' + bannerStyle + '">' +
+                '<span class="prem-ribbon">★ Premium Storefront</span>' +
+              '</div>' +
+              '<div style="padding:0 14px 14px">' +
+                '<div class="row" style="margin-top:-26px;align-items:flex-end">' +
+                  '<div class="av big" style="background:linear-gradient(135deg,' + esc(accent) + ',#38bdf8)">' + esc(s.name.charAt(0).toUpperCase()) + '</div>' +
+                  '<div style="min-width:0;flex:1"><h1 class="t" style="font-size:21px">' + esc(s.name) + '</h1>' +
+                    (s.tagline ? '<div class="sub" style="color:var(--tx);font-weight:600">' + esc(s.tagline) + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="sf-stats">' +
+                  '<div class="sf-stat"><b>' + esc(prods.length) + '</b><span>Active listings</span></div>' +
+                  '<div class="sf-stat"><b>' + esc(dateStr(s.created_at)) + '</b><span>Joined</span></div>' +
+                '</div>' +
+                (s.description ? '<p style="white-space:pre-wrap;margin-top:12px">' + esc(s.description) + '</p>' : '') +
+                '<p class="sub">📍 ' + esc(s.neighborhood || "Dire Dawa") + (s.address_text ? ' · ' + esc(s.address_text) : '') + '</p>' +
+                '<div class="row" style="margin-top:10px">' + contact +
+                  (tgLink(s.telegram_username) ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tgLink(s.telegram_username)) + '">Telegram</a>' : '') +
+                  (mine ? '<a class="btn" href="#/account/shop">Manage shop</a>' : '') +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        } else {
+          headerHtml =
+            '<a class="back" href="#/shops">← Shops</a>' +
+            '<section class="card">' +
+              '<div class="row"><div class="av big">' + esc(s.name.charAt(0).toUpperCase()) + '</div>' +
+              '<div><h1 class="t" style="margin:0;font-size:22px">' + esc(s.name) + '</h1><div style="margin-top:4px">' + badgeHtml(s) + '</div></div></div>' +
+              (s.description ? '<p style="white-space:pre-wrap;margin-top:12px">' + esc(s.description) + '</p>' : '') +
+              '<p class="sub">📍 ' + esc(s.neighborhood || "Dire Dawa") + (s.address_text ? ' · ' + esc(s.address_text) : '') + '</p>' +
+              '<div class="row" style="margin-top:10px">' + contact +
+                (tgLink(s.telegram_username) ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tgLink(s.telegram_username)) + '">Telegram</a>' : '') +
+                (mine ? '<a class="btn" href="#/account/shop">Manage my shop</a>' : '') +
+              '</div>' +
+            '</section>';
+        }
+
+        var listCls = (prem && s.layout === "featured") ? "featured-list" : "grid";
+        app.innerHTML = headerHtml +
+          secHeader("🛍️ Products (" + prods.length + ")") +
+          '<div class="' + listCls + '">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No active listings yet.</div>') + '</div>';
+      }
+
+      // Community Feeds: Addis Neger & Jobs
+      async function pageFeed(kind, seq) {
+        var isJob = kind === "job";
+        app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
+          '<button class="btn pri sm" data-act="newCommunityPost" data-kind="' + esc(kind) + '">＋ Post</button></div>' + skeleton();
+        var r = await sb.rpc("list_community_posts", { p_kind: kind, p_limit: 80 });
+        if (seq !== routeSeq) return;
+        if (r.error) return fail(r.error);
+        var posts = r.data || [];
+        var activeFilter = "all";
+
+        function renderPosts() {
+          var list = posts.filter(function (p) {
+            return !isJob || activeFilter === "all" || p.post_type === activeFilter;
+          });
+          var typeNames = { hiring: "Hiring", seeking: "Seeking work", question: "Question" };
+          var html = list.map(function (p) {
+            var initial = esc((p.author_name || "M").charAt(0).toUpperCase());
+            var contactBtn = S.user
+              ? '<button class="btn sm pri" data-act="postContact" data-id="' + esc(p.id) + '">✈️ Show Contact</button>'
+              : '<button class="btn sm" data-act="signin">Sign in for Telegram</button>';
+            return '<article class="card">' +
+              '<div class="row between">' +
+                '<div class="row" style="gap:9px">' +
+                  '<div class="av" style="width:36px;height:36px;font-size:14px">' + initial + '</div>' +
+                  '<div><b style="font-size:13px">' + esc(p.author_name || "Member") + '</b><div class="sub" style="margin:0">' + ago(p.created_at) + '</div></div>' +
+                '</div>' +
+                (isJob && p.post_type ? '<span class="kind">' + esc(typeNames[p.post_type] || p.post_type) + '</span>' : '') +
+              '</div>' +
+              '<h3 style="margin:9px 0 4px;font-size:15px">' + esc(p.title) + '</h3>' +
+              (p.body ? '<p class="sub clamp2" style="color:var(--tx);white-space:pre-wrap;margin:0 0 10px">' + esc(p.body) + '</p>' : '') +
+              '<div class="row end">' + contactBtn + '</div>' +
+            '</article>';
+          }).join("");
+          var box = $("#feedList");
+          if (box) box.innerHTML = html || '<div class="empty">No posts yet. Be the first to share.</div>';
+        }
+
+        var filterHtml = isJob
+          ? '<div class="seg" id="jobSeg" style="margin:10px 0 12px">' +
+              [["all", "All"], ["hiring", "Hiring"], ["seeking", "Seeking work"], ["question", "Question"]].map(function (t) {
+                return '<button type="button" data-f="' + t[0] + '" class="' + (t[0] === "all" ? "on" : "") + '">' + t[1] + '</button>';
+              }).join("") +
+            '</div>'
+          : '';
+
+        app.innerHTML =
+          '<a class="back" href="#/home">← Home</a>' +
+          '<div class="row between"><div><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
+          '<p class="sub">' + (isJob ? "Text-only local jobs, work requests & questions." : "Text-only Dire Dawa updates & community talk.") + '</p></div>' +
+          '<button class="btn pri sm" data-act="newCommunityPost" data-kind="' + esc(kind) + '">＋ Post</button></div>' +
+          filterHtml +
+          '<div id="feedList" class="stack" style="margin-top:10px"></div>';
+        renderPosts();
+
+        var seg = $("#jobSeg");
+        if (seg) {
+          seg.addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-f]");
+            if (!b) return;
+            activeFilter = b.dataset.f;
+            Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+            renderPosts();
+          });
+        }
       }
 
       async function pageChannel(seq) {
@@ -1021,21 +1649,26 @@
       async function pageSell(seq) {
         if (!S.user) return (app.innerHTML = '<h1 class="t">Sell</h1>' + signedOutBox("Sign in with Google to post a product."));
         if (needsPhone()) { profileModal(true); return (app.innerHTML = '<div class="empty">Add your phone number to continue.</div>'); }
-        var shops = await sb.from("shops").select("id,name,status").eq("owner_id", S.user.id);
+        var shops = await sb.from("shops").select("id,name,status,tier,premium_until").eq("owner_id", S.user.id);
         if (seq !== routeSeq) return;
         var mine = (shops.data || []).filter(function (s) { return s.status === "active"; });
+        var hasPrem = mine.some(isPremiumShop);
+        var maxPhotos = hasPrem ? 20 : 3;
         var cats = S.cats.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join("");
         app.innerHTML = '<a class="back" href="#/account">← My Account</a><h1 class="t">Post a product</h1>' +
-          '<form class="card fl" data-form="product" style="margin-top:10px">' +
-            '<div class="fld"><label>Title</label><input name="title" required maxlength="140"></div>' +
+          '<form class="card fl" data-form="product" data-maxphotos="' + maxPhotos + '" style="margin-top:10px">' +
+            '<div class="fld"><label>Title</label><input name="title" required minlength="2" maxlength="140"></div>' +
             '<div class="two"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" placeholder="e.g. 12500"></div>' +
               '<div class="fld"><label>Pricing</label><select name="pricing"><option value="fixed">Fixed</option><option value="negotiable">Negotiable</option><option value="free">Free</option></select></div></div>' +
             '<div class="two"><div class="fld"><label>Category</label><select name="category" required><option value="">Choose</option>' + cats + '</select></div>' +
               '<div class="fld"><label>Condition</label><select name="condition"><option value="new">New</option><option value="like_new">Like new</option><option value="used">Used</option><option value="refurbished">Refurbished</option></select></div></div>' +
             '<div class="two"><div class="fld"><label>Neighborhood</label><input name="neighborhood" required maxlength="80" placeholder="Kezira, Sabian…"></div>' +
-              '<div class="fld"><label>Sell as</label><select name="shop"><option value="">Myself</option>' + mine.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join("") + '</select></div></div>' +
+              '<div class="fld"><label>Sell as</label><select name="shop"><option value="">Myself (max 3 photos)</option>' + mine.map(function (s) {
+                var lim = isPremiumShop(s) ? "20 photos" : "3 photos";
+                return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + lim + ')</option>';
+              }).join("") + '</select></div></div>' +
             '<div class="fld"><label>Description</label><textarea name="description" maxlength="2000"></textarea></div>' +
-            '<div class="fld"><label>Photo</label><input name="photo" type="file" accept="image/*"></div>' +
+            '<div class="fld"><label>Photos (up to ' + maxPhotos + ' for active tier)</label><input name="photo" type="file" accept="image/*" multiple></div>' +
             '<div class="row end"><button class="btn pri">Publish</button></div>' +
           '</form>';
       }
@@ -1045,12 +1678,24 @@
         app.innerHTML = skeleton();
         var uid = S.user.id;
         var r = await Promise.all([
-          sb.from("shops").select("id,name,status,verified_until,neighborhood").eq("owner_id", uid).maybeSingle(),
-          sb.from("products").select("id,title,price_etb,availability,pricing,moderation,deleted_at,shop_id").eq("seller_id", uid).is("deleted_at", null).order("created_at", { ascending: false }).limit(100)
+          sb.from("shops").select("id,name,status,verified_until,neighborhood,tier,premium_until,tagline,accent_color,layout,cover_image_url").eq("owner_id", uid).maybeSingle(),
+          sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,availability,pricing,moderation,deleted_at,shop_id,featured_until,view_count").eq("seller_id", uid).is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
+          sb.rpc("shop_analytics")
         ]);
         if (seq !== routeSeq) return;
-        var shop = r[0].data, prods = r[1].data || [];
+        var shop = r[0].data, prods = r[1].data || [], analytics = (r[2] && r[2].data) || {};
+        var prem = isPremiumShop(shop);
         var suspended = S.profile && S.profile.is_suspended;
+
+        var analyticsHtml = (prem && analytics.has_shop) ? (
+          '<div class="stats" style="margin-top:10px">' +
+            '<div class="stat"><b>' + esc(analytics.total_views || 0) + '</b><span>Total listing views</span></div>' +
+            '<div class="stat"><b>' + esc(analytics.listings_live || 0) + ' / ' + esc(analytics.listings_total || 0) + '</b><span>Live / Total listings</span></div>' +
+            '<div class="stat"><b>' + esc(analytics.featured_active || 0) + '</b><span>Featured in For You</span></div>' +
+            '<div class="stat"><b>' + (analytics.premium_until ? dateStr(analytics.premium_until) : "Active") + '</b><span>Premium until</span></div>' +
+          '</div>'
+        ) : '';
+
         var shopBlock;
         if (!shop) {
           shopBlock = '<div class="card"><p class="sub">You do not have a shop yet. A shop shows your name and contact on the Shops page after review.</p>' +
@@ -1060,21 +1705,46 @@
             '<div class="row between"><div><b>' + esc(shop.name) + '</b> ' + badgeHtml(shop) + '</div>' + statusPill(shop.status) + '</div>' +
             '<p class="sub">' + (shop.status === "pending" ? "Waiting for review by the team. It will appear on the Shops page once approved." :
               shop.status === "suspended" ? "This shop is suspended. Contact the team on the official channel." :
-              "Your shop is live.") + '</p>' +
-            '<div class="row"><button class="btn sm" data-act="editShop">Edit shop</button>' +
-              '<a class="btn sm" href="#/shop/' + esc(shop.id) + '">View storefront</a></div>' +
+              (prem ? "Premium storefront active." : "Your shop is live.")) + '</p>' +
+            '<div class="row">' +
+              '<button class="btn sm" data-act="editShop">Edit shop</button>' +
+              (prem ? '<button class="btn sm pri" data-act="shopAppearance">✨ Storefront appearance</button>' : '') +
+              '<a class="btn sm" href="#/shop/' + esc(shop.id) + '">View storefront</a>' +
+            '</div>' +
+            analyticsHtml +
             '<div id="badgeBox">' + skeleton() + '</div></div>';
         }
+
         var prodRows = prods.map(function (p) {
-          var others = ["available", "reserved", "sold", "not_available"].filter(function (a) { return a !== p.availability; });
-          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(p.title) + '</b>' +
-            '<div class="sub">' + (p.pricing === "free" ? "Free" : money(p.price_etb)) + ' · ' + esc(availLabel(p.availability)) + (p.moderation === "hidden" ? ' · hidden by team' : '') + '</div></div></div>' +
-            '<div class="row" style="margin-top:8px">' +
+          var isFeat = p.featured_until && new Date(p.featured_until) > new Date();
+          var statusCtrl;
+          if (prem) {
+            statusCtrl = '<div class="seg" style="margin-top:8px">' +
+              [["available", "Available"], ["reserved", "Reserved"], ["sold", "Sold"], ["not_available", "Unavailable"]].map(function (st) {
+                return '<button type="button" data-act="setStatus" data-id="' + esc(p.id) + '" data-v="' + st[0] + '" class="' + (p.availability === st[0] ? "on" : "") + '">' + st[1] + '</button>';
+              }).join("") +
+            '</div>';
+          } else {
+            var others = ["available", "reserved", "sold", "not_available"].filter(function (a) { return a !== p.availability; });
+            statusCtrl = '<div class="row" style="margin-top:8px">' +
               others.map(function (a) { return '<button class="btn sm" data-act="setStatus" data-id="' + esc(p.id) + '" data-v="' + esc(a) + '">' + esc(a.replace(/_/g, " ")) + '</button>'; }).join("") +
-              '<button class="btn sm" data-act="editProduct" data-id="' + esc(p.id) + '">Edit</button>' +
+            '</div>';
+          }
+          var premTools = prem && p.shop_id ? (
+            '<button class="btn sm" data-act="discountModal" data-id="' + esc(p.id) + '" data-orig="' + esc(p.original_price_etb || p.price_etb) + '" data-disc="' + esc(p.discount_percent || 0) + '">% Discount</button>' +
+            '<button class="btn sm ' + (isFeat ? 'pri' : '') + '" data-act="toggleFeatured" data-id="' + esc(p.id) + '" data-on="' + (isFeat ? '0' : '1') + '">' + (isFeat ? '★ Featured' : '☆ Feature 30d') + '</button>'
+          ) : '';
+
+          return '<article class="card"><div class="row between"><div style="min-width:0"><b>' + esc(p.title) + '</b>' +
+            '<div class="sub">' + priceHtml(p) + ' · ' + esc(availLabel(p.availability)) + (p.moderation === "hidden" ? ' · hidden by team' : '') + '</div></div></div>' +
+            statusCtrl +
+            '<div class="row" style="margin-top:8px">' +
+              premTools +
+              '<button class="btn sm" data-act="editProduct" data-id="' + esc(p.id) + '">Edit & Photos</button>' +
               '<button class="btn sm danger" data-act="deleteProduct" data-id="' + esc(p.id) + '">Delete</button>' +
             '</div></article>';
         }).join("");
+
         app.innerHTML =
           '<h1 class="t">My Account</h1>' +
           (suspended ? '<div class="notice bad">Your account is suspended. Contact the team on the official channel.</div>' : '') +
@@ -1083,9 +1753,8 @@
             '<div class="sub">' + esc(S.user.email || "") + ' · ' + esc((S.profile && S.profile.phone_e164) || "no phone yet") + '</div></div>' +
             '<div class="row"><button class="btn sm" data-act="editProfile">Edit</button>' + (S.isAdmin ? '<a class="btn sm pri" href="#/admin">Admin</a>' : '') + '</div>' +
           '</section>' +
-          '<h2>My shop</h2>' + shopBlock +
-          '<h2>My listings</h2>' +
-          '<div class="row" style="margin-bottom:10px"><a class="btn pri sm" href="#/sell">＋ Post a product</a></div>' +
+          secHeader("🏪 My Shop") + shopBlock +
+          secHeader("📦 My Listings", '<a class="btn pri sm" href="#/sell">＋ Post</a>') +
           '<div class="stack">' + (prodRows || '<div class="empty">No listings yet.</div>') + '</div>' +
           '<div class="row" style="margin:22px 0"><button class="btn" data-act="signout">Sign out</button></div>';
         if (shop) loadBadgeBox(shop, seq);
@@ -1099,19 +1768,19 @@
         if (seq !== routeSeq || !$("#badgeBox")) return;
         var packs = (pk.data || []).map(function (p) {
           return '<div class="pkg"><div class="row between"><b>' + esc(p.name) + '</b><b>' + money(p.price_etb) + '</b></div>' +
-            '<div class="sub">' + esc(p.duration_days) + ' days of verified badge' + (p.description ? ' · ' + esc(p.description) : '') + '</div>' +
-            (badgeOpen(shop) ? '' : '<button class="btn sm pri" style="margin-top:8px" data-act="buyBadge" data-id="' + esc(p.id) + '" data-shop="' + esc(shop.id) + '">Get verified</button>') + '</div>';
+            '<div class="sub">' + esc(p.duration_days) + ' days of Premium + Verified badge' + (p.description ? ' · ' + esc(p.description) : '') + '</div>' +
+            (isPremiumShop(shop) ? '' : '<button class="btn sm pri" style="margin-top:8px" data-act="buyBadge" data-id="' + esc(p.id) + '" data-shop="' + esc(shop.id) + '">Upgrade to Premium</button>') + '</div>';
         }).join("") || '<p class="sub">No badge packages are open right now.</p>';
         var reqs = (rq.data || []).map(function (x) {
           return '<div class="row between sub" style="padding:6px 0;border-top:1px solid var(--ln)"><span>' + esc(x.package_name) + ' · ' + esc(x.reference) + ' · ' + dateStr(x.created_at) + (x.admin_note ? ' — ' + esc(x.admin_note) : '') + '</span>' + statusPill(x.status === "approved" ? "active" : x.status === "rejected" ? "suspended" : "pending") + '</div>';
         }).join("");
-        box.innerHTML = '<h3 style="margin:14px 0 8px;font-size:15px">Verified badge</h3>' +
+        box.innerHTML = '<h3 style="margin:14px 0 8px;font-size:15px">Premium & Verified Badge</h3>' +
           '<div class="notice">' + esc(S.site.payment_instructions) + '</div>' +
           '<div class="stack">' + packs + '</div>' +
           (reqs ? '<h3 style="margin:14px 0 4px;font-size:14px">Your requests</h3>' + reqs : '');
       }
 
-      var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badge requests"], ["shops", "Shops"], ["products", "Products"], ["users", "Users"], ["channel", "Channel"], ["packages", "Badge prices"], ["categories", "Categories"], ["settings", "Settings"]];
+      var ADMIN_TABS = [["dashboard", "Dashboard"], ["badges", "Badges"], ["shops", "Shops"], ["products", "Products"], ["feed", "Feed"], ["users", "Users"], ["channel", "Channel"], ["packages", "Packages"], ["categories", "Categories"], ["settings", "Settings"]];
       async function pageAdmin(section, seq) {
         if (!S.isAdmin) return (app.innerHTML = '<div class="empty">Admin only.</div>');
         section = section || "dashboard";
@@ -1119,7 +1788,7 @@
           return '<a href="#/admin/' + t[0] + '" class="' + (section === t[0] ? "on" : "") + '">' + t[1] + '</a>';
         }).join("") + '</div>';
         app.innerHTML = '<h1 class="t">Admin</h1>' + tabs + '<div id="adm">' + skeleton() + '</div>';
-        var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
+        var fn = { dashboard: adminDashboard, badges: adminBadges, shops: adminShops, products: adminProducts, feed: adminFeed, users: adminUsers, channel: adminChannel, packages: adminPackages, categories: adminCategories, settings: adminSettings }[section] || adminDashboard;
         await fn(seq);
       }
       function admBox(html, seq) {
@@ -1147,7 +1816,7 @@
           return '<article class="card"><div class="row between"><div><b>' + esc(x.shop_name) + '</b> · ' + esc(x.package_name) + '</div>' + actions + '</div>' +
             '<div class="sub">' + money(x.amount_etb) + ' · ' + esc(x.duration_days) + ' days · ' + esc(x.method) + ' · ref <b>' + esc(x.reference) + '</b> · ' + dateStr(x.created_at) + '</div></article>';
         }).join("");
-        admBox('<p class="sub">Check each reference against your payment account before you approve.</p><div class="stack">' + (rows || '<div class="empty">No badge requests yet.</div>') + '</div>', seq);
+        admBox('<p class="sub">Approving grants both the Verified badge and Premium tier.</p><div class="stack">' + (rows || '<div class="empty">No badge requests yet.</div>') + '</div>', seq);
       }
 
       async function adminShops(seq) {
@@ -1159,8 +1828,9 @@
             '<div class="row" style="margin-top:8px">' +
               (s.status !== "active" ? '<button class="btn sm pri" data-act="shopStatus" data-id="' + esc(s.id) + '" data-v="active">Approve</button>' : '') +
               (s.status !== "suspended" ? '<button class="btn sm danger" data-act="shopStatus" data-id="' + esc(s.id) + '" data-v="suspended">Suspend</button>' : '') +
-              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="365">Badge 1 year</button>' +
-              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="0">Remove badge</button>' +
+              '<button class="btn sm pri" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="30">Premium 30d</button>' +
+              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="365">Premium 1yr</button>' +
+              '<button class="btn sm" data-act="shopBadge" data-id="' + esc(s.id) + '" data-days="0">Set Basic</button>' +
             '</div></article>';
         }).join("");
         admBox('<div class="stack">' + (rows || '<div class="empty">No shops yet.</div>') + '</div>', seq);
@@ -1177,6 +1847,21 @@
             '</div></article>';
         }).join("");
         admBox('<div class="stack">' + (rows || '<div class="empty">No listings.</div>') + '</div>', seq);
+      }
+
+      async function adminFeed(seq) {
+        var r = await sb.rpc("admin_list_community_posts");
+        if (r.error) return fail(r.error);
+        var rows = (r.data || []).map(function (p) {
+          return '<article class="card"><div class="row between"><div><b>' + esc(p.title) + '</b> <span class="kind">' + esc(p.kind) + (p.post_type ? ' · ' + esc(p.post_type) : '') + '</span> ' +
+            (p.is_hidden ? '<span class="bd bad">hidden</span>' : '<span class="bd ok">visible</span>') + '</div></div>' +
+            (p.body ? '<p class="sub" style="margin-top:6px">' + esc(p.body) + '</p>' : '') +
+            '<div class="row" style="margin-top:8px">' +
+              '<button class="btn sm" data-act="feedHide" data-id="' + esc(p.id) + '" data-v="' + (p.is_hidden ? "0" : "1") + '">' + (p.is_hidden ? "Unhide" : "Hide") + '</button>' +
+              '<button class="btn sm danger" data-act="feedDelete" data-id="' + esc(p.id) + '">Delete</button>' +
+            '</div></article>';
+        }).join("");
+        admBox('<div class="stack">' + (rows || '<div class="empty">No community or job posts yet.</div>') + '</div>', seq);
       }
 
       async function adminUsers(seq) {
@@ -1206,7 +1891,6 @@
             '</div></article>';
         }).join("");
         admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPost">＋ New channel post</button></div>' +
-          '<p class="sub">Use posts to promote verified badges, offers and news. Nothing goes public until you press Publish.</p>' +
           '<div class="stack" style="margin-top:10px">' + (rows || '<div class="empty">No posts yet.</div>') + '</div>', seq);
       }
 
@@ -1220,7 +1904,7 @@
             '<button class="btn sm danger" data-act="deletePackage" data-id="' + esc(p.id) + '">Delete</button></div></div></article>';
         }).join("");
         admBox('<div class="row" style="margin-bottom:12px"><button class="btn pri sm" data-act="newPackage">＋ New badge package</button></div>' +
-          '<div class="stack">' + (rows || '<div class="empty">No packages yet. Add your prices here; nothing is set for you.</div>') + '</div>', seq);
+          '<div class="stack">' + (rows || '<div class="empty">No packages yet.</div>') + '</div>', seq);
       }
 
       async function adminCategories(seq) {
@@ -1238,19 +1922,36 @@
 
       async function adminSettings(seq) {
         var s = S.site;
-        admBox('<form class="card fl" data-form="siteSettings">' +
-          '<div class="fld"><label>Telegram channel handle (without @)</label><input name="telegram_handle" maxlength="32" value="' + esc(s.telegram_handle) + '"></div>' +
-          '<div class="fld"><label>Banner title</label><input name="hero_title" maxlength="90" value="' + esc(s.hero_title) + '"></div>' +
-          '<div class="fld"><label>Banner text</label><textarea name="hero_text" maxlength="240">' + esc(s.hero_text) + '</textarea></div>' +
-          '<div class="two"><div class="fld"><label>Banner size</label><select name="banner_size">' +
-            ["small", "medium", "large"].map(function (k) { return '<option value="' + k + '"' + (s.banner_size === k ? ' selected' : '') + '>' + k + '</option>'; }).join("") + '</select></div>' +
-            '<div class="fld"><label>Banner image link (https)</label><input name="banner_image" maxlength="300" value="' + esc(s.banner_image) + '"></div></div>' +
-          '<div class="two"><div class="fld"><label>Sell button label</label><input name="sell_label" maxlength="40" value="' + esc(s.sell_label) + '"></div>' +
-            '<div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="' + esc(s.announcement) + '"></div></div>' +
-          '<div class="fld"><label>Payment instructions for badge buyers</label><textarea name="payment_instructions" maxlength="800">' + esc(s.payment_instructions) + '</textarea></div>' +
-          '<div class="row end"><button class="btn pri">Save settings</button></div></form>', seq);
+        var pmRes = await sb.rpc("admin_list_payment_methods");
+        if (seq !== routeSeq) return;
+        var methods = (pmRes && pmRes.data) || [];
+        var pmRows = methods.map(function (m) {
+          return '<div class="pkg row between"><div style="min-width:0"><b>' + esc(m.provider) + '</b> · ' + esc(m.account_name) +
+            '<div class="sub">' + esc(m.account_number) + (m.note ? ' · ' + esc(m.note) : '') + ' ' + (m.is_active ? '<span class="bd ok">active</span>' : '<span class="bd">off</span>') + '</div></div>' +
+            '<div class="row"><button type="button" class="btn sm" data-act="editPayMethod" data-id="' + esc(m.id) + '">Edit</button>' +
+            '<button type="button" class="btn sm danger" data-act="delPayMethod" data-id="' + esc(m.id) + '">Delete</button></div></div>';
+        }).join("");
+
+        admBox(
+          '<div class="card" style="margin-bottom:14px">' +
+            '<div class="row between"><h3 style="font-size:15px">Payment Methods</h3><button type="button" class="btn pri sm" data-act="newPayMethod">＋ Add method</button></div>' +
+            '<p class="sub">Shown to buyers upgrading their shop to Premium.</p>' +
+            '<div class="stack" style="margin-top:8px">' + (pmRows || '<p class="sub">No payment methods configured.</p>') + '</div>' +
+          '</div>' +
+          '<form class="card fl" data-form="siteSettings">' +
+            '<div class="fld"><label>Telegram channel handle (without @)</label><input name="telegram_handle" maxlength="32" value="' + esc(s.telegram_handle) + '"></div>' +
+            '<div class="fld"><label>Banner title</label><input name="hero_title" maxlength="90" value="' + esc(s.hero_title) + '"></div>' +
+            '<div class="fld"><label>Banner text</label><textarea name="hero_text" maxlength="240">' + esc(s.hero_text) + '</textarea></div>' +
+            '<div class="two"><div class="fld"><label>Banner size</label><select name="banner_size">' +
+              ["small", "medium", "large"].map(function (k) { return '<option value="' + k + '"' + (s.banner_size === k ? ' selected' : '') + '>' + k + '</option>'; }).join("") + '</select></div>' +
+              '<div class="fld"><label>Banner image link (https)</label><input name="banner_image" maxlength="300" value="' + esc(s.banner_image) + '"></div></div>' +
+            '<div class="two"><div class="fld"><label>Sell button label</label><input name="sell_label" maxlength="40" value="' + esc(s.sell_label) + '"></div>' +
+              '<div class="fld"><label>Announcement bar (empty = hidden)</label><input name="announcement" maxlength="160" value="' + esc(s.announcement) + '"></div></div>' +
+            '<div class="fld"><label>Payment instructions for badge buyers</label><textarea name="payment_instructions" maxlength="800">' + esc(s.payment_instructions) + '</textarea></div>' +
+            '<div class="row end"><button class="btn pri">Save settings</button></div></form>', seq);
       }
 
+      // Modals
       function profileModal(required) {
         var p = S.profile || {};
         modal('<h3>' + (required ? 'Complete your profile' : 'Edit profile') + '</h3><p class="sub">Buyers and sellers use this to contact you.</p>' +
@@ -1278,19 +1979,157 @@
             '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">' + (s ? "Save" : "Submit for review") + '</button></div>' +
           '</form>');
       }
+      async function appearanceModal() {
+        var r = await sb.rpc("get_my_shop");
+        var s = r.data;
+        if (!s || !isPremiumShop(s)) return toast("You don't have permission for this.", true);
+        var curAccent = safeHex(s.accent_color) || ACCENT_PRESETS[0];
+        var swatches = ACCENT_PRESETS.map(function (hex) {
+          return '<button type="button" class="swatch ' + (curAccent.toLowerCase() === hex.toLowerCase() ? "on" : "") + '" data-hex="' + hex + '" style="background:' + hex + '"></button>';
+        }).join("");
+        modal('<h3>✨ Storefront Appearance</h3><p class="sub">Customize how buyers see your Premium shop.</p>' +
+          '<form class="fl" data-form="appearance" style="margin-top:10px">' +
+            '<div class="fld"><label>Tagline (max 120 chars)</label><input name="tagline" maxlength="120" placeholder="Best electronics in Kezira…" value="' + esc(s.tagline || "") + '"></div>' +
+            '<div class="fld"><label>Accent Color</label><input type="hidden" name="accent" value="' + esc(curAccent) + '"><div class="swatch-row" id="swatches">' + swatches + '</div></div>' +
+            '<div class="fld"><label>Product Layout</label><select name="layout">' +
+              '<option value="grid"' + (s.layout !== "featured" ? " selected" : "") + '>Grid (2-column cards)</option>' +
+              '<option value="featured"' + (s.layout === "featured" ? " selected" : "") + '>Featured (Large horizontal cards)</option>' +
+            '</select></div>' +
+            '<div class="fld"><label>Cover Image URL (must start with https://)</label><input name="cover" maxlength="300" placeholder="https://…" value="' + esc(s.cover_image_url || "") + '"></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save Appearance</button></div>' +
+          '</form>');
+        var sw = $("#swatches");
+        if (sw) {
+          sw.addEventListener("click", function (e) {
+            var b = e.target.closest(".swatch");
+            if (!b) return;
+            Array.prototype.forEach.call(sw.querySelectorAll(".swatch"), function (x) { x.classList.remove("on"); });
+            b.classList.add("on");
+            var inp = md.querySelector('input[name="accent"]');
+            if (inp) inp.value = b.dataset.hex;
+          });
+        }
+      }
+
       async function editProductModal(id) {
-        var r = await sb.from("products").select("*").eq("id", id).maybeSingle();
+        var r = await sb.from("products").select("*,product_images(id,storage_path,display_order)").eq("id", id).maybeSingle();
         var p = r.data;
         if (!p) return toast("Listing not found.", true);
-        modal('<h3>Edit listing</h3><form class="fl" data-form="editProduct" data-id="' + esc(p.id) + '" style="margin-top:10px">' +
-          '<div class="fld"><label>Title</label><input name="title" required maxlength="140" value="' + esc(p.title) + '"></div>' +
+        var imgs = (p.product_images || []).slice().sort(function (a, b) { return a.display_order - b.display_order; });
+        var curImg = imgs[0];
+        var curUrl = curImg ? sb.storage.from(CFG.bucket).getPublicUrl(curImg.storage_path).data.publicUrl : "";
+        var maxPhotos = 3;
+        if (p.shop_id) {
+          var tierRes = await sb.rpc("shop_effective_tier", { p_shop: p.shop_id });
+          if (tierRes && tierRes.data && tierRes.data.active) maxPhotos = 20;
+        }
+        var previewHtml = curUrl
+          ? '<div class="pbig" style="max-height:170px;margin-bottom:8px"><img alt="" src="' + esc(curUrl) + '"></div>' +
+            '<div class="row between" style="margin-bottom:8px"><span class="sub">' + imgs.length + ' / ' + maxPhotos + ' photo(s) attached</span>' +
+            '<button type="button" class="btn sm danger" data-act="removeProductPhoto" data-id="' + esc(p.id) + '" data-imgid="' + esc(curImg.id) + '" data-path="' + esc(curImg.storage_path) + '">Remove Photo</button></div>'
+          : '<p class="sub">No photo attached yet (0 / ' + maxPhotos + ').</p>';
+
+        modal('<h3>Edit listing</h3><form class="fl" data-form="editProduct" data-id="' + esc(p.id) + '" data-maxphotos="' + maxPhotos + '" data-curcount="' + imgs.length + '" style="margin-top:10px">' +
+          previewHtml +
+          '<div class="fld"><label>' + (curUrl ? "Replace / Add Photo" : "Add Photo") + '</label><input name="photo" type="file" accept="image/*"></div>' +
+          '<div class="fld"><label>Title</label><input name="title" required minlength="2" maxlength="140" value="' + esc(p.title) + '"></div>' +
           '<div class="two"><div class="fld"><label>Price (ETB)</label><input name="price" inputmode="decimal" value="' + esc(p.price_etb) + '"></div>' +
             '<div class="fld"><label>Pricing</label><select name="pricing">' + ["fixed", "negotiable", "free"].map(function (k) { return '<option value="' + k + '"' + (p.pricing === k ? ' selected' : '') + '>' + k + '</option>'; }).join("") + '</select></div></div>' +
           '<div class="fld"><label>Description</label><textarea name="description" maxlength="2000">' + esc(p.description || "") + '</textarea></div>' +
           '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div></form>');
       }
 
+      function discountModal(id, orig, disc) {
+        var o = Number(orig) || 0;
+        var d = Math.min(90, Math.max(0, parseInt(disc, 10) || 0));
+        var finalVal = Math.round(o * (1 - d / 100) * 100) / 100;
+        modal('<h3>Set Listing Discount</h3><p class="sub">Premium feature: highlight price drops on your product card.</p>' +
+          '<form class="fl" data-form="discount" data-id="' + esc(id) + '" style="margin-top:10px">' +
+            '<div class="two">' +
+              '<div class="fld"><label>Original Price (ETB)</label><input id="discOrig" name="original" inputmode="decimal" required value="' + esc(o) + '"></div>' +
+              '<div class="fld"><label>Discount % (0–90)</label><input id="discPct" name="percent" inputmode="numeric" required value="' + esc(d) + '"></div>' +
+            '</div>' +
+            '<div class="notice">Final Price: <b id="discLive">' + money(finalVal) + '</b></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Apply Discount</button></div>' +
+          '</form>');
+        var inO = $("#discOrig"), inP = $("#discPct"), outL = $("#discLive");
+        function upd() {
+          var vo = Math.max(0, Number(String(inO.value || "").replace(/[^\d.]/g, "")) || 0);
+          var vp = Math.min(90, Math.max(0, parseInt(inP.value, 10) || 0));
+          outL.textContent = money(Math.round(vo * (1 - vp / 100) * 100) / 100);
+        }
+        if (inO && inP) { inO.addEventListener("input", upd); inP.addEventListener("input", upd); }
+      }
+
+      async function badgeRequestModal(shopId, packageId) {
+        modal('<h3>Upgrade to Premium</h3><p class="sub">Loading active payment accounts…</p>');
+        var pmRes = await sb.rpc("public_active_payment_methods");
+        var methods = (pmRes && pmRes.data) || [];
+        var cardsHtml = methods.map(function (m, idx) {
+          return '<div class="pm-card ' + (idx === 0 ? "on" : "") + '" data-pm="' + esc(m.provider) + '">' +
+            '<div class="row between"><b>' + esc(m.provider) + '</b><button type="button" class="btn sm" data-act="copyAcc" data-num="' + esc(m.account_number) + '">Copy Account Number</button></div>' +
+            '<div class="sub" style="color:var(--tx);margin-top:4px">' + esc(m.account_name) + ' · <b>' + esc(m.account_number) + '</b></div>' +
+            (m.note ? '<div class="sub">' + esc(m.note) + '</div>' : '') +
+          '</div>';
+        }).join("");
+
+        var defaultMethod = methods[0] ? methods[0].provider : "Telebirr";
+        modal('<h3>Upgrade to Premium</h3><p class="sub">Select a payment account, copy the account number, pay, then submit your reference.</p>' +
+          '<div class="notice">' + esc(S.site.payment_instructions) + '</div>' +
+          (cardsHtml ? '<div class="stack" id="pmCards" style="margin-bottom:10px">' + cardsHtml + '</div>' : '') +
+          '<form class="fl" data-form="badgeRequest" data-shop="' + esc(shopId) + '" data-package="' + esc(packageId) + '">' +
+            '<div class="fld"><label>Selected Payment Method</label><input name="method" id="pmInput" required maxlength="40" value="' + esc(defaultMethod) + '"></div>' +
+            '<div class="fld"><label>Payment reference or transaction ID</label><input name="reference" required minlength="3" maxlength="80" placeholder="e.g. TXN123456"></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Send reference</button></div>' +
+          '</form>');
+
+        var wrap = $("#pmCards");
+        if (wrap) {
+          wrap.addEventListener("click", function (e) {
+            if (e.target.closest("[data-act='copyAcc']")) return;
+            var card = e.target.closest(".pm-card");
+            if (!card) return;
+            Array.prototype.forEach.call(wrap.querySelectorAll(".pm-card"), function (c) { c.classList.remove("on"); });
+            card.classList.add("on");
+            var inp = $("#pmInput");
+            if (inp) inp.value = card.dataset.pm;
+          });
+        }
+      }
+
+      function payMethodModal(m) {
+        m = m || {};
+        modal('<h3>' + (m.id ? "Edit Payment Method" : "Add Payment Method") + '</h3>' +
+          '<form class="fl" data-form="payMethod" data-id="' + esc(m.id || "") + '" style="margin-top:10px">' +
+            '<div class="two"><div class="fld"><label>Provider</label><input name="provider" required minlength="2" maxlength="40" placeholder="Telebirr, CBE…" value="' + esc(m.provider || "") + '"></div>' +
+              '<div class="fld"><label>Sort Order</label><input name="order" inputmode="numeric" value="' + esc(m.sort_order == null ? 0 : m.sort_order) + '"></div></div>' +
+            '<div class="fld"><label>Account Name</label><input name="account_name" required minlength="2" maxlength="100" value="' + esc(m.account_name || "") + '"></div>' +
+            '<div class="fld"><label>Account Number</label><input name="account_number" required minlength="3" maxlength="60" value="' + esc(m.account_number || "") + '"></div>' +
+            '<div class="fld"><label>Note (optional)</label><input name="note" maxlength="200" value="' + esc(m.note || "") + '"></div>' +
+            '<label class="row"><input type="checkbox" name="active" style="width:auto" ' + (m.is_active === false ? "" : "checked") + '> Active</label>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div>' +
+          '</form>');
+      }
+
+      function communityPostModal(kind) {
+        if (!S.user) return ACT.signin();
+        var isJob = kind === "job";
+        modal('<h3>' + (isJob ? "New Job / Vacancy Post" : "New Addis Neger Post") + '</h3>' +
+          '<p class="sub">Text only. Links (http:// or https://) are not allowed.</p>' +
+          '<form class="fl" data-form="communityPost" data-kind="' + esc(kind) + '" style="margin-top:10px">' +
+            (isJob ? '<div class="fld"><label>Post Type</label><select name="post_type"><option value="hiring">Hiring</option><option value="seeking">Seeking work</option><option value="question">Question</option></select></div>' : '') +
+            '<div class="fld"><label>Title</label><input name="title" required minlength="2" maxlength="140" placeholder="Short headline"></div>' +
+            '<div class="fld"><label>Details</label><textarea name="body" maxlength="2000" placeholder="Write details here (no links)…"></textarea></div>' +
+            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Publish</button></div>' +
+          '</form>');
+      }
+
       var ACT = {
+        deliverySoon: function () {
+          modal('<h3>🚚 Delivery in Dire Dawa</h3>' +
+            '<p>Delivery is coming to Dire Dawa soon. Stay tuned!</p>' +
+            '<div class="row end"><button class="btn pri" data-act="cancel">Got it</button></div>');
+        },
         signin: function () {
           sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } })
             .then(function (r) { if (r.error) fail(r.error); });
@@ -1304,6 +2143,14 @@
         },
         cancel: function () { closeModal(); },
         yes: function () { mb.classList.remove("open"); settleConfirm(true); },
+        copyAcc: function (d) {
+          var num = d.num || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(num).then(function () { toast("Copied: " + num); }, function () { toast("Account: " + num); });
+          } else {
+            toast("Account: " + num);
+          }
+        },
         contact: async function (d) {
           var r = d.kind === "shop" ? await sb.rpc("contact_for_shop", { p_shop: d.id }) : await sb.rpc("contact_for_product", { p_product: d.id });
           if (r.error) return fail(r.error);
@@ -1315,10 +2162,41 @@
             (tg ? '<p><a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">Telegram @' + esc(tgUser(c.telegram)) + '</a></p>' : '') +
             '<div class="row end"><button class="btn" data-act="cancel">Close</button></div>');
         },
+        postContact: async function (d) {
+          if (!S.user) return ACT.signin();
+          var r = await sb.rpc("contact_for_post", { p_post: d.id });
+          if (r.error) return fail(r.error);
+          var c = r.data;
+          if (!c) return toast("Post not found.", true);
+          var tg = tgLink(c.telegram);
+          modal('<h3>Author Telegram</h3><p><b>' + esc(c.name || "Member") + '</b></p>' +
+            (tg ? '<p><a class="btn pri" target="_blank" rel="noopener noreferrer" href="' + esc(tg) + '">✈️ Message @' + esc(tgUser(c.telegram)) + '</a></p>'
+                : '<p class="sub">This member has not added a Telegram username yet.</p>') +
+            '<div class="row end"><button class="btn" data-act="cancel">Close</button></div>');
+        },
+        newCommunityPost: function (d) { communityPostModal(d.kind); },
         registerShop: function () { shopModal(); },
         editShop: function () { shopModal(); },
+        shopAppearance: function () { appearanceModal(); },
         editProfile: function () { profileModal(false); },
         editProduct: function (d) { editProductModal(d.id); },
+        removeProductPhoto: async function (d) {
+          if (!(await confirmBox("Remove this photo from the listing?"))) return;
+          var delRow = await sb.from("product_images").delete().eq("id", d.imgid);
+          if (delRow.error) return fail(delRow.error);
+          if (d.path) sb.storage.from(CFG.bucket).remove([d.path]).then(function () {}, function () {});
+          toast("Photo removed.");
+          editProductModal(d.id);
+        },
+        discountModal: function (d) { discountModal(d.id, d.orig, d.disc); },
+        toggleFeatured: async function (d) {
+          var turnOn = d.on === "1";
+          var until = turnOn ? new Date(Date.now() + 30 * 86400000).toISOString() : null;
+          var r = await sb.rpc("set_listing_featured", { p_product: d.id, p_until: until });
+          if (r.error) return fail(r.error);
+          toast(turnOn ? "Featured in For You for 30 days." : "Removed from For You.");
+          route();
+        },
         setStatus: async function (d) {
           var r = await sb.from("products").update({ availability: d.v }).eq("id", d.id).eq("seller_id", S.user.id).select("id");
           if (r.error) return fail(r.error);
@@ -1333,11 +2211,11 @@
         buyBadge: function (d) { badgeRequestModal(d.shop, d.id); },
         reviewBadge: async function (d) {
           var approve = d.ok === "1";
-          if (!(await confirmBox(approve ? "Approve this payment and grant the badge?" : "Reject this request?"))) return;
+          if (!(await confirmBox(approve ? "Approve payment and grant Premium + Verified badge?" : "Reject this request?"))) return;
           var note = approve ? "" : "Reference could not be confirmed.";
           var r = await sb.rpc("admin_review_badge", { p_request: d.id, p_approve: approve, p_note: note });
           if (r.error) return fail(r.error);
-          toast(approve ? "Badge granted." : "Request rejected."); route();
+          toast(approve ? "Premium & Verified granted." : "Request rejected."); route();
         },
         shopStatus: async function (d) {
           if (d.v === "suspended" && !(await confirmBox("Suspend this shop? It will be hidden from buyers."))) return;
@@ -1348,11 +2226,11 @@
         },
         shopBadge: async function (d) {
           var days = Number(d.days);
-          if (days === 0 && !(await confirmBox("Remove the verified badge from this shop?"))) return;
+          if (days === 0 && !(await confirmBox("Downgrade this shop to Basic and remove badge?"))) return;
           var r = await sb.rpc("admin_set_badge", { p_shop: d.id, p_days: days });
           if (r.error) return fail(r.error);
           if (S.cache.shops && S.cache.shops[d.id]) delete S.cache.shops[d.id];
-          toast(days > 0 ? "Badge granted." : "Badge removed."); route();
+          toast(days > 0 ? "Premium & Badge granted." : "Shop set to Basic."); route();
         },
         modProduct: async function (d) {
           var r = await sb.rpc("admin_set_product_moderation", { p_product: d.id, p_moderation: d.v });
@@ -1365,12 +2243,35 @@
           if (r.error) return fail(r.error);
           toast("Listing deleted."); route();
         },
+        feedHide: async function (d) {
+          var r = await sb.rpc("admin_hide_post", { p_post: d.id, p_hidden: d.v === "1" });
+          if (r.error) return fail(r.error);
+          toast(d.v === "1" ? "Post hidden." : "Post visible."); route();
+        },
+        feedDelete: async function (d) {
+          if (!(await confirmBox("Permanently delete this post?"))) return;
+          var r = await sb.rpc("admin_delete_post", { p_post: d.id });
+          if (r.error) return fail(r.error);
+          toast("Post deleted."); route();
+        },
         suspendUser: async function (d) {
           var on = d.v === "1";
           if (on && !(await confirmBox("Suspend this account? The person cannot post or register shops."))) return;
           var r = await sb.rpc("admin_set_profile_suspended", { p_user: d.id, p_flag: on });
           if (r.error) return fail(r.error);
           toast(on ? "Account suspended." : "Account reactivated."); route();
+        },
+        newPayMethod: function () { payMethodModal(null); },
+        editPayMethod: async function (d) {
+          var r = await sb.rpc("admin_list_payment_methods");
+          var item = ((r && r.data) || []).find(function (x) { return x.id === d.id; });
+          payMethodModal(item);
+        },
+        delPayMethod: async function (d) {
+          if (!(await confirmBox("Delete this payment method?"))) return;
+          var r = await sb.rpc("admin_delete_payment_method", { p_id: d.id });
+          if (r.error) return fail(r.error);
+          toast("Payment method deleted."); route();
         },
         postToggle: async function (d) {
           var patch = {}; patch[d.field] = d.v === "1";
@@ -1437,14 +2338,6 @@
           '<label class="row"><input type="checkbox" name="active" style="width:auto" ' + (c.is_active === false ? '' : 'checked') + '> Shown to people</label>' +
           '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Save</button></div></form>');
       }
-      function badgeRequestModal(shopId, packageId) {
-        modal('<h3>Get verified</h3><p class="sub">Pay outside the app, then send the payment reference. The team checks it and grants your badge.</p>' +
-          '<div class="notice">' + esc(S.site.payment_instructions) + '</div>' +
-          '<form class="fl" data-form="badgeRequest" data-shop="' + esc(shopId) + '" data-package="' + esc(packageId) + '" style="margin-top:10px">' +
-            '<div class="fld"><label>How did you pay?</label><select name="method"><option>Telebirr</option><option>CBE Birr</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select></div>' +
-            '<div class="fld"><label>Payment reference or transaction ID</label><input name="reference" required minlength="3" maxlength="80"></div>' +
-            '<div class="row end"><button type="button" class="btn" data-act="cancel">Cancel</button><button class="btn pri">Send reference</button></div></form>');
-      }
 
       var FORM = {
         profile: async function (f) {
@@ -1480,35 +2373,91 @@
           if (ins.error) return fail(ins.error);
           closeModal(); toast("Shop submitted for review."); location.hash = "#/account";
         },
+        appearance: async function (f) {
+          var v = formData(f);
+          var cover = v.cover.trim();
+          if (cover && !safeHttps(cover)) return toast("Cover image URL must start with https://", true);
+          var r = await sb.rpc("set_shop_appearance", {
+            p_tagline: v.tagline.trim().slice(0, 120),
+            p_accent: safeHex(v.accent) || ACCENT_PRESETS[0],
+            p_layout: v.layout === "featured" ? "featured" : "grid",
+            p_cover: cover || null
+          });
+          if (r.error) return fail(r.error);
+          S.cache.shops = {};
+          closeModal(); toast("Storefront appearance saved."); route();
+        },
         product: async function (f) {
           if (!S.user) return ACT.signin();
           if (needsPhone()) return profileModal(true);
           var v = formData(f);
           var title = v.title.trim(), pricing = v.pricing || "fixed";
           var price = pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
-          if (title.length < 2) return toast("Enter a title.", true);
+          if (title.length < 2) return toast("Enter a title (at least 2 characters).", true);
           if (!isFinite(price) || price < 0 || price > 100000000) return toast("Enter a valid price.", true);
           if (!v.category) return toast("Choose a category.", true);
+          if (v.neighborhood.trim().length < 2) return toast("Enter a neighborhood.", true);
+
+          var maxPhotos = parseInt(f.dataset.maxphotos, 10) || 3;
+          if (v.shop) {
+            var tierRes = await sb.rpc("shop_effective_tier", { p_shop: v.shop });
+            maxPhotos = (tierRes && tierRes.data && tierRes.data.active) ? 20 : 3;
+          } else {
+            maxPhotos = 3;
+          }
+
+          var files = (f.photo && f.photo.files) ? Array.prototype.slice.call(f.photo.files) : [];
+          if (files.length > maxPhotos) {
+            return toast("Photo limit reached (" + maxPhotos + " photos max for this tier).", true);
+          }
+
           var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
           if (!id) return toast("Your browser is too old for this. Please update it.", true);
-          var ins = await sb.from("products").insert({ id: id, seller_id: S.user.id, shop_id: v.shop || null, category_id: v.category,
-            title: title, description: v.description.trim() || null, price_etb: price, pricing: pricing,
-            condition: v.condition || "used", neighborhood: v.neighborhood.trim(), availability: "available" });
-          if (ins.error) return fail(ins.error);
-          var file = f.photo && f.photo.files && f.photo.files[0];
-          var photoOk = true;
-          if (file) {
+
+          // Step 1: Upload to Supabase Storage first
+          var uploadedPaths = [];
+          for (var i = 0; i < files.length; i++) {
+            var file = files[i];
+            if (file.size > 15 * 1024 * 1024) {
+              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+              return toast("Image too large (max 15 MB per photo).", true);
+            }
             var blob = await shrink(file);
-            var path = S.user.id + "/" + id + "/0.jpg";
+            var path = S.user.id + "/" + id + "/" + i + "_" + Date.now() + ".jpg";
             var up = await sb.storage.from(CFG.bucket).upload(path, blob, { contentType: "image/jpeg", upsert: true });
             if (up.error) {
-              photoOk = false;
-            } else {
-              var imgIns = await sb.from("product_images").insert({ product_id: id, storage_path: path, display_order: 0 });
-              if (imgIns.error) photoOk = false;
+              if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+              return toast(!navigator.onLine ? "Network error during upload." : "Photo upload failed. Please try a smaller image.", true);
+            }
+            uploadedPaths.push(path);
+          }
+
+          // Step 2: Insert product row (rollback storage on failure)
+          var ins = await sb.from("products").insert({
+            id: id, seller_id: S.user.id, shop_id: v.shop || null, category_id: v.category,
+            title: title, description: v.description.trim() || null, price_etb: price, pricing: pricing,
+            condition: v.condition || "used", neighborhood: v.neighborhood.trim(), availability: "available"
+          });
+          if (ins.error) {
+            if (uploadedPaths.length) await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+            return fail(ins.error);
+          }
+
+          // Step 3: Insert product_images rows (rollback storage on failure)
+          if (uploadedPaths.length) {
+            var imgRows = uploadedPaths.map(function (p, idx) {
+              return { product_id: id, storage_path: p, display_order: idx };
+            });
+            var imgIns = await sb.from("product_images").insert(imgRows);
+            if (imgIns.error) {
+              await sb.storage.from(CFG.bucket).remove(uploadedPaths);
+              toast("Listing saved, but photo couldn't be attached. You can add it from My Account.", true);
+              location.hash = "#/account";
+              return;
             }
           }
-          toast(photoOk ? "Listing published." : "Listed, but the photo could not be uploaded.", !photoOk);
+
+          toast("Listing published.");
           location.hash = "#/account";
         },
         editProduct: async function (f) {
@@ -1516,16 +2465,99 @@
           var price = v.pricing === "free" ? 0 : Number(String(v.price || "").replace(/[^\d.]/g, ""));
           if (v.title.trim().length < 2) return toast("Enter a title.", true);
           if (!isFinite(price) || price < 0 || price > 100000000) return toast("Enter a valid price.", true);
+
+          var pid = f.dataset.id;
+          var maxPhotos = parseInt(f.dataset.maxphotos, 10) || 3;
+          var curCount = parseInt(f.dataset.curcount, 10) || 0;
+          var file = f.photo && f.photo.files && f.photo.files[0];
+
+          var uploadedPath = "";
+          if (file) {
+            if (curCount >= maxPhotos) {
+              return toast("Photo limit reached (" + maxPhotos + " photos max).", true);
+            }
+            if (file.size > 15 * 1024 * 1024) return toast("Image too large. Please try a smaller image.", true);
+            var blob = await shrink(file);
+            uploadedPath = S.user.id + "/" + pid + "/" + Date.now() + ".jpg";
+            var up = await sb.storage.from(CFG.bucket).upload(uploadedPath, blob, { contentType: "image/jpeg", upsert: true });
+            if (up.error) return toast("Photo upload failed. Please try a smaller image.", true);
+          }
+
           var r = await sb.from("products").update({ title: v.title.trim(), price_etb: price, pricing: v.pricing, description: v.description.trim() || null })
-            .eq("id", f.dataset.id).eq("seller_id", S.user.id);
-          if (r.error) return fail(r.error);
+            .eq("id", pid).eq("seller_id", S.user.id);
+          if (r.error) {
+            if (uploadedPath) await sb.storage.from(CFG.bucket).remove([uploadedPath]);
+            return fail(r.error);
+          }
+
+          if (uploadedPath) {
+            var imgIns = await sb.from("product_images").insert({ product_id: pid, storage_path: uploadedPath, display_order: curCount });
+            if (imgIns.error) {
+              await sb.storage.from(CFG.bucket).remove([uploadedPath]);
+              closeModal();
+              toast("Listing saved, but photo couldn't be attached.", true);
+              return route();
+            }
+          }
+
           closeModal(); toast("Listing saved."); route();
+        },
+        discount: async function (f) {
+          var v = formData(f);
+          var orig = Number(String(v.original || "").replace(/[^\d.]/g, ""));
+          var pct = parseInt(v.percent, 10);
+          if (!isFinite(orig) || orig < 0) return toast("Enter a valid original price.", true);
+          if (!(pct >= 0 && pct <= 90)) return toast("Discount must be between 0% and 90%.", true);
+          var r = await sb.rpc("set_listing_discount", { p_product: f.dataset.id, p_original: orig, p_discount: pct });
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Discount updated."); route();
+        },
+        communityPost: async function (f) {
+          if (!S.user) return ACT.signin();
+          var v = formData(f);
+          var title = v.title.trim();
+          var body = v.body.trim();
+          if (title.length < 2) return toast("Enter a title (at least 2 characters).", true);
+          if (/https?:\/\/|:\/\//i.test(title + " " + body)) {
+            title = title.replace(/https?:\/\/\S+/gi, "").replace(/:\/\//g, "").trim();
+            body = body.replace(/https?:\/\/\S+/gi, "").replace(/:\/\//g, "").trim();
+            f.title.value = title;
+            if (f.body) f.body.value = body;
+            return toast("Links are not allowed here.", true);
+          }
+          var kind = f.dataset.kind;
+          var row = {
+            kind: kind,
+            post_type: kind === "job" ? (v.post_type || "hiring") : null,
+            title: title,
+            body: body || null,
+            author_id: S.user.id
+          };
+          var r = await sb.from("community_posts").insert(row);
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Post published."); route();
         },
         badgeRequest: async function (f) {
           var v = formData(f);
-          var r = await sb.rpc("request_badge", { p_shop: f.dataset.shop, p_package: f.dataset.package, p_method: v.method, p_reference: v.reference.trim() });
+          if (!v.method.trim()) return toast("Select a payment method.", true);
+          if (v.reference.trim().length < 3) return toast("Enter a valid transaction reference.", true);
+          var r = await sb.rpc("request_badge", { p_shop: f.dataset.shop, p_package: f.dataset.package, p_method: v.method.trim(), p_reference: v.reference.trim() });
           if (r.error) return fail(r.error);
           closeModal(); toast("Reference sent. The team will review it."); route();
+        },
+        payMethod: async function (f) {
+          var v = formData(f);
+          var r = await sb.rpc("admin_upsert_payment_method", {
+            p_id: f.dataset.id || null,
+            p_provider: v.provider.trim(),
+            p_account_name: v.account_name.trim(),
+            p_account_number: v.account_number.trim(),
+            p_note: v.note.trim() || null,
+            p_is_active: !!f.active.checked,
+            p_sort_order: parseInt(v.order, 10) || 0
+          });
+          if (r.error) return fail(r.error);
+          closeModal(); toast("Payment method saved."); route();
         },
         siteSettings: async function (f) {
           var v = formData(f);
@@ -1606,8 +2638,7 @@
               var c = document.createElement("canvas");
               c.width = Math.max(1, Math.round(i.width * k));
               c.height = Math.max(1, Math.round(i.height * k));
-              var ctx = c.getContext("2d");
-              ctx.drawImage(i, 0, 0, c.width, c.height);
+              c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
               c.toBlob(function (b) { done(b || file); }, "image/jpeg", 0.8);
             } catch (_) { done(file); }
           };
@@ -1623,6 +2654,8 @@
         shops: function (a, seq) { return pageShops(seq); },
         shop: function (a, seq) { return pageShop(a, seq); },
         sell: function (a, seq) { return pageSell(seq); },
+        "addis-neger": function (a, seq) { return pageFeed("addis_neger", seq); },
+        jobs: function (a, seq) { return pageFeed("job", seq); },
         channel: function (a, seq) { return pageChannel(seq); },
         account: function (a, seq) { return pageAccount(seq); },
         admin: function (a, seq) { return pageAdmin(a, seq); }
