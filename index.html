@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0e1b2e" />
   <title>DireGebeya — ድሬ ገበያ • Eastern Ethiopia Smart Market</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://rcbwsmghwodmhdyskgwf.supabase.co" crossorigin />
 
   <style>
     :root {
@@ -54,24 +50,7 @@
       --lift-3: 0 20px 42px -12px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    html[data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg2: #ffffff;
-      --card: #ffffff;
-      --elev: #f8fafc;
-      --ln: rgba(15, 23, 42, 0.1);
-      --tx: #0f172a;
-      --mut: #475569;
-      --pri: #059669;
-      --pri2: #047857;
-      --acc: #0284c7;
-      --warn: #d97706;
-      --bad: #e11d48;
-      --gold: #d97706;
-      --lift-1: 0 4px 10px -3px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --lift-2: 0 10px 22px -7px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --lift-3: 0 18px 36px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
-    }
+    
 
     * {
       box-sizing: border-box;
@@ -91,9 +70,7 @@
     html[data-theme="black"], html[data-theme="black"] body {
       background: #000000;
     }
-    html[data-theme="light"], html[data-theme="light"] body {
-      background: radial-gradient(circle at 50% 0%, #e2e8f0 0%, var(--bg) 55%);
-    }
+    
 
     h1, h2, h3, h4, .t {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -202,7 +179,7 @@
       border-radius: 12px;
       text-align: center;
     }
-    html[data-theme="light"] #connBanner { color: #be123c; }
+    
     #connBanner.show { display: block; }
 
     #app {
@@ -322,13 +299,13 @@
       margin-bottom: 10px;
       box-shadow: var(--lift-1);
     }
-    html[data-theme="light"] .notice { color: #065f46; }
+    
     .notice.bad {
       background: rgba(244, 63, 94, 0.14);
       border-color: rgba(244, 63, 94, 0.42);
       color: #fecdd3;
     }
-    html[data-theme="light"] .notice.bad { color: #be123c; }
+    
 
     .btn {
       background: linear-gradient(180deg, var(--elev), var(--card));
@@ -355,13 +332,13 @@
       border-color: transparent;
       box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    html[data-theme="light"] .btn.pri { color: #ffffff; }
+    
     .btn.danger {
       background: rgba(244, 63, 94, 0.16);
       color: #fda4af;
       border-color: rgba(244, 63, 94, 0.4);
     }
-    html[data-theme="light"] .btn.danger { color: #be123c; }
+    
     .btn.sm { padding: 6px 11px; font-size: 11.5px; }
 
     .tgjoin {
@@ -377,7 +354,7 @@
       gap: 5px;
       box-shadow: var(--lift-1);
     }
-    html[data-theme="light"] .tgjoin { color: #0369a1; }
+    
     .tgjoin.sm { padding: 4px 10px; font-size: 11px; }
 
     .cats {
@@ -442,7 +419,7 @@
       color: #022c22;
       border-color: transparent;
     }
-    html[data-theme="light"] .chip.on { color: #ffffff; }
+    
 
     .fy-card {
       flex: 0 0 156px;
@@ -682,7 +659,7 @@
       color: #022c22;
       box-shadow: var(--lift-1);
     }
-    html[data-theme="light"] .seg button.on { color: #ffffff; }
+    
 
     .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .swatch {
@@ -694,7 +671,7 @@
       box-shadow: var(--lift-1);
     }
     .swatch.on { border-color: #ffffff; transform: scale(1.1); }
-    html[data-theme="light"] .swatch.on { border-color: #0f172a; }
+    
 
     .pm-card {
       background: linear-gradient(165deg, var(--elev), var(--card));
@@ -727,7 +704,7 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    html[data-theme="light"] .vt { color: #92400e; }
+    
     .prem-chip {
       display: inline-flex;
       align-items: center;
@@ -750,11 +727,11 @@
       border-radius: 999px;
     }
     .bd.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
-    html[data-theme="light"] .bd.ok { color: #047857; }
+    
     .bd.wn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
-    html[data-theme="light"] .bd.wn { color: #b45309; }
+    
     .bd.bad { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
-    html[data-theme="light"] .bd.bad { color: #be123c; }
+    
     .kind {
       font-size: 10.5px;
       font-weight: 800;
@@ -790,7 +767,7 @@
       color: #022c22;
       border-color: transparent;
     }
-    html[data-theme="light"] .tabs a.on { color: #ffffff; }
+    
 
     .stats {
       display: grid;
@@ -900,7 +877,7 @@
       justify-content: center;
       box-shadow: 0 8px 18px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    html[data-theme="light"] #nav a.fab { color: #ffffff; }
+    
 
     #mb {
       position: fixed;
@@ -967,6 +944,63 @@
         scroll-behavior: auto !important;
       }
     }
+    html[data-theme]{--lift-1:0 2px 5px rgba(0,0,0,.2);--lift-2:0 4px 10px rgba(0,0,0,.22);--lift-3:0 8px 18px rgba(0,0,0,.28)}
+    html,body{background:var(--bg)!important}
+    #app>*{animation:dgIn .25s ease-out both}
+    @keyframes dgIn{from{opacity:0;transform:perspective(800px) rotateX(5deg) translateY(8px)}to{opacity:1;transform:none}}
+    .pcard:active,.cat:active,.feed-btn:active,.shop-card3d:active,.fy-card:active{transform:perspective(600px) rotateX(7deg) scale(.97)}
+    #app.still>*{animation:none}
+
+    /* ===== Kezira theme: visual layer only, delete this block to revert ===== */
+    :root{--bg:#0e1b2e;--bg2:#12233a;--card:#172b45;--elev:#1f3756;--ln:rgba(190,220,255,.14);--tx:#f4f7fb;--mut:#a9bbd3;--pri:#35c9bb;--pri2:#20a99d;--acc:#8cc8ff;--gold:#ffbd3d;--rose:#c92f68;--rad:14px}
+    html[data-theme="black"]{--bg:#000;--bg2:#070b12;--card:#0d141f;--elev:#152031;--pri:#35c9bb;--pri2:#20a99d;--gold:#ffbd3d}
+    
+    html,body{background:var(--bg)}
+    body{font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif}
+    h1,h2,h3,h4,.t,.brand,.sec-chip{font-family:system-ui,"Noto Sans Ethiopic",sans-serif}
+    #dgLogoGrad stop:first-child{stop-color:#35c9bb}#dgLogoGrad stop:last-child{stop-color:#2b7fc4}
+    .sec-hdr{margin:26px 0 12px}
+    .sec-chip{background:none;border:0;box-shadow:none;padding:0;font-size:18px}
+    /* Signature: arched doorways, after the old railway quarter */
+    .hero{background-color:#12456a;background-image:linear-gradient(#155a7a,#123456);border:0;border-radius:96px 96px 18px 18px;text-align:center;align-items:center;box-shadow:inset 0 0 0 5px #12456a,inset 0 0 0 7px var(--gold),var(--lift-2)}
+    .hero.hero-small,.hero.hero-medium,.hero.hero-large{padding:30px 20px 20px}
+    .hero.hero-large{padding-top:52px;padding-bottom:30px}
+    .hero h1{font-size:26px;line-height:1.15;max-width:18ch;text-wrap:balance}
+    .hero p{color:#dbe9f5;max-width:36ch}
+    .hero .row,.hero-top{justify-content:center}
+    .btn{border-radius:10px}
+    .btn.pri{background:var(--pri);color:#05201e}
+    
+    .cats{gap:10px}
+    .cat{border-radius:40px 40px 10px 10px;padding:16px 4px 10px;box-shadow:none;background:var(--card)}
+    .cat span{font-size:24px}
+    .cat small{font-size:11.5px;line-height:1.25}
+    .pcard{background:var(--card);box-shadow:var(--lift-1)}
+    .pimg{aspect-ratio:1;background:var(--elev)}
+    .pprice{color:var(--gold);font-family:system-ui,sans-serif;font-size:16px;font-weight:800}
+    .search{border-radius:12px;padding:13px 15px;font-size:16px}
+    .chip.on{background:var(--tx);color:var(--bg)}
+    
+    #nav a.fab{background:var(--rose);color:#fff;border-radius:24px 24px 10px 10px}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  
+    /* ===== Depth: market cards, premium shops, admin ===== */
+    .pcard{border-color:var(--ln);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 5px 0 #081220,0 14px 22px -8px rgba(0,0,0,.7);margin-bottom:5px}
+    .pcard.prem-item{border-color:var(--gold)}
+    .pbody{padding-bottom:12px}
+    .shop-card3d.is-prem{border:1px solid var(--gold);box-shadow:0 6px 0 #6b4a0c,0 20px 30px -10px rgba(0,0,0,.8);margin-bottom:8px;content-visibility:visible;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+    .shop-card3d.is-prem .av{transform:translateZ(28px);box-shadow:0 8px 14px rgba(0,0,0,.5)}
+    .shop-card3d.is-prem .shop-main,.shop-card3d.is-prem .shop-av-wrap{transform-style:preserve-3d}
+    .shop-card3d.is-prem{overflow:visible}
+    .shop-card3d.is-prem .shop-cover{border-radius:19px 19px 0 0}
+    #adm .card,#adm .stat{box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 4px 0 #081220,0 12px 20px -8px rgba(0,0,0,.7);margin-bottom:10px}
+    #adm{perspective:900px}
+    #adm>*{animation:dgIn .25s ease-out both}
+    .tabs a{box-shadow:0 3px 0 #081220}
+    .tabs a.on{transform:translateY(2px);box-shadow:0 1px 0 #081220}
+    html[data-theme="black"] .pcard,html[data-theme="black"] #adm .card{border-color:#243349}
+    @media (prefers-reduced-motion:reduce){.shop-card3d.is-prem{transform:none}}
   </style>
 </head>
 <body>
@@ -1008,25 +1042,27 @@
     <div id="md"></div>
   </div>
 
+  <script async id="tgjs" src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
     (function () {
       "use strict";
 
       var THEME_KEY = "dg_theme_mode";
-      var THEME_META = { dark: "#0b0f17", black: "#000000", light: "#f1f5f9" };
+      var THEME_META = { dark: "#0e1b2e", black: "#000000" };
 
       function getSavedTheme() {
         try {
           var saved = localStorage.getItem(THEME_KEY);
-          if (saved === "dark" || saved === "black" || saved === "light") return saved;
+          if (saved === "dark" || saved === "black") return saved;
         } catch (_) {}
         return "";
       }
 
       function applyTheme(mode) {
         var tg = window.Telegram && window.Telegram.WebApp;
-        var chosen = mode || getSavedTheme() || ((tg && tg.colorScheme === "light") ? "light" : "dark");
-        if (chosen !== "dark" && chosen !== "black" && chosen !== "light") chosen = "dark";
+        var chosen = mode || getSavedTheme() || "dark";
+        if (chosen !== "dark" && chosen !== "black") chosen = "dark";
         document.documentElement.setAttribute("data-theme", chosen);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute("content", THEME_META[chosen] || "#0b0f17");
@@ -1034,14 +1070,15 @@
 
       function cycleTheme() {
         var cur = document.documentElement.getAttribute("data-theme") || "dark";
-        var order = ["dark", "black", "light"];
+        var order = ["dark", "black"];
         var next = order[(order.indexOf(cur) + 1) % order.length];
         try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
         applyTheme(next);
-        var labels = { dark: "Dark UI", black: "Black UI", light: "Light UI" };
+        var labels = { dark: "Dark blue", black: "Black" };
         toast("Switched to " + labels[next]);
       }
 
+      function initTg() {
       applyTheme();
       if (window.Telegram && window.Telegram.WebApp) {
         try {
@@ -1054,6 +1091,29 @@
           }
         } catch (_) {}
       }
+      }
+      initTg();
+
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var card = null, raf = 0;
+        function reset() { cancelAnimationFrame(raf); if (card) { card.style.removeProperty("--rx"); card.style.removeProperty("--ry"); card = null; } }
+        function tilt(e) {
+          var c = e.target.closest && e.target.closest(".shop-card3d.is-prem");
+          if (c !== card) reset();
+          if (!c) return;
+          card = c; cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function () {
+            var r = c.getBoundingClientRect();
+            c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg");
+            c.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 8 + "deg");
+          });
+        }
+        ["pointerdown", "pointermove"].forEach(function (n) { document.addEventListener(n, tilt, { passive: true }); });
+        ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, reset, { passive: true }); });
+      })();
+      var tgjs = document.getElementById("tgjs");
+      if (tgjs) tgjs.addEventListener("load", initTg);
 
       var CFG = {
         url: "https://rcbwsmghwodmhdyskgwf.supabase.co",
@@ -1211,8 +1271,9 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
       });
 
-      var S = { user: null, profile: null, isAdmin: false, site: DEFAULT_SITE, cats: [], cache: { shops: {} } };
+      var S = { user: null, profile: null, isAdmin: false, site: DEFAULT_SITE, cats: [], cache: { shops: {} }, views: {}, ys: {}, key: null, shown: false };
       var routeSeq = 0;
+      var meReady = null;
       var meSyncPromise = null;
 
       function syncAuthBtn() {
@@ -1402,7 +1463,9 @@
         var c = S.site;
         var bg = safeHttps(c.banner_image);
         var heroStyle = bg ? ' style="background-image:linear-gradient(90deg,rgba(11,15,23,.92),rgba(11,15,23,.55)),url(\'' + esc(encodeURI(bg).replace(/'/g, "%27")) + '\')"' : '';
-        app.innerHTML = skeleton();
+        var saved = "";
+        try { saved = localStorage.getItem("dg_home") || ""; } catch (_) {}
+        if (!S.shown) app.innerHTML = saved || skeleton();
         var nowIso = new Date().toISOString();
         var r = await Promise.all([
           sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,featured_until,product_images(storage_path,display_order)")
@@ -1413,6 +1476,7 @@
             .is("deleted_at", null).eq("moderation", "approved").gt("featured_until", nowIso).order("featured_until", { ascending: false }).limit(10)
         ]);
         if (seq !== routeSeq) return;
+        if (saved && r[0].error) return toast("Showing saved listings. Check your connection.", true);
         var prods = r[0].data || [];
         var shops = (r[1].data || []).filter(isPremiumShop).slice(0, 6);
         var featured = r[2].data || [];
@@ -1455,10 +1519,11 @@
           premShopsHtml +
           secHeader("🔥 Latest Listings", '<a class="sub" href="#/explore">Explore →</a>') +
           '<div class="grid">' + (prods.map(function (p) { return prodCard(p, map); }).join("") || '<div class="empty">No listings yet. <a href="#/sell">Post first</a></div>') + '</div>';
+        try { localStorage.setItem("dg_home", app.innerHTML); } catch (_) {}
       }
 
       async function pageExplore(catId, seq) {
-        app.innerHTML = skeleton();
+        if (!S.shown) app.innerHTML = skeleton();
         var q = sb.from("products").select("id,title,price_etb,original_price_etb,discount_percent,pricing,neighborhood,availability,shop_id,created_at,product_images(storage_path,display_order)")
           .is("deleted_at", null).eq("moderation", "approved").order("created_at", { ascending: false }).limit(140);
         if (catId) q = q.eq("category_id", catId);
@@ -1526,7 +1591,7 @@
       }
 
       async function pageShops(seq) {
-        app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
+        if (!S.shown) app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><div><h1 class="t">Shops</h1><p class="sub">Local shops in Dire Dawa.</p></div>' +
           '<a class="btn pri sm" href="#/account/shop">＋ Register a shop</a></div>' + skeleton();
         var r = await sb.from("shops").select("id,name,neighborhood,address_text,verified_until,tier,premium_until,tagline,accent_color,cover_image_url,category_id")
           .eq("status", "active").order("created_at", { ascending: false }).limit(100);
@@ -1622,7 +1687,7 @@
       // Community Feeds: Addis Neger (pure text box + Post button) & Jobs
       async function pageFeed(kind, seq) {
         var isJob = kind === "job";
-        app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
+        if (!S.shown) app.innerHTML = '<a class="back" href="#/home">← Home</a><div class="row between"><h1 class="t">' + (isJob ? "Jobs & Vacancy" : "Addis Neger") + '</h1>' +
           (isJob ? '<button class="btn pri sm" data-act="newCommunityPost" data-kind="job">＋ Post</button>' : '<a class="btn sm" href="#/channel">Channel</a>') + '</div>' + skeleton();
         var r = await sb.rpc("list_community_posts", { p_kind: kind, p_limit: 80 });
         if (seq !== routeSeq) return;
@@ -1737,7 +1802,7 @@
 
       async function pageAccount(seq) {
         if (!S.user) return (app.innerHTML = '<a class="back" href="#/home">← Home</a><h1 class="t">My Account</h1>' + signedOutBox("Sign in with Google to post products, register a shop and manage your account."));
-        app.innerHTML = skeleton();
+        if (!S.shown) app.innerHTML = skeleton();
         var uid = S.user.id;
         var r = await Promise.all([
           sb.from("shops").select("id,name,status,verified_until,neighborhood,tier,premium_until,tagline,accent_color,layout,cover_image_url").eq("owner_id", uid).maybeSingle(),
@@ -2199,7 +2264,7 @@
         },
         signout: async function () {
           await sb.auth.signOut();
-          S.user = null; S.profile = null; S.isAdmin = false;
+          S.user = null; S.profile = null; S.isAdmin = false; S.views = {};
           syncAuthBtn(); renderNav();
           toast("Signed out.");
           location.hash = "#/home";
@@ -2215,41 +2280,15 @@
           }
         },
         shareProductTg: async function (d) {
-          var r = await sb.from("products").select("id,title,price_etb,pricing,neighborhood,shop_id,product_images(storage_path,display_order)").eq("id", d.id).maybeSingle();
+          var r = await sb.from("products").select("id,title,price_etb,pricing,neighborhood").eq("id", d.id).maybeSingle();
           var p = r && r.data;
           if (!p) return toast("Listing not found.", true);
-          var pic = photoUrl(p);
-          var shops = await shopMapFor([p.shop_id]);
-          var sh = shops[p.shop_id];
-          var addr = stripLinks(p.neighborhood || (sh && sh.neighborhood) || "Dire Dawa");
-          var priceLine = p.pricing === "free" ? "Free" : money(p.price_etb);
-          var phoneText = "Sign in to view seller contact";
-          if (S.user) {
-            var cRes = p.shop_id
-              ? await sb.rpc("contact_for_shop", { p_shop: p.shop_id })
-              : await sb.rpc("contact_for_product", { p_product: p.id });
-            var c = cRes && cRes.data;
-            if (c && c.phone) phoneText = stripLinks(c.phone);
-            else if (c && c.name) phoneText = stripLinks(c.name);
-          }
-          var lines = [
-            "Item: " + stripLinks(p.title),
-            "Price: " + priceLine,
-            "Address: " + addr,
-            "Contact: " + phoneText
-          ];
-          if (pic) lines.push("Photo: " + pic);
-          var shareBody = lines.join("\n");
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareBody).then(function () {}, function () {});
-          }
-          var tgShareUrl = "https://t.me/share/url?text=" + encodeURIComponent(shareBody);
-          if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === "function") {
-            window.Telegram.WebApp.openLink(tgShareUrl);
-          } else {
-            window.open(tgShareUrl, "_blank", "noopener,noreferrer");
-          }
-          toast("Prepared Telegram share with photo, price, address & contact.");
+          var link = location.origin + location.pathname + "#/product/" + p.id;
+          var text = stripLinks(p.title) + "\n" + (p.pricing === "free" ? "Free" : money(p.price_etb)) + "\n" + stripLinks(p.neighborhood || "Dire Dawa");
+          var url = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(text);
+          var tg = window.Telegram && window.Telegram.WebApp;
+          if (tg && tg.initData && tg.openTelegramLink) tg.openTelegramLink(url);
+          else window.open(url, "_blank", "noopener,noreferrer");
         },
         contact: async function (d) {
           var r = d.kind === "shop" ? await sb.rpc("contact_for_shop", { p_shop: d.id }) : await sb.rpc("contact_for_product", { p_product: d.id });
@@ -2747,7 +2786,7 @@
           i.onload = function () {
             try {
               var maxSide = Math.max(i.width, i.height) || 1;
-              var k = Math.min(1, 1400 / maxSide);
+              var k = Math.min(1, 1000 / maxSide);
               var c = document.createElement("canvas");
               c.width = Math.max(1, Math.round(i.width * k));
               c.height = Math.max(1, Math.round(i.height * k));
@@ -2778,6 +2817,9 @@
 
       async function route() {
         var seq = ++routeSeq;
+        if (meReady && !/^($|#\/(home|explore|shops|channel))/.test(location.hash)) {
+          await meReady; if (seq !== routeSeq) return;
+        }
         var parts = (location.hash || "#/home").replace(/^#\/?/, "").split("/").map(function (seg) {
           try { return decodeURIComponent(seg); } catch (_) { return seg; }
         });
@@ -2785,13 +2827,24 @@
         if (name === "admin" && !S.isAdmin) { toast("Admin access only.", true); location.hash = "#/home"; return; }
         var nav = document.querySelectorAll("[data-nav]");
         Array.prototype.forEach.call(nav, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === name); });
-        window.scrollTo(0, 0);
+        var key = location.hash || "#/home";
+        var same = key === S.key;
+        var keep = /^($|#\/(home|explore|shops|product|shop|channel))/.test(location.hash);
+        if (!same && S.key) S.ys[S.key] = window.scrollY;
+        S.key = key;
+        S.shown = same || !!S.views[key];
+        app.classList.toggle("still", S.shown);
+        if (!same) {
+          app.innerHTML = S.views[key] || skeleton();
+          window.scrollTo(0, S.views[key] ? S.ys[key] || 0 : 0);
+        }
         try {
           if (name === "account" && parts[1] === "sell") { location.hash = "#/sell"; return; }
           if (name === "explore") await pageExplore(parts[1] || "", seq);
           else if (name === "product" || name === "shop" || name === "admin") await ROUTES[name](parts[1] || "", seq);
           else await ROUTES[name]("", seq);
           if (seq !== routeSeq) return;
+          if (keep) S.views[key] = app.innerHTML;
           if (name === "account" && parts[1] === "shop" && S.user) {
             var s = await sb.rpc("get_my_shop");
             if (seq === routeSeq && !s.data) shopModal();
@@ -2799,7 +2852,7 @@
         } catch (e) {
           if (seq !== routeSeq) return;
           fail(e);
-          app.innerHTML = '<div class="empty">This page could not load. <a href="#/home">Go home</a></div>';
+          if (!S.shown) app.innerHTML = '<div class="empty">This page could not load. <a href="#/home">Go home</a></div>';
         }
       }
 
@@ -2839,16 +2892,26 @@
       var bootDone = false;
       sb.auth.onAuthStateChange(function (event) {
         if (!bootDone || event === "TOKEN_REFRESHED") return;
-        setTimeout(async function () { await loadMe(true); renderNav(); await route(); }, 0);
+        setTimeout(async function () { S.views = {}; await loadMe(true); renderNav(); await route(); }, 0);
       });
 
       (async function start() {
-        try { await Promise.all([loadSite(), loadCats()]); } catch (e) { console.error(e); }
-        try { await loadMe(); } catch (e) { console.error(e); }
-        bootDone = true;
         renderNav();
-        if (S.user && needsPhone()) profileModal(true);
+        var cached = false;
+        try {
+          var c = JSON.parse(localStorage.getItem("dg_pub"));
+          if (c && c.site && c.cats) { S.site = S.cache.site = c.site; S.cats = S.cache.cats = c.cats; S.cache.siteAt = S.cache.catsAt = Date.now(); cached = true; }
+        } catch (_) {}
+        function save() { try { if (S.cats.length) localStorage.setItem("dg_pub", JSON.stringify({ site: S.site, cats: S.cats })); } catch (_) {} }
+        var pub = Promise.all([loadSite(), loadCats()]).then(save).catch(console.error);
+        meReady = loadMe().catch(console.error).then(function () {
+          bootDone = true;
+          $("#adminLink").style.display = S.isAdmin ? "" : "none";
+          if (S.user && needsPhone()) profileModal(true);
+        });
+        await pub;
         await route();
+        if (cached) Promise.all([loadSite(true), loadCats(true)]).then(save).catch(console.error);
       })();
     })();
   </script>
