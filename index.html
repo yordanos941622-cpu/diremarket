@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#f97316" name="theme-color"/>
+<meta content="DireGebeya — discover shops, products, services and local marketplace opportunities in Dire Dawa and across Ethiopia." name="description"/>
+<title>DireGebeya — Local Market, Real Connections</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=DM+Sans:wght@400;500;700&amp;family=Noto+Sans+Ethiopic:wght@400;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="style.css" rel="stylesheet"/></head>
+<body>
+<div aria-label="Welcome to DireGebeya" aria-modal="true" class="dg-onboarding" id="dgOnboarding" role="dialog">
+<div class="dg-onboard-top"><a class="dg-onboard-brand" href="#"><span class="dg-mark">◇</span><span><b>DIREGEBEYA</b><small>⌖ Dire Dawa, Ethiopia</small></span></a><button class="dg-skip" onclick="finishOnboarding()">Skip</button></div>
+<div class="dg-onboard-content">
+<div class="dg-slide active" data-slide="0"><div class="dg-kicker">እንኳን ደህና መጡ</div><h1>Welcome to DireGebeya</h1><p>The online market for Dire Dawa: local shops, products and services in one place.</p></div>
+<div class="dg-slide" data-slide="1"><div class="dg-kicker">What we do</div><h1>Buy, sell and open your shop</h1><p>Post an item, run a storefront, or connect with local buyers and sellers. Buyers contact sellers directly.</p></div>
+<div class="dg-slide" data-slide="2"><div class="dg-kicker">Join in</div><h1>Your city is ready</h1><p>Sign in with Google to post and follow shops, or look around as a guest.</p><button class="dg-google" onclick="onboardingGoogle()"><span class="dg-google-g">G</span> Continue with Google</button><button class="dg-guest" onclick="finishOnboarding()">Continue as Guest</button></div>
+</div>
+<div class="dg-onboard-bottom"><button class="dg-next" id="dgNext" onclick="nextOnboarding()">Get Started <span>→</span></button><div class="dg-dots"><i class="active"></i><i></i><i></i></div><small>Dire Dawa roots · Connected across Ethiopia</small></div>
+</div>
+<header class="topbar"><div class="wrap topinner">
+<a class="brand" href="#" onclick="navigate('home');return false"><span class="brandmark"><svg fill="none" viewbox="0 0 40 40"><path d="M4 30h32M7 29V16l8-6v19M18 29V7l8 5v17M29 29V18l5-4v15" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path><path d="M3 34h34M8 35l4-3 4 3 4-3 4 3 4-3 4 3" stroke="white" stroke-linecap="round" stroke-width="1.5"></path></svg></span>Dire<span style="color:var(--orange)">Gebeya</span></a>
+<div class="searchbar"><svg fill="none" height="17" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input id="globalSearch" onkeydown="if(event.key==='Enter')runSearch()" placeholder="Search products, shops and services..."/></div>
+<div class="topactions"><button aria-label="Search" class="iconbtn" onclick="focusSearch()">⌕</button><button aria-label="Notifications" class="iconbtn" onclick="navigate('account');openNotifications()"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"></path></svg><span class="count hidden" id="notificationCount">0</span></button><button aria-label="Theme" class="iconbtn" onclick="toggleTheme()"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"></path></svg></button><button class="btn primary desktop" id="headerAuth" onclick="handleAuth()">Sign in</button></div>
+</div></header>
+<div aria-live="polite" class="dg-delivery-ticker" id="deliveryTicker" role="status"><span aria-hidden="true" class="dg-ticker-icon">↗</span><span id="deliveryTickerText"></span></div>
+<div class="wrap layout">
+<aside class="sidebar"><div class="sidecard">
+<button class="side-link active" data-nav="home" onclick="navigate('home')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg> <span>Home</span></button>
+<button class="side-link" data-nav="shops" onclick="navigate('shops')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 016 0"></path></svg> <span>Shops</span></button>
+
+<button class="side-link" data-nav="account" onclick="navigate('account')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg> <span>My Account</span></button><div id="adminNavSlot"></div>
+<div class="sidefoot">Rooted in Dire Dawa · Connected across Ethiopia<span aria-hidden="true" class="hidden" id="connectionState"></span></div>
+</div></aside>
+<main aria-live="polite" class="main" id="appMain">
+<section id="homePage">
+<div aria-label="Featured DireGebeya slides" class="promos" id="homePromoSlides"><div class="promo p1"><h2>Shop Dire Dawa</h2><p>Find local products and contact sellers directly.</p><button class="btn primary" onclick="navigate('shops')">Shop now</button></div><div class="promo p2"><h2>Open your shop</h2><p>Give your business its own storefront.</p><button class="btn primary" onclick="openShopForm()">Open a shop</button></div><div class="promo p3"><h2>Discover local offers</h2><p>Explore products and storefronts across the marketplace.</p><button class="btn primary" onclick="navigate('shops')">Explore shops</button></div></div>
+<div class="section dg-home-market-section"><div class="section-head"><div><h2>Explore markets</h2><p>Discover local trading areas across Dire Dawa and Ethiopia.</p></div><button class="textbtn" onclick="navigate('shops')">Explore shops →</button></div><div class="market-hub-grid" id="homeMarketHubs"><div class="empty">Loading markets…</div></div></div>
+<div class="section dg-home-categories"><div class="section-head"><div><h2>Browse categories</h2><p>Go straight to what you need.</p></div></div><div class="dg-home-category-list" id="homeCategoryChips"></div></div>
+<div class="section"><div class="section-head"><div><h2>Fresh finds</h2><p>Recently added products from local sellers.</p></div><button class="textbtn" onclick="navigate('shops')">View all →</button></div><div class="grid" id="homeProducts"><div class="empty">Loading local listings…</div></div></div>
+<div class="section dg-digital-section"><div class="section-head"><div><h2>Books &amp; digital products</h2><p>Books, e-books, learning materials, software and other digital listings.</p></div><button class="btn secondary" onclick="openDigitalProductForm()">＋ Sell a digital product</button></div><div class="grid" id="homeDigitalProducts"><div class="empty">Loading digital products…</div></div></div>
+<div class="section"><div class="section-head"><div><h2>Shops to discover</h2><p>Meet local businesses and independent sellers.</p></div><button class="textbtn" onclick="navigate('shops')">All shops →</button></div><div class="shop-grid" id="homeShops"><div class="empty">Loading shops…</div></div></div>
+<div id="homeCommandCenter"></div>
+
+</section>
+<section class="hidden" id="shopsPage"><div class="dg-page-heading"><div><span class="dg-eyebrow">DISCOVER STOREFRONTS</span><h1 class="page-title">Shops</h1><p class="page-sub">Explore verified and independent businesses across cities. More cities can be added at any time.</p></div><button class="btn primary" data-feature="shop_creation" onclick="openShopForm()">＋ Open a shop</button></div><div class="dg-shop-tools-compact" style="margin-bottom:12px"><details class="dg-expand-tools"><summary><span>⌕ Search &amp; filter shops</span><small>Tap to open</small></summary><div class="dg-expand-inner"><div class="formgrid"><div class="field"><label>Search shops or Shop ID</label><input id="shopSearch" oninput="debouncedShopSearch()" placeholder="Name, business type or DG-000123"/></div><div class="field"><label>City</label><select id="shopCity" onchange="selectCity(this.value)"><option value="">All cities</option></select></div></div><div class="dg-shop-filter-row" id="shopCategoryChips"><button class="chip active" data-filter="all" onclick="dgShopFilter('all',this)">All shops</button><button class="chip" data-filter="verified" onclick="dgShopFilter('verified',this)">✓ Verified</button></div><div class="dg-city-groups"><details><summary>Explore Ethiopian cities <span class="form-hint">20 locations</span></summary><div class="dg-city-button-grid" id="dgCityButtons"></div></details><details><summary>Dire Dawa areas <span class="form-hint">Show local areas</span></summary><div class="dg-city-button-grid" id="dgDireDawaAreas"></div></details></div><div class="dg-category-list dg-shop-categories" id="dgShopBusinessCategories"></div></div></details></div><div class="section"><div class="section-head"><div><h2>Explore shops</h2><p id="shopResultCount">Storefronts from across the region.</p></div><span class="badge">Shop directory</span></div><div class="shop-grid" id="marketShops"></div></div></section>
+
+<section class="hidden" id="accountPage"><div id="accountContent"></div></section>
+<section class="hidden" id="shopPage"><div id="shopPageContent"></div></section>
+<section class="hidden" id="adminPage"><h1 class="page-title">Administration</h1><p class="page-sub">Authorized platform management.</p><div id="adminRoot"></div></section>
+</main></div>
+<div class="wrap footer">© <span id="year"></span> Dire Dawa · Eastern Ethiopia · Across Ethiopia</div>
+<nav class="mobile-nav"><button class="active" data-nav="home" onclick="navigate('home')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"></path></svg>Home</button><button data-nav="shops" onclick="navigate('shops')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 016 0"></path></svg>Shops</button><button aria-label="Post an item" class="fab" onclick="openProductForm()">+</button><button data-nav="account" onclick="navigate('account')"><svg aria-hidden="true" class="ico" viewbox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>My Account</button></nav>
+<div id="modalHost"></div><div class="toastwrap" id="toastHost"></div>
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="backend.js"></script><script src="app.js"></script></body></html>
