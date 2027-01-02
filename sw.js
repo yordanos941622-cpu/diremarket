@@ -1,14 +1,77 @@
-/* DireGebeya service worker. Build: 1797803381 */
-const V='dg-1797803381',IMG='dg-img-1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./']).catch(()=>{})))});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V&&k!==IMG)await caches.delete(k);await self.clients.claim()})())});
-self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
-async function trim(c,max){const k=await c.keys();if(k.length>max)for(const r of k.slice(0,k.length-max))await c.delete(r)}
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
- if(r.mode==='navigate'&&u.origin===location.origin){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(k=>k.put('./',c));return x}).catch(()=>caches.match('./')));return}
- if(r.destination==='image'&&/\/storage\/v1\/object\/public\//.test(u.pathname)){e.respondWith(caches.open(IMG).then(async c=>{const hit=await c.match(r);if(hit)return hit;const x=await fetch(r);if(x.ok||x.type==='opaque'){c.put(r,x.clone());trim(c,300)}return x}));return}
- if(u.origin===location.origin&&/\.(js|css|png|webmanifest)$/.test(u.pathname)){e.respondWith(caches.open(V).then(async c=>{const hit=await c.match(r),net=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}).catch(()=>hit);return hit||net}))}});
-self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={title:'DireGebeya',body:e.data?e.data.text():''}}
- e.waitUntil(self.registration.showNotification(d.title||'DireGebeya',{body:d.body||'',tag:d.tag,data:{url:self.registration.scope+(/message/i.test(d.title||'')?'#messages':'')}}))});
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||self.registration.scope;
- e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async l=>{const w=l.find(c=>c.url.startsWith(self.registration.scope));if(w){await w.focus();return w.navigate?w.navigate(url):null}return self.clients.openWindow(url)}))});
+const CACHE_NAME = 'diregebeya-shell-v13-20270102';
+const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try { await cache.addAll(SHELL); } catch (_) { /* first online visit can still proceed */ }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('diregebeya-shell-') && k !== CACHE_NAME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/rest/v1/') || url.pathname.includes('/functions/v1/') || url.pathname.includes('/storage/v1/')) return;
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put('./', fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (_) {
+        return (await caches.match('./')) || new Response('You are offline. Reconnect to use DireGebeya.', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+      }
+    })());
+    return;
+  }
+  if (['manifest.webmanifest', 'icon-192.png', 'icon-512.png'].some(x => url.pathname.endsWith('/' + x))) {
+    event.respondWith((async () => (await caches.match(req)) || fetch(req))());
+  }
+});
+
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) { data = {body: event.data?.text() || ''}; }
+  const title = data.title || 'DireGebeya';
+  const options = {
+    body: data.body || 'You have a new DireGebeya update.',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: data.tag || (data.notificationId ? 'dg-' + data.notificationId : (data.id ? 'dg-' + data.id : 'diregebeya-update')),
+    renotify: false,
+    data: {url: data.url || './', page: data.page || 'home'}
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const raw = event.notification.data?.url || './';
+  let target = new URL('./', self.location.origin).href;
+  try { const candidate = new URL(raw, self.location.origin); if (candidate.origin === self.location.origin) target = candidate.href; } catch (_) {}
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    for (const client of windows) {
+      if ('focus' in client) { await client.focus(); if ('navigate' in client) await client.navigate(target); return; }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'skip') self.skipWaiting();
+});
