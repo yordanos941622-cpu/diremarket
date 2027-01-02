@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diregebeya-shell-v13-20270102';
+const CACHE_NAME = 'diregebeya-shell-v15-final-20270102';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
